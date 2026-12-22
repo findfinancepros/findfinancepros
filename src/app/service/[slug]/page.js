@@ -19,7 +19,8 @@ export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const service = await getServiceBySlug(params.slug);
   if (!service) return {};
 
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ServicePage({ params }) {
+export default async function ServicePage(props) {
+  const params = await props.params;
   const [service, pros, cities, { byService }] = await Promise.all([
     getServiceBySlug(params.slug),
     getFirmsByService(params.slug),

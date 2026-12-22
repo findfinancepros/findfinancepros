@@ -18,7 +18,8 @@ export const metadata = {
   ...NOINDEX,
 };
 
-export default async function SearchPage({ searchParams }) {
+export default async function SearchPage(props) {
+  const searchParams = await props.searchParams;
   const q = (searchParams?.q || '').trim();
   const results = q ? await searchFirms(q) : [];
 

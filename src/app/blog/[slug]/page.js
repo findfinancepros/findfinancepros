@@ -19,7 +19,8 @@ export async function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const post = await getBlogPostBySlug(params.slug);
   if (!post) return {};
   const url = `https://www.findfinancepros.com/blog/${post.slug}`;
@@ -46,7 +47,8 @@ function formatDate(iso) {
   });
 }
 
-export default async function BlogPostPage({ params }) {
+export default async function BlogPostPage(props) {
+  const params = await props.params;
   const [post, services, cities, industries] = await Promise.all([
     getBlogPostBySlug(params.slug),
     getAllServices(),

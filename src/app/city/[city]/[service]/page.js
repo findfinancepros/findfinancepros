@@ -31,7 +31,8 @@ export async function generateStaticParams() {
     .map((c) => ({ city: c.citySlug, service: c.serviceSlug }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const [city, service, pros] = await Promise.all([
     getCityBySlug(params.city),
     getServiceBySlug(params.service),
@@ -49,7 +50,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function CityServicePage({ params }) {
+export default async function CityServicePage(props) {
+  const params = await props.params;
   const [city, service, pros, { byCity, byService }, allCities, allServices] =
     await Promise.all([
       getCityBySlug(params.city),

@@ -19,7 +19,8 @@ export async function generateStaticParams() {
   return industries.map((ind) => ({ slug: ind.slug }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const industry = await getIndustryBySlug(params.slug);
   if (!industry) return {};
 
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function IndustryPage({ params }) {
+export default async function IndustryPage(props) {
+  const params = await props.params;
   const [industry, pros, services, cities] = await Promise.all([
     getIndustryBySlug(params.slug),
     getFirmsByIndustry(params.slug),

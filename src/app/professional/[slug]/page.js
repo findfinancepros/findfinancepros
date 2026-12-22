@@ -21,7 +21,8 @@ export async function generateStaticParams() {
 const industryLabel = (slug) =>
   allIndustries.find((i) => i.slug === slug)?.label || slug.replace(/-/g, ' ');
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const pro = await getFirmBySlug(params.slug);
   if (!pro) return {};
 
@@ -55,7 +56,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ProfessionalPage({ params }) {
+export default async function ProfessionalPage(props) {
+  const params = await props.params;
   const [pro, { byCity }] = await Promise.all([
     getFirmBySlug(params.slug),
     getCityServiceCombinations(),
