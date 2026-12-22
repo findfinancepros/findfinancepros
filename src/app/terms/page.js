@@ -59,7 +59,7 @@ export default function TermsPage() {
       <P>We may refuse, remove or limit any request, submission or access to the site at our discretion.</P>
 
       <H2 id="firm-listings">4. Firm listings and submissions</H2>
-      <P>If you submit a listing or ask us to update one, you confirm that:</P>
+      <P>If you submit a listing, claim one, update one or ask us to update one, you confirm that:</P>
       <UL>
         <li>you are authorized to act for the firm;</li>
         <li>the information is accurate, current and not misleading, including any credentials, designations, licences or memberships you list;</li>
@@ -72,6 +72,30 @@ export default function TermsPage() {
         present. If we offer paid listing options later, separate terms will apply to them. To correct or remove a
         listing, see <A href="/corrections">Corrections and removals</A>.
       </P>
+
+      <H2 id="claimed-listings">4A. Claiming and managing a listing</H2>
+      <UL>
+        <li>
+          A firm can claim its listing by signing in with a one-time code sent to an email address it controls. If the
+          address is on the firm&rsquo;s own website domain, the claim may be approved straight away. Otherwise we
+          review it and may ask for proof of your role.
+        </li>
+        <li>Each free listing has one sign-in. Keep your codes private. You are responsible for changes made through your sign-in.</li>
+        <li>
+          Most changes you make show on the listing straight away. Changes to the firm&rsquo;s name or city show only
+          after we approve them.
+        </li>
+        <li>
+          Requests from businesses that we show in your dashboard are for responding to that business only. Do not add
+          them to a mailing list or share them.
+        </li>
+        <li>
+          We may review, edit or reverse any change, refuse or cancel a claim, or move a listing to another person if we
+          believe they are the firm&rsquo;s rightful representative. If more than one person claims a listing, we decide
+          who manages it.
+        </li>
+        <li>Extra sign-ins for team members and other paid options may be offered later under separate terms.</li>
+      </UL>
 
       <H2 id="ip">5. Our content</H2>
       <P>

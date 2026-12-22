@@ -10,6 +10,7 @@ import {
 } from '@/components/AnalyticsTracker';
 import FirmInquiryForm from '@/components/FirmInquiryForm';
 import { isFirmIndexable, NOINDEX } from '@/lib/seo';
+import { claimsEnabled } from '@/lib/claims/config';
 
 export const revalidate = 3600;
 
@@ -184,11 +185,21 @@ export default async function ProfessionalPage(props) {
                 </div>
               )}
             </div>
-            {pro.featured && (
-              <span className="bg-warm-500 text-white text-sm font-medium px-4 py-2 rounded-full">
-                Featured Professional
-              </span>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {pro.featured && (
+                <span className="bg-warm-500 text-white text-sm font-medium px-4 py-2 rounded-full">
+                  Featured Professional
+                </span>
+              )}
+              {pro.claimed && (
+                <span
+                  className="bg-white/10 border border-white/30 text-white text-sm font-medium px-4 py-2 rounded-full"
+                  title="The firm manages this listing"
+                >
+                  Claimed
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -366,11 +377,31 @@ export default async function ProfessionalPage(props) {
                 </Link>
               </div>
 
+              {!pro.claimed && claimsEnabled() && (
+                <div className="bg-white rounded-xl p-6 border border-brand-100">
+                  <h3 className="font-display text-lg text-brand-950 mb-2">Is this your firm?</h3>
+                  <p className="text-brand-700 font-body text-sm mb-4">
+                    Claim this listing for free to update it and see the client requests sent to you.
+                  </p>
+                  <Link
+                    href={`/claim/${pro.slug}`}
+                    className="block w-full text-center bg-brand-50 hover:bg-brand-100 text-brand-800 font-medium px-6 py-3 rounded-lg transition-colors text-sm border border-brand-100"
+                  >
+                    Claim this listing
+                  </Link>
+                </div>
+              )}
+
               <p className="text-xs text-brand-500 font-body leading-relaxed px-1">
-                Listing details come from public sources or from the firm, and are not verified by FindFinancePros.
-                See our <Link href="/disclaimer" className="underline hover:text-brand-700">Disclaimer</Link>. Is this
-                your firm?{' '}
-                <Link href="/corrections" className="underline hover:text-brand-700">Request a correction or removal</Link>.
+                {pro.claimed
+                  ? 'This listing is managed by the firm. Its details are the firm\u2019s own statements and are not verified by FindFinancePros.'
+                  : 'Listing details come from public sources or from the firm, and are not verified by FindFinancePros.'}{' '}
+                See our <Link href="/disclaimer" className="underline hover:text-brand-700">Disclaimer</Link>.{' '}
+                {pro.claimed ? 'To report a problem with this listing,' : 'Is this your firm?'}{' '}
+                <Link href="/corrections" className="underline hover:text-brand-700">
+                  {pro.claimed ? 'contact us' : 'Request a correction or removal'}
+                </Link>
+                .
               </p>
             </div>
           </div>

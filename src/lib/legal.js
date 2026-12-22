@@ -23,6 +23,7 @@ export const LEGAL = {
   leadRetention: '24 months after our last contact with you',
   submissionRetention: '12 months after we decline it',
   correctionResponse: '5 business days',
+  accountRecordRetention: '24 months',
 };
 
 export const isPlaceholder = (value) => typeof value === 'string' && value.startsWith('[');
