@@ -124,6 +124,7 @@ function Dashboard({ data, reload, onPick }) {
   const [form, setForm] = useState(() => formFromFirm(firm));
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [pauseBusy, setPauseBusy] = useState(false);
   const [msg, setMsg] = useState(null);
 
   useEffect(() => {
@@ -160,14 +161,14 @@ function Dashboard({ data, reload, onPick }) {
 
   async function togglePause() {
     setMsg(null);
-    setBusy(true);
+    setPauseBusy(true);
     try {
       await firmApi('/api/firm', { method: 'PATCH', body: { firmSlug: firm.slug, changes: { leadsPaused: !firm.leads_opt_out } } });
       await reload();
     } catch (err) {
       setMsg({ tone: 'error', text: err.message });
     } finally {
-      setBusy(false);
+      setPauseBusy(false);
     }
   }
 
@@ -206,7 +207,7 @@ function Dashboard({ data, reload, onPick }) {
               : 'On. We send you matching client requests by email.'}
           </p>
         </div>
-        <button type="button" onClick={togglePause} disabled={busy} className={btnQuietCls}>
+        <button type="button" onClick={togglePause} disabled={pauseBusy} className={btnQuietCls}>
           {firm.leads_opt_out ? 'Resume requests' : 'Pause requests'}
         </button>
       </div>
