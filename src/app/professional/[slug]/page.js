@@ -365,6 +365,13 @@ export default async function ProfessionalPage(props) {
                   View all professionals in {pro.cityLabel} →
                 </Link>
               </div>
+
+              <p className="text-xs text-brand-500 font-body leading-relaxed px-1">
+                Listing details come from public sources or from the firm, and are not verified by FindFinancePros.
+                See our <Link href="/disclaimer" className="underline hover:text-brand-700">Disclaimer</Link>. Is this
+                your firm?{' '}
+                <Link href="/corrections" className="underline hover:text-brand-700">Request a correction or removal</Link>.
+              </p>
             </div>
           </div>
 

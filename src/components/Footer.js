@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookieSettingsButton from '@/components/legal/CookieSettingsButton';
 
 export default function Footer() {
   return (
@@ -53,8 +54,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-10 pt-4 text-xs text-center">
-          © {new Date().getFullYear()} FindFinancePros. All rights reserved.
+        <div className="border-t border-white/10 mt-10 pt-4 text-xs text-center space-y-3">
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link href="/privacy" className="hover:text-warm-300 transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-warm-300 transition-colors">Terms of Use</Link>
+            <Link href="/disclaimer" className="hover:text-warm-300 transition-colors">Disclaimer</Link>
+            <Link href="/corrections" className="hover:text-warm-300 transition-colors">Corrections and Removals</Link>
+            <CookieSettingsButton className="hover:text-warm-300 transition-colors">Cookie Settings</CookieSettingsButton>
+          </nav>
+          <p className="max-w-3xl mx-auto text-white/50 leading-relaxed">
+            FindFinancePros is a directory. Listings come from public sources and from the firms themselves. We do not
+            verify or endorse any firm and are not responsible for what firms say on our site or their own websites.
+          </p>
+          <p>© {new Date().getFullYear()} FindFinancePros. All rights reserved.</p>
         </div>
       </div>
     </footer>

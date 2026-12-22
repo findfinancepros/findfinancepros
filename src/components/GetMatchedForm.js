@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { trackFormStart, trackFormSubmission } from '@/lib/analytics';
 
@@ -187,6 +188,13 @@ export default function GetMatchedForm({ services, cities }) {
       {status === 'error' && (
         <p className="text-sm text-red-600">{errorMsg}</p>
       )}
+
+      <p className="text-xs text-brand-600 leading-relaxed">
+        By submitting, you agree that FindFinancePros may use your details to respond to your request and may share
+        them with the finance professionals we match you with. You also agree to our{' '}
+        <Link href="/terms" className="underline hover:text-brand-800">Terms of Use</Link> and{' '}
+        <Link href="/privacy" className="underline hover:text-brand-800">Privacy Policy</Link>.
+      </p>
 
       <button
         type="submit"
