@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Adds 9 service categories referenced by firms but missing from the services
+/** Adds 8 service categories (originally 9; tax-services was later merged into tax-advisory) referenced by firms but missing from the services
  *  table, to fix Search Console 404s on /service/[slug] and /city/[city]/[service]. */
 import { config as dotenvConfig } from 'dotenv';
 dotenvConfig({ path: '.env.local' });
@@ -12,12 +12,7 @@ const supabase = createClient(
 );
 
 const services = [
-  {
-    slug: 'tax-services',
-    label: 'Tax Services',
-    description:
-      'Tax preparation, compliance, and filing for businesses and individuals — from annual returns and sales tax to multi-state and cross-border work.',
-  },
+  // tax-services was merged into tax-advisory (migration 0003); don't re-add it.
   {
     slug: 'advisory',
     label: 'Business Advisory',
