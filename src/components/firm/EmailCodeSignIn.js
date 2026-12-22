@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { browserSupabase } from '@/lib/supabaseBrowser';
 import { inputCls, labelCls, btnCls, btnQuietCls, Notice } from './ui';
 
-// Two steps: enter an email, then the 6-digit code we email to it.
+// Two steps: enter an email, then the one-time code we email to it.
 export default function EmailCodeSignIn({ intro, onSignedIn }) {
   const [step, setStep] = useState('email');
   const [email, setEmail] = useState('');
@@ -78,7 +78,7 @@ export default function EmailCodeSignIn({ intro, onSignedIn }) {
   return (
     <form onSubmit={verify} className="space-y-4">
       <p className="text-brand-700 text-sm leading-relaxed">
-        We sent a 6-digit code to <strong>{email}</strong>. It can take a minute to arrive. Check your spam folder if
+        We sent a sign-in code to <strong>{email}</strong>. It can take a minute to arrive. Check your spam folder if
         you do not see it.
       </p>
       <div>
@@ -92,7 +92,7 @@ export default function EmailCodeSignIn({ intro, onSignedIn }) {
           value={code}
           onChange={(e) => setCode(e.target.value)}
           className={`${inputCls} tracking-widest text-lg`}
-          placeholder="123456"
+          placeholder="Code from the email"
         />
       </div>
       {error && <Notice tone="error">{error}</Notice>}
