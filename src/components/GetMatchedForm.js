@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { trackFormStart, trackFormSubmission } from '@/lib/analytics';
@@ -18,6 +18,12 @@ export default function GetMatchedForm({ services, cities }) {
   const [selectedServices, setSelectedServices] = useState([]);
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMsg, setErrorMsg] = useState('');
+  const [website, setWebsite] = useState(''); // honeypot: hidden from people, bots fill it
+  const [matched, setMatched] = useState(0);
+  const loadedAtRef = useRef(0);
+  useEffect(() => {
+    loadedAtRef.current = Date.now();
+  }, []);
 
   const formStartedRef = useRef(false);
   function handleFormStart() {
@@ -46,14 +52,12 @@ export default function GetMatchedForm({ services, cities }) {
           email,
           phone,
           company,
-          message: [
-            firmSlug ? `Referred from firm: ${firmSlug}` : null,
-            message || null,
-          ]
-            .filter(Boolean)
-            .join('\n\n'),
+          message,
           city,
           servicesNeeded: selectedServices,
+          firmSlug,
+          website,
+          elapsedMs: loadedAtRef.current ? Date.now() - loadedAtRef.current : -1,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -61,6 +65,7 @@ export default function GetMatchedForm({ services, cities }) {
         throw new Error(data.error || 'Something went wrong. Please try again.');
       }
       trackFormSubmission('get_matched');
+      setMatched(typeof data.matched === 'number' ? data.matched : 0);
       setStatus('success');
     } catch (err) {
       setStatus('error');
@@ -71,9 +76,11 @@ export default function GetMatchedForm({ services, cities }) {
   if (status === 'success') {
     return (
       <div className="bg-white border border-brand-100 rounded-xl p-8 text-center">
-        <h2 className="font-display text-2xl text-brand-950 mb-3">Thanks — we got it.</h2>
+        <h2 className="font-display text-2xl text-brand-950 mb-3">Thanks, we got it.</h2>
         <p className="text-brand-700 font-body leading-relaxed">
-          We&rsquo;ll review your request and reach out within one business day with a shortlist of finance professionals matched to your needs.
+          {matched > 0
+            ? `We sent your request to ${matched} matching firm${matched === 1 ? '' : 's'}. Check your inbox for their names. They may contact you directly.`
+            : 'We\u2019ll review your request and reach out within one business day with finance professionals matched to your needs.'}
         </p>
       </div>
     );
@@ -85,6 +92,19 @@ export default function GetMatchedForm({ services, cities }) {
       onFocus={handleFormStart}
       className="bg-white border border-brand-100 rounded-xl p-6 md:p-8 space-y-5"
     >
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
+        <label htmlFor="website">Leave this field empty</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-brand-800 mb-1">Name</label>
