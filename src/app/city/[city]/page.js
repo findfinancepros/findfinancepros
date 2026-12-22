@@ -8,7 +8,13 @@ import {
   getFirmsByCity,
   getAllServices,
   getCityServiceCombinations,
+  getFirmFacets,
+  getAllIndustries,
+  toCard,
 } from '@/lib/data';
+import PageIntro from '@/components/PageIntro';
+import { cityIntro, trimDescription } from '@/lib/intros';
+import { isCategoryIndexable, NOINDEX } from '@/lib/seo';
 import Link from 'next/link';
 import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
 
@@ -21,25 +27,36 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props) {
   const params = await props.params;
-  const city = await getCityBySlug(params.city);
+  const [city, facets] = await Promise.all([getCityBySlug(params.city), getFirmFacets()]);
   if (!city) return {};
+  const count = facets.filter((f) => f.city === city.slug).length;
 
   return {
     title: `Finance Professionals in ${city.label}, ${city.province}`,
-    description: `Find fractional CFOs, FP&A consultants, controllers, and bookkeeping firms in ${city.label}, ${city.province}. Browse verified finance professionals.`,
+    description: trimDescription(
+      count > 0
+        ? `Compare ${count} accounting, tax and finance firm${count === 1 ? '' : 's'} in ${city.label}, ${city.province}: fractional CFOs, controllers, bookkeepers and tax advisors.`
+        : `Find fractional CFOs, FP&A consultants, controllers, and bookkeeping firms in ${city.label}, ${city.province}.`
+    ),
     alternates: { canonical: `/city/${city.slug}` },
+    // A city with one or two firms is an almost empty template; keep it live
+    // for visitors but out of the index until more firms are listed.
+    ...(isCategoryIndexable(count) ? {} : NOINDEX),
   };
 }
 
 export default async function CityPage(props) {
   const params = await props.params;
-  const [city, pros, allServices, { byCity }] = await Promise.all([
+  const [city, pros, allServices, { byCity }, facets, allIndustries] = await Promise.all([
     getCityBySlug(params.city),
     getFirmsByCity(params.city),
     getAllServices(),
     getCityServiceCombinations(),
+    getFirmFacets(),
+    getAllIndustries(),
   ]);
   if (!city) return notFound();
+  const intro = cityIntro(city, facets, allServices, allIndustries);
 
   const serviceSet = byCity.get(city.slug) || new Set();
   const servicesInCity = allServices.filter((s) => serviceSet.has(s.slug));
@@ -53,6 +70,7 @@ export default async function CityPage(props) {
     itemListElement: pros.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
+      url: `https://www.findfinancepros.com/professional/${p.slug}`,
       item: {
         '@type': 'ProfessionalService',
         name: p.name,
@@ -85,10 +103,14 @@ export default async function CityPage(props) {
         </div>
       </section>
 
+      <PageIntro paragraphs={intro} />
+
       <section className="py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-6">
           {pros.length > 0 ? (
-            <FirmGrid pros={pros} />
+            // pageSize covers the largest city (37 firms today) so every firm
+            // in the city is a plain link in the server-rendered page.
+            <FirmGrid pros={pros.map(toCard)} pageSize={48} />
           ) : (
             <div className="text-center py-16">
               <h2 className="font-display text-2xl text-brand-950 mb-3">No listings in {city.label} yet</h2>

@@ -9,6 +9,7 @@ import {
   getCityServiceCombinations,
   getAllCities,
   getAllServices,
+  toCard,
 } from '@/lib/data';
 import Link from 'next/link';
 import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
@@ -72,6 +73,7 @@ export default async function CityServicePage(props) {
     itemListElement: pros.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
+      url: `https://www.findfinancepros.com/professional/${p.slug}`,
       item: {
         '@type': 'ProfessionalService',
         name: p.name,
@@ -129,7 +131,7 @@ export default async function CityServicePage(props) {
       <section className="py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-6">
           {pros.length > 0 ? (
-            <FirmGrid pros={pros} />
+            <FirmGrid pros={pros.map(toCard)} pageSize={48} />
           ) : (
             <div className="text-center py-16">
               <h2 className="font-display text-2xl text-brand-950 mb-3">

@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import ProfessionalCard from '@/components/ProfessionalCard';
 import SearchBar from '@/components/SearchBar';
 import {
-  getAllFirms,
+  getFirmFacets,
   getFeaturedFirms,
   getAllCities,
   getAllServices,
@@ -16,7 +16,7 @@ export const revalidate = 3600;
 export default async function Home() {
   const [featured, allFirms, cities, services, industries] = await Promise.all([
     getFeaturedFirms(),
-    getAllFirms(),
+    getFirmFacets(),
     getAllCities(),
     getAllServices(),
     getAllIndustries(),

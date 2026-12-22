@@ -34,5 +34,29 @@ export function isFirmIndexable(pro) {
   return text.length >= MIN_LONG_DESCRIPTION_CHARS;
 }
 
+/**
+ * City, service and industry pages follow the same rule as city+service
+ * combos: with fewer than three firms the page is a near-empty template.
+ * Six services currently have no firms at all.
+ */
+export const MIN_FIRMS_FOR_CATEGORY_INDEX = 3;
+
+export function isCategoryIndexable(firmCount) {
+  return (firmCount || 0) >= MIN_FIRMS_FOR_CATEGORY_INDEX;
+}
+
+/** Firms per page on the long service, industry and all-firms listings. */
+export const LISTING_PAGE_SIZE = 24;
+
+/** Latest updated_at among some firms, as a Date (or undefined if none). */
+export function latestUpdate(firms) {
+  let max = 0;
+  for (const f of firms || []) {
+    const t = f?.updatedAt ? new Date(f.updatedAt).getTime() : 0;
+    if (t > max) max = t;
+  }
+  return max ? new Date(max) : undefined;
+}
+
 /** Metadata spread for a page we want crawled and followed but not indexed. */
 export const NOINDEX = { robots: { index: false, follow: true } };

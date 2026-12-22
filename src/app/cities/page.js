@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { getAllCities, getAllFirms } from '@/lib/data';
+import { getAllCities, getFirmFacets } from '@/lib/data';
 
 export const revalidate = 3600;
 
@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 export default async function CitiesPage() {
-  const [cities, allFirms] = await Promise.all([getAllCities(), getAllFirms()]);
+  const [cities, allFirms] = await Promise.all([getAllCities(), getFirmFacets()]);
 
   const cityFirmCounts = allFirms.reduce((acc, f) => {
     if (f.city) acc[f.city] = (acc[f.city] || 0) + 1;

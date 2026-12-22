@@ -1,6 +1,9 @@
 import Link from 'next/link';
 
-function buildHref(basePath, page, extraParams = {}) {
+function buildHref(basePath, page, extraParams = {}, pathStyle = false) {
+  // Path-style pages (/service/x/page/2) are separate static URLs that can be
+  // cached and crawled like any other page; ?page= is kept for /search.
+  if (pathStyle) return page > 1 ? `${basePath}/page/${page}` : basePath;
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(extraParams)) {
     if (value !== undefined && value !== null && value !== '') {
@@ -40,15 +43,16 @@ export default function Pagination({
   totalPages,
   basePath,
   extraParams = {},
+  pathStyle = false,
 }) {
   if (totalPages <= 1) return null;
 
   const pageNumbers = getPageNumbers(currentPage, totalPages);
   const prevHref =
-    currentPage > 1 ? buildHref(basePath, currentPage - 1, extraParams) : null;
+    currentPage > 1 ? buildHref(basePath, currentPage - 1, extraParams, pathStyle) : null;
   const nextHref =
     currentPage < totalPages
-      ? buildHref(basePath, currentPage + 1, extraParams)
+      ? buildHref(basePath, currentPage + 1, extraParams, pathStyle)
       : null;
 
   const baseBtn =
@@ -92,7 +96,7 @@ export default function Pagination({
         ) : (
           <Link
             key={p}
-            href={buildHref(basePath, p, extraParams)}
+            href={buildHref(basePath, p, extraParams, pathStyle)}
             className={`${baseBtn} ${enabled}`}
           >
             {p}
