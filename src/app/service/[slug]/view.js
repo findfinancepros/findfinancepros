@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import FirmListing, { itemListElements } from '@/components/FirmListing';
+import FirmListing from '@/components/FirmListing';
+import JsonLd from '@/components/JsonLd';
+import { collectionPage, firmListItem } from '@/lib/structuredData';
 import PageIntro from '@/components/PageIntro';
 import {
   getServiceBySlug,
@@ -13,7 +15,7 @@ import {
   toCard,
 } from '@/lib/data';
 import { serviceIntro, trimDescription } from '@/lib/intros';
-import { isCategoryIndexable, LISTING_PAGE_SIZE, NOINDEX } from '@/lib/seo';
+import { isCategoryIndexable, LISTING_PAGE_SIZE, latestUpdate, NOINDEX } from '@/lib/seo';
 import Link from 'next/link';
 import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
 
@@ -63,21 +65,25 @@ export default async function ServiceView({ slug, page = 1 }) {
   const intro = page === 1 ? serviceIntro(service, facets, cities, services) : [];
   const pros = firms.map(toCard);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `${service.label} Professionals`,
-    description: service.description,
+  const updated = latestUpdate(facets.filter((f) => f.services.includes(service.slug)));
+  const jsonLd = collectionPage({
+    path: page > 1 ? `${basePath}/page/${page}` : basePath,
+    name: `${service.label} Professionals${page > 1 ? `, page ${page}` : ''}`,
+    description: intro[0] || service.description,
     numberOfItems: total,
-    itemListElement: itemListElements(firms, (page - 1) * LISTING_PAGE_SIZE + 1),
-  };
+    items: firms.map((p, i) => firmListItem(p, (page - 1) * LISTING_PAGE_SIZE + 1 + i)),
+    dateModified: updated,
+    crumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: service.label, path: basePath },
+      ...(page > 1 ? [{ name: `Page ${page}`, path: `${basePath}/page/${page}` }] : []),
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <CategoryPageViewTracker type="service" slug={service.slug} />
       <Navbar />
 
@@ -106,7 +112,7 @@ export default async function ServiceView({ slug, page = 1 }) {
         </div>
       </section>
 
-      <PageIntro paragraphs={intro} />
+      <PageIntro paragraphs={intro} updated={page === 1 ? updated : undefined} />
 
       <section className="py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-6">

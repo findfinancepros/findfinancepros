@@ -11,6 +11,8 @@ import {
 import FirmInquiryForm from '@/components/FirmInquiryForm';
 import { isFirmIndexable, NOINDEX } from '@/lib/seo';
 import { claimsEnabled } from '@/lib/claims/config';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, breadcrumbList, ORG_ID, WEBSITE_ID } from '@/lib/structuredData';
 
 export const revalidate = 3600;
 
@@ -86,54 +88,89 @@ export default async function ProfessionalPage(props) {
   const serviceHref = (slug) =>
     cityServices.has(slug) ? `/city/${pro.city}/${slug}` : `/service/${slug}`;
 
+  const pageUrl = absoluteUrl(`/professional/${pro.slug}`);
+  const website = pro.website && pro.website !== 'https://example.com' ? pro.website : null;
+  const sameAs = [website, pro.linkedin].filter(Boolean);
+  const updated = pro.updatedAt ? new Date(pro.updatedAt) : null;
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: pro.cityLabel, path: `/city/${pro.city}` },
+    { name: pro.name, path: `/professional/${pro.slug}` },
+  ];
+
+  // One graph: the profile page (with when its listing data last changed),
+  // its breadcrumbs, and the firm it describes. Every field is a stored value.
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `https://findfinancepros.com/professional/${pro.slug}#firm`,
-    name: pro.name,
-    description: pro.longDescription || pro.description,
-    url: pro.website,
-    ...(pro.logoUrl ? { logo: pro.logoUrl, image: pro.logoUrl } : {}),
-    ...(pro.email ? { email: pro.email } : {}),
-    ...(pro.phone ? { telephone: pro.phone } : {}),
-    ...(pro.yearFounded ? { foundingDate: String(pro.yearFounded) } : {}),
-    ...(pro.languages?.length ? { knowsLanguage: pro.languages } : {}),
-    ...(serviceLabels.length ? { knowsAbout: serviceLabels.map((s) => s.label) } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: pro.cityLabel,
-      addressRegion: pro.province,
-      addressCountry: pro.country,
-    },
-    areaServed: {
-      '@type': 'City',
-      name: pro.cityLabel,
-      containedInPlace: { '@type': 'AdministrativeArea', name: pro.province },
-    },
-    ...(team.length
-      ? { employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.title || undefined })) }
-      : {}),
-    ...(serviceLabels.length
-      ? {
-          hasOfferCatalog: {
-            '@type': 'OfferCatalog',
-            name: `${pro.name} Services`,
-            itemListElement: serviceLabels.map((s) => ({
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: s.label },
-            })),
-          },
-        }
-      : {}),
-  };
-
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://findfinancepros.com' },
-      { '@type': 'ListItem', position: 2, name: pro.cityLabel, item: `https://findfinancepros.com/city/${pro.city}` },
-      { '@type': 'ListItem', position: 3, name: pro.name },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${pro.name}, ${pro.cityLabel}, ${pro.province}`,
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORG_ID },
+        inLanguage: 'en',
+        about: { '@id': `${pageUrl}#firm` },
+        mainEntity: { '@id': `${pageUrl}#firm` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        ...(updated ? { dateModified: updated.toISOString() } : {}),
+      },
+      { ...breadcrumbList(crumbs), '@context': undefined, '@id': `${pageUrl}#breadcrumb` },
+      {
+        '@type': 'AccountingService',
+        '@id': `${pageUrl}#firm`,
+        name: pro.name,
+        ...(pro.longDescription || pro.description
+          ? { description: pro.longDescription || pro.description }
+          : {}),
+        ...(pro.tagline ? { slogan: pro.tagline } : {}),
+        ...(website ? { url: website } : {}),
+        ...(sameAs.length ? { sameAs } : {}),
+        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+        ...(pro.logoUrl ? { logo: pro.logoUrl, image: pro.logoUrl } : {}),
+        ...(pro.email ? { email: pro.email } : {}),
+        ...(pro.phone ? { telephone: pro.phone } : {}),
+        ...(pro.yearFounded ? { foundingDate: String(pro.yearFounded) } : {}),
+        ...(pro.languages?.length ? { knowsLanguage: pro.languages } : {}),
+        ...(serviceLabels.length ? { knowsAbout: serviceLabels.map((s) => s.label) } : {}),
+        ...(pro.certifications?.length
+          ? {
+              hasCredential: pro.certifications.map((c) => ({
+                '@type': 'EducationalOccupationalCredential',
+                name: c,
+              })),
+            }
+          : {}),
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: pro.cityLabel,
+          addressRegion: pro.province,
+          addressCountry: pro.country,
+        },
+        areaServed: pro.serviceArea
+          ? pro.serviceArea
+          : {
+              '@type': 'City',
+              name: pro.cityLabel,
+              containedInPlace: { '@type': 'AdministrativeArea', name: pro.province },
+            },
+        ...(team.length
+          ? { employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.title || undefined })) }
+          : {}),
+        ...(serviceLabels.length
+          ? {
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: `${pro.name} Services`,
+                itemListElement: serviceLabels.map((s) => ({
+                  '@type': 'Offer',
+                  itemOffered: { '@type': 'Service', name: s.label },
+                })),
+              },
+            }
+          : {}),
+      },
     ],
   };
 
@@ -146,8 +183,7 @@ export default async function ProfessionalPage(props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <JsonLd data={jsonLd} />
       <FirmProfileViewTracker
         name={pro.name}
         city={pro.cityLabel}
@@ -402,6 +438,15 @@ export default async function ProfessionalPage(props) {
                   {pro.claimed ? 'contact us' : 'Request a correction or removal'}
                 </Link>
                 .
+                {updated && (
+                  <>
+                    {' '}Listing last updated{' '}
+                    <time dateTime={updated.toISOString().slice(0, 10)}>
+                      {updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+                    </time>
+                    .
+                  </>
+                )}
               </p>
             </div>
           </div>

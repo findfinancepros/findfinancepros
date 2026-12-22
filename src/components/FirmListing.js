@@ -27,21 +27,6 @@ export default function FirmListing({ pros, total, page, pageSize, basePath }) {
   );
 }
 
-/** JSON-LD ItemList entries for one page of a listing, with profile URLs. */
-export function itemListElements(pros, startPosition = 1, areaServed) {
-  return pros.map((p, i) => ({
-    '@type': 'ListItem',
-    position: startPosition + i,
-    url: `https://www.findfinancepros.com/professional/${p.slug}`,
-    item: {
-      '@type': 'ProfessionalService',
-      name: p.name,
-      description: p.description,
-      ...(areaServed ? { areaServed } : {}),
-    },
-  }));
-}
-
 /** Parse a /page/[page] segment. Returns an integer >= 2, or null. */
 export function parsePageParam(value) {
   if (!/^\d+$/.test(String(value || ''))) return null;

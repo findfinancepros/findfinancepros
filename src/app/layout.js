@@ -2,6 +2,8 @@ import Script from 'next/script';
 import './globals.css';
 import BackToTop from '@/components/BackToTop';
 import CookieConsent from '@/components/legal/CookieConsent';
+import JsonLd from '@/components/JsonLd';
+import { siteGraph } from '@/lib/structuredData';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -12,8 +14,10 @@ export const metadata = {
     template: '%s | FindFinancePros',
   },
   description:
-    'Find fractional CFOs, FP&A consultants, controllers, and bookkeeping firms across the United States and Canada. Get matched with the right finance professional for your business.',
+    'Find accounting, tax, advisory and fractional CFO firms across the United States and Canada. Compare firms by city and service, or get matched with the right fit.',
   keywords: [
+    'accounting firm',
+    'tax advisor',
     'fractional CFO',
     'FP&A consultant',
     'controller',
@@ -22,9 +26,6 @@ export const metadata = {
     'Canada',
     'United States',
   ],
-  alternates: {
-    canonical: '/',
-  },
   icons: {
     icon: [
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
@@ -36,7 +37,7 @@ export const metadata = {
   openGraph: {
     title: 'FindFinancePros — Find Trusted Finance Professionals',
     description:
-      'Directory of fractional CFOs, FP&A consultants, controllers, and bookkeeping firms across North America.',
+      'Directory of accounting, tax, advisory and fractional CFO firms across the United States and Canada.',
     url: 'https://www.findfinancepros.com',
     siteName: 'FindFinancePros',
     locale: 'en_US',
@@ -52,6 +53,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="antialiased">
+        <JsonLd data={siteGraph()} />
         {GA_ID && (
           <>
             <Script

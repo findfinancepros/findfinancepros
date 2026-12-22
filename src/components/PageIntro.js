@@ -1,5 +1,7 @@
 // A short data-driven introduction under a category page's header.
-export default function PageIntro({ paragraphs }) {
+// `updated` (a Date) adds when the listing data on the page last changed, so
+// readers and AI search tools can tell how fresh the counts are.
+export default function PageIntro({ paragraphs, updated }) {
   if (!paragraphs || paragraphs.length === 0) return null;
   return (
     <section className="pt-10 md:pt-12">
@@ -10,6 +12,20 @@ export default function PageIntro({ paragraphs }) {
               {p}
             </p>
           ))}
+          {updated && (
+            <p className="text-brand-500 font-body text-sm">
+              Listing data last updated{' '}
+              <time dateTime={updated.toISOString().slice(0, 10)}>
+                {updated.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+              .
+            </p>
+          )}
         </div>
       </div>
     </section>

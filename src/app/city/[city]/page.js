@@ -14,7 +14,9 @@ import {
 } from '@/lib/data';
 import PageIntro from '@/components/PageIntro';
 import { cityIntro, trimDescription } from '@/lib/intros';
-import { isCategoryIndexable, NOINDEX } from '@/lib/seo';
+import { isCategoryIndexable, latestUpdate, NOINDEX } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { collectionPage, firmListItem } from '@/lib/structuredData';
 import Link from 'next/link';
 import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
 
@@ -61,38 +63,32 @@ export default async function CityPage(props) {
   const serviceSet = byCity.get(city.slug) || new Set();
   const servicesInCity = allServices.filter((s) => serviceSet.has(s.slug));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `Finance Professionals in ${city.label}`,
-    description: `Directory of finance professionals in ${city.label}, ${city.province}`,
+  const updated = latestUpdate(pros);
+  const jsonLd = collectionPage({
+    path: `/city/${city.slug}`,
+    name: `Finance Professionals in ${city.label}, ${city.province}`,
+    description: intro[0] || `Directory of finance professionals in ${city.label}, ${city.province}`,
     numberOfItems: pros.length,
-    itemListElement: pros.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: `https://www.findfinancepros.com/professional/${p.slug}`,
-      item: {
-        '@type': 'ProfessionalService',
-        name: p.name,
-        description: p.description,
-        areaServed: { '@type': 'City', name: city.label },
-      },
-    })),
-  };
+    items: pros.map((p, i) => firmListItem(p, i + 1, { '@type': 'City', name: city.label })),
+    dateModified: updated,
+    crumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Cities', path: '/cities' },
+      { name: city.label, path: `/city/${city.slug}` },
+    ],
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <CategoryPageViewTracker type="city" slug={city.slug} />
       <Navbar />
 
       <section className="hero-gradient text-white py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-6">
           <p className="text-warm-300 font-body text-sm uppercase tracking-wider mb-2">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link> / Cities
+            <Link href="/" className="hover:text-white transition-colors">Home</Link> /{' '}
+            <Link href="/cities" className="hover:text-white transition-colors">Cities</Link>
           </p>
           <h1 className="font-display text-3xl md:text-5xl mb-3">
             Finance Professionals in <span className="text-warm-300">{city.label}</span>
@@ -103,7 +99,7 @@ export default async function CityPage(props) {
         </div>
       </section>
 
-      <PageIntro paragraphs={intro} />
+      <PageIntro paragraphs={intro} updated={updated} />
 
       <section className="py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-6">

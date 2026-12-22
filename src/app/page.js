@@ -13,6 +13,12 @@ import {
 
 export const revalidate = 3600;
 
+// The canonical used to sit in the root layout, so every page that didn't set
+// its own (the 404 page, for one) declared the home page as its canonical.
+export const metadata = {
+  alternates: { canonical: '/' },
+};
+
 export default async function Home() {
   const [featured, allFirms, cities, services, industries] = await Promise.all([
     getFeaturedFirms(),
@@ -133,7 +139,7 @@ export default async function Home() {
         <section className="py-16 md:py-20">
           <div className="max-w-6xl mx-auto px-6">
             <h2 className="font-display text-3xl text-brand-950 mb-2">Featured Professionals</h2>
-            <p className="text-brand-600 font-body mb-8">Verified and highly rated finance experts</p>
+            <p className="text-brand-600 font-body mb-8">Firms with featured listings on FindFinancePros</p>
             <div className="grid md:grid-cols-2 gap-6">
               {featured.map((pro) => (
                 <ProfessionalCard key={pro.slug} pro={pro} />
