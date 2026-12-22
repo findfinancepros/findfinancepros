@@ -11,6 +11,8 @@ import {
   getAllIndustries,
 } from '@/lib/data';
 import { BlogViewTracker } from '@/components/AnalyticsTracker';
+import JsonLd from '@/components/JsonLd';
+import { ORG_ID } from '@/lib/structuredData';
 
 export const revalidate = 3600;
 
@@ -83,6 +85,7 @@ export default async function BlogPostPage(props) {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: 'FindFinancePros',
       url: 'https://www.findfinancepros.com',
     },
@@ -95,10 +98,7 @@ export default async function BlogPostPage(props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <BlogViewTracker slug={post.slug} title={post.title} />
       <Navbar />
 
@@ -202,7 +202,7 @@ export default async function BlogPostPage(props) {
             Find a <span className="text-warm-300">Finance Professional</span>
           </h2>
           <p className="text-white/80 font-body text-lg mb-6">
-            Browse verified fractional CFOs, FP&amp;A consultants, controllers, and bookkeeping firms — or get matched with the right fit for your business.
+            Browse fractional CFOs, FP&amp;A consultants, controllers, and bookkeeping firms — or get matched with the right fit for your business.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

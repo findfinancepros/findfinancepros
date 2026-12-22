@@ -9,11 +9,16 @@ import {
   getCityServiceCombinations,
   getAllCities,
   getAllServices,
+  getFirmFacets,
   toCard,
 } from '@/lib/data';
 import Link from 'next/link';
 import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
-import { isComboIndexable, NOINDEX } from '@/lib/seo';
+import { isComboIndexable, latestUpdate, NOINDEX } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { collectionPage, firmListItem } from '@/lib/structuredData';
+import PageIntro from '@/components/PageIntro';
+import { comboIntro, trimDescription } from '@/lib/intros';
 
 export const revalidate = 3600;
 
@@ -43,7 +48,9 @@ export async function generateMetadata(props) {
 
   return {
     title: `${service.label} in ${city.label}, ${city.province}`,
-    description: `Find verified ${service.label.toLowerCase()} professionals in ${city.label}, ${city.province}. Browse firms offering ${service.label.toLowerCase()} services.`,
+    description: trimDescription(
+      `Compare ${pros.length} firm${pros.length === 1 ? '' : 's'} offering ${service.label.toLowerCase()} in ${city.label}, ${city.province}, with their other services and contact details.`
+    ),
     alternates: { canonical: `/city/${city.slug}/${service.slug}` },
     // Combos with only one or two firms duplicate the parent city page and the
     // firms' own profiles; keep them live but out of the index.
@@ -53,7 +60,7 @@ export async function generateMetadata(props) {
 
 export default async function CityServicePage(props) {
   const params = await props.params;
-  const [city, service, pros, { byCity, byService }, allCities, allServices] =
+  const [city, service, pros, { byCity, byService }, allCities, allServices, facets] =
     await Promise.all([
       getCityBySlug(params.city),
       getServiceBySlug(params.service),
@@ -61,27 +68,27 @@ export default async function CityServicePage(props) {
       getCityServiceCombinations(),
       getAllCities(),
       getAllServices(),
+      getFirmFacets(),
     ]);
   if (!city || !service) return notFound();
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `${service.label} in ${city.label}`,
-    description: `Directory of ${service.label.toLowerCase()} professionals in ${city.label}, ${city.province}`,
+  const intro = comboIntro(city, service, facets, allServices);
+  const updated = latestUpdate(pros);
+  const jsonLd = collectionPage({
+    path: `/city/${city.slug}/${service.slug}`,
+    name: `${service.label} in ${city.label}, ${city.province}`,
+    description:
+      intro[0] || `Directory of ${service.label.toLowerCase()} professionals in ${city.label}, ${city.province}`,
     numberOfItems: pros.length,
-    itemListElement: pros.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: `https://www.findfinancepros.com/professional/${p.slug}`,
-      item: {
-        '@type': 'ProfessionalService',
-        name: p.name,
-        description: p.description,
-        areaServed: { '@type': 'City', name: city.label },
-      },
-    })),
-  };
+    items: pros.map((p, i) => firmListItem(p, i + 1, { '@type': 'City', name: city.label })),
+    dateModified: updated,
+    crumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Cities', path: '/cities' },
+      { name: city.label, path: `/city/${city.slug}` },
+      { name: service.label, path: `/city/${city.slug}/${service.slug}` },
+    ],
+  });
 
   const serviceMap = new Map(allServices.map((s) => [s.slug, s]));
   const cityMap = new Map(allCities.map((c) => [c.slug, c]));
@@ -102,10 +109,7 @@ export default async function CityServicePage(props) {
         type="city_service"
         slug={`${city.slug}/${service.slug}`}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <Navbar />
 
       <section className="hero-gradient text-white py-14 md:py-20">
@@ -127,6 +131,8 @@ export default async function CityServicePage(props) {
           </p>
         </div>
       </section>
+
+      <PageIntro paragraphs={intro} updated={updated} />
 
       <section className="py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-6">

@@ -176,6 +176,33 @@ function categoryIntro({ lead, group, cities, related, relatedLabel, relatedSent
   return paras;
 }
 
+/**
+ * @param city     { slug, label, province, country }
+ * @param service  { slug, label }
+ * @param facets   all active firm facets
+ * @param services service rows (for "also offer")
+ */
+export function comboIntro(city, service, facets, services) {
+  const here = facets.filter((f) => f.city === city.slug && f.services.includes(service.slug));
+  const n = here.length;
+  if (!n) return [];
+  const label = lowerLabel(service.label);
+  const sentences = [
+    `FindFinancePros lists ${firms(n)} in ${city.label}, ${city.province} that ${n === 1 ? 'offers' : 'offer'} ${label}.`,
+  ];
+  const rel = rankedPhrase(rank(here, (f) => f.services, service.slug), labeller(services), 3, false);
+  if (rel) {
+    sentences.push(
+      n === 1 ? `It also lists ${rel}.` : `Many of these firms also offer ${rel}.`
+    );
+  }
+  const free = here.filter((f) => f.freeConsultation).length;
+  if (free > 0 && n > 1) {
+    sentences.push(`${free} of them say they offer a free first consultation.`);
+  }
+  return [sentences.join(' ')];
+}
+
 /** Short page description for <meta name="description">, kept under ~160 chars. */
 export function trimDescription(text, max = 158) {
   const t = String(text || '').replace(/\s+/g, ' ').trim();
