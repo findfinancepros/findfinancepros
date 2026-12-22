@@ -123,7 +123,7 @@ export default function TermsPage() {
 
       <H2 id="law">11. Governing law</H2>
       <P>
-        These terms are governed by the laws of <V k="governingLaw" /> and the laws that apply there, without regard to
+        These terms are governed by the laws of <V k="governingLaw" /> and the federal laws of Canada that apply there, without regard to
         conflict of law rules. Courts located there have jurisdiction over any dispute, unless the law where you live
         gives you the right to bring a claim in your local courts.
       </P>

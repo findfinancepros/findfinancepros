@@ -1,20 +1,23 @@
 /**
  * Details used across the legal pages (privacy, terms, disclaimer,
- * corrections). Fill in every value in square brackets before these pages
- * go live: until then they render highlighted so they're easy to spot.
+ * corrections). A value in square brackets renders highlighted as a
+ * placeholder.
  *
  * The defaults marked "confirm" are proposals, not facts. Change them to
  * whatever FindFinancePros actually commits to.
  */
 export const LEGAL = {
   operatorName: 'FindFinancePros',
-  legalEntity: '[LEGAL ENTITY NAME]',
-  mailingAddress: '[MAILING ADDRESS]',
-  privacyEmail: '[PRIVACY CONTACT EMAIL]',
-  privacyOfficer: '[NAME AND TITLE OF PERSON RESPONSIBLE FOR PRIVACY]',
-  listingsEmail: '[LISTINGS CONTACT EMAIL]',
-  governingLaw: '[PROVINCE OR STATE WHOSE LAWS GOVERN THE TERMS]',
-  effectiveDate: '[EFFECTIVE DATE]',
+  legalEntity: 'FPnA People Inc.',
+  mailingAddress: 'Suite 1400, 18 King St E, Toronto, ON M5C 1C4, Canada',
+  privacyEmail: 'fahad@findfinancepros.com',
+  privacyOfficer: 'Fahad Younus, CEO',
+  listingsEmail: 'fahad@findfinancepros.com',
+  governingLaw: 'the Province of Ontario',
+  // Site launch: first commit of the site, April 12, 2026.
+  effectiveDate: 'April 12, 2026',
+  // Change to the merge date when these pages go live, and on every later edit.
+  lastUpdated: 'December 22, 2026',
 
   // Defaults to confirm.
   leadRetention: '24 months after our last contact with you',

@@ -83,6 +83,8 @@ export default function LegalPage({ title, crumb, intro, children }) {
           <div className="bg-white border border-brand-100 rounded-xl p-6 md:p-10">
             <p className="text-sm text-brand-500 font-body mb-6">
               Effective date: <V k="effectiveDate" />
+              <br />
+              Last updated: <V k="lastUpdated" />
             </p>
             {children}
           </div>
