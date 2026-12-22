@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Link from 'next/link';
 import { trackFormStart, trackEvent } from '@/lib/analytics';
 
 const MAX_DESCRIPTION = 500;
@@ -244,6 +245,14 @@ export default function SubmitFirmForm({ services, industries }) {
       </div>
 
       {errorMsg && <p className="text-sm text-red-600">{errorMsg}</p>}
+
+      <p className="text-xs text-brand-600 leading-relaxed">
+        By submitting, you confirm that you are authorized to list this firm and that the details are accurate. Once
+        approved, the firm&rsquo;s name, contact details, description, services and industries will be published on
+        FindFinancePros. You agree to our{' '}
+        <Link href="/terms" className="underline hover:text-brand-800">Terms of Use</Link> and{' '}
+        <Link href="/privacy" className="underline hover:text-brand-800">Privacy Policy</Link>.
+      </p>
 
       <button
         type="submit"

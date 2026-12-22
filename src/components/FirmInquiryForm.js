@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { trackFormStart, trackEvent } from '@/lib/analytics';
 
 export default function FirmInquiryForm({ firmName, firmSlug, firmEmail, firmCity }) {
@@ -179,6 +180,12 @@ export default function FirmInquiryForm({ firmName, firmSlug, firmEmail, firmCit
                     {error}
                   </p>
                 )}
+
+                <p className="text-xs text-white/60 leading-relaxed">
+                  We send your name, contact details and message to {firmName} so they can reply, and keep a copy.
+                  See our{' '}
+                  <Link href="/privacy" className="underline hover:text-warm-300">Privacy Policy</Link>.
+                </p>
 
                 <button
                   type="submit"

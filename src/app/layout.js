@@ -1,6 +1,7 @@
 import Script from 'next/script';
 import './globals.css';
 import BackToTop from '@/components/BackToTop';
+import CookieConsent from '@/components/legal/CookieConsent';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -62,6 +63,17 @@ export default function RootLayout({ children }) {
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 window.gtag = gtag;
+                gtag('consent', 'default', {
+                  ad_storage: 'denied',
+                  ad_user_data: 'denied',
+                  ad_personalization: 'denied',
+                  analytics_storage: 'denied',
+                });
+                try {
+                  if (localStorage.getItem('ffp-cookie-consent') === 'granted') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                  }
+                } catch (e) {}
                 gtag('js', new Date());
                 gtag('config', '${GA_ID}');
               `}
@@ -70,6 +82,7 @@ export default function RootLayout({ children }) {
         )}
         {children}
         <BackToTop />
+        <CookieConsent />
       </body>
     </html>
   );
