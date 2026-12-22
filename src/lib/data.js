@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { supabase } from './supabase';
 
 // -- Shape transformers -------------------------------------------------------
@@ -107,6 +108,78 @@ export async function getAllFirms() {
       .order('name', { ascending: true })
   );
   return enrichFirms(rows);
+}
+
+// Lightweight per-firm columns for counts, page introductions and the
+// sitemap. Selecting '*' for every firm returns several MB per request (over
+// Next's 2MB data-cache limit); these columns are a fraction of that.
+// Wrapped in React cache() so one render reads them once.
+const FACET_COLUMNS =
+  'slug, city, province, country, services, industries, updated_at, long_description, free_consultation';
+
+export const getFirmFacets = cache(async () => {
+  const rows = [];
+  let from = 0;
+  while (true) {
+    const { data, error } = await supabase
+      .from('firms')
+      .select(FACET_COLUMNS)
+      .eq('status', 'active')
+      .order('slug', { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    const batch = data || [];
+    rows.push(...batch);
+    if (batch.length < PAGE_SIZE) break;
+    from += PAGE_SIZE;
+  }
+  return rows.map((r) => ({
+    slug: r.slug,
+    city: r.city,
+    province: r.province,
+    country: r.country,
+    services: r.services || [],
+    industries: r.industries || [],
+    updatedAt: r.updated_at,
+    longDescription: r.long_description || null,
+    freeConsultation: r.free_consultation === true,
+  }));
+});
+
+// One page of a firm listing, in the same order the full listings used
+// (featured/priority first, then name). `slug` breaks ties so page boundaries
+// are stable. Returns { firms, total }.
+export async function getFirmsPage({ service, industry, page = 1, pageSize = 24 }) {
+  const from = (page - 1) * pageSize;
+  let q = supabase.from('firms').select('*', { count: 'exact' }).eq('status', 'active');
+  if (service) q = q.contains('services', [service]);
+  if (industry) q = q.contains('industries', [industry]);
+  const { data, error, count } = await q
+    .order('priority_score', { ascending: false })
+    .order('name', { ascending: true })
+    .order('slug', { ascending: true })
+    .range(from, from + pageSize - 1);
+  if (error) throw error;
+  return { firms: await enrichFirms(data || []), total: count || 0 };
+}
+
+// Only the fields a listing card needs. Client components receive their props
+// serialized into the page, so passing whole firm records (long descriptions,
+// team lists) bloats every listing page.
+export function toCard(pro) {
+  return {
+    slug: pro.slug,
+    name: pro.name,
+    contact: pro.contact,
+    title: pro.title,
+    cityLabel: pro.cityLabel,
+    province: pro.province,
+    country: pro.country,
+    description: pro.description,
+    serviceLabels: pro.serviceLabels,
+    featured: pro.featured,
+    createdAt: pro.createdAt,
+  };
 }
 
 export async function getFirmBySlug(slug) {

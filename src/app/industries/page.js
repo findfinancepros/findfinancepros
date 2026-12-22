@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { getAllIndustries, getAllFirms } from '@/lib/data';
+import { getAllIndustries, getFirmFacets } from '@/lib/data';
 
 export const revalidate = 3600;
 
@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 export default async function IndustriesPage() {
-  const [industries, allFirms] = await Promise.all([getAllIndustries(), getAllFirms()]);
+  const [industries, allFirms] = await Promise.all([getAllIndustries(), getFirmFacets()]);
 
   const industryFirmCounts = allFirms.reduce((acc, f) => {
     (f.industries || []).forEach((s) => {

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { getAllFirms, getFirmBySlug, getFirmsByCity, getCityServiceCombinations } from '@/lib/data';
+import { getFirmFacets, getFirmBySlug, getFirmsByCity, getCityServiceCombinations } from '@/lib/data';
 import { industries as allIndustries } from '@/data/directory';
 import Link from 'next/link';
 import {
@@ -14,7 +14,9 @@ import { isFirmIndexable, NOINDEX } from '@/lib/seo';
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const firms = await getAllFirms();
+  // Slugs only: selecting every column for all firms exceeds Next's 2MB
+  // data-cache limit at build time.
+  const firms = await getFirmFacets();
   return firms.map((p) => ({ slug: p.slug }));
 }
 
