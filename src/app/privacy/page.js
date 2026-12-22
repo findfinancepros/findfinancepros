@@ -52,6 +52,11 @@ export default function PrivacyPage() {
           and industries, and the name, title, email address, phone number and LinkedIn profile of the contact person.
         </li>
         <li>
+          <strong>Firm accounts:</strong> if you claim a listing, your email address, your name and role at the firm,
+          anything you tell us to support the claim, the changes you make to the listing, any logo you upload, and a
+          record of when you signed in. We email you a one-time code to sign in, so we do not store a password.
+        </li>
+        <li>
           <strong>Emails you send us</strong>, including requests to correct or remove a listing.
         </li>
       </UL>
@@ -93,6 +98,7 @@ export default function PrivacyPage() {
         <li>To pass your request to the firm you asked to contact, or to firms we match you with.</li>
         <li>To send you a confirmation of your request and follow up about it.</li>
         <li>To review, publish, update, correct and remove listings.</li>
+        <li>To let firms claim and manage their listings, and to check that the person managing a listing is authorized to.</li>
         <li>To run, secure and improve the site, including fighting spam and fraud.</li>
         <li>To meet legal obligations and to enforce our <A href="/terms">Terms of Use</A>.</li>
       </UL>
@@ -107,7 +113,8 @@ export default function PrivacyPage() {
         <li>
           <strong>With firms.</strong> When you use a firm&rsquo;s Request Introduction form, we send your name, contact
           details and message to that firm. When you submit a Get Matched request, we may share your request with firms
-          we think can help. Once a firm has your information, its own privacy practices apply.
+          we think can help. A firm that has claimed its listing can also see the requests sent to it in its dashboard.
+          Once a firm has your information, its own privacy practices apply.
         </li>
         <li>
           <strong>With service providers</strong> who work for us under contract and may use the information only to
@@ -142,6 +149,8 @@ export default function PrivacyPage() {
         <li>
           <strong>Necessary:</strong> we store your cookie choice in your browser&rsquo;s local storage (under the name{' '}
           <code>{'ffp-cookie-consent'}</code>) so we don&rsquo;t ask again on every page. This is not shared with anyone.
+          If you sign in to manage a firm listing, we also keep your sign-in session in local storage (under the name{' '}
+          <code>{'ffp-firm-auth'}</code>) until you sign out.
         </li>
         <li>
           <strong>Analytics (optional):</strong> Google Analytics cookies (<code>_ga</code> and <code>_ga_*</code>), which
@@ -161,6 +170,10 @@ export default function PrivacyPage() {
           List Your Firm submissions: for as long as the listing is live, or up to {LEGAL.submissionRetention}.
         </li>
         <li>Listing information: for as long as the listing is live, then removed or anonymized.</li>
+        <li>
+          Firm accounts: while you manage the listing. We keep the record of claims and listing changes for up to{' '}
+          {LEGAL.accountRecordRetention} after that, to settle questions about who changed what.
+        </li>
         <li>Google Analytics data: no longer than 14 months.</li>
         <li>Server logs: for the short period set by our hosting provider.</li>
       </UL>

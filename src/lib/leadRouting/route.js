@@ -18,7 +18,7 @@ import { firmEmail, visitorEmail, ownerEmail, serviceLabels, OWNER_EMAIL, SITE_U
 
 const FROM = 'FindFinancePros <noreply@findfinancepros.com>';
 const FIRM_FIELDS =
-  'id, slug, name, email, city, city_label, province, country, services, plan, priority_score, status, leads_opt_out';
+  'id, slug, name, email, city, city_label, province, country, services, plan, priority_score, status, leads_opt_out, claimed';
 
 export function routingConfig(env) {
   const enabled = env.LEAD_ROUTING_ENABLED === 'true';
@@ -302,7 +302,11 @@ export async function handleLead({ input, ip, supabase, resend, env }) {
       const q = `f=${encodeURIComponent(firm.id)}&t=${token}${isTest ? '&test=1' : ''}`;
       const stopUrl = `${cfg.baseUrl}/leads/stop?${q}`;
       const oneClick = `${cfg.baseUrl}/api/leads/stop?${q}`;
-      const msg = firmEmail({ lead: view, firm, labels, scope: pick.scope, stopUrl });
+      // Claim link only once claims are switched on (CLAIMS_ENABLED).
+      const claimsOn = env.CLAIMS_ENABLED === 'true';
+      const claimUrl = claimsOn && !firm.claimed ? `${cfg.baseUrl}/claim/${encodeURIComponent(firm.slug)}` : null;
+      const dashboardUrl = claimsOn && firm.claimed ? `${cfg.baseUrl}/dashboard` : null;
+      const msg = firmEmail({ lead: view, firm, labels, scope: pick.scope, stopUrl, claimUrl, dashboardUrl });
       const result = await send(resend, {
         from: FROM,
         to,

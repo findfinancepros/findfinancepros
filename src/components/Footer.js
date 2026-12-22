@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CookieSettingsButton from '@/components/legal/CookieSettingsButton';
+import { claimsEnabled } from '@/lib/claims/config';
 
 export default function Footer() {
   return (
@@ -20,6 +21,9 @@ export default function Footer() {
             <div className="space-y-2 text-sm">
               <Link href="/blog" className="block text-warm-300 hover:text-warm-200 transition-colors">Read Our Blog →</Link>
               <Link href="/submit" className="block text-warm-300 hover:text-warm-200 transition-colors">List Your Firm →</Link>
+              {claimsEnabled() && (
+                <Link href="/dashboard" className="block hover:text-warm-300 transition-colors">Firm sign-in</Link>
+              )}
             </div>
           </div>
 

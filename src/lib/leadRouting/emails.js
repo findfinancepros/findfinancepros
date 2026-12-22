@@ -33,7 +33,7 @@ function place(lead) {
   return [lead.cityLabel, lead.provinceLabel].filter(Boolean).join(', ');
 }
 
-function shell(inner, footer) {
+export function shell(inner, footer) {
   return `<!doctype html>
 <html>
   <body style="margin:0;padding:24px;background:#f6f7f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111">
@@ -45,18 +45,18 @@ function shell(inner, footer) {
 </html>`;
 }
 
-function header(title, sub) {
+export function header(title, sub) {
   return `<div style="padding:20px 24px;background:#0e221c;color:#fff">
         <h1 style="margin:0;font-size:18px">${escapeHtml(title)}</h1>
         ${sub ? `<p style="margin:6px 0 0;font-size:13px;color:#d4a853">${escapeHtml(sub)}</p>` : ''}
       </div>`;
 }
 
-function p(text) {
+export function p(text) {
   return `<p style="margin:0 0 14px;line-height:1.6;font-size:15px">${text}</p>`;
 }
 
-function detailRows(rows) {
+export function detailRows(rows) {
   return `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows
     .map(
       ([label, value]) => `
@@ -70,7 +70,7 @@ function detailRows(rows) {
     .join('')}</table>`;
 }
 
-function textRows(rows) {
+export function textRows(rows) {
   return rows.map(([label, value]) => `${label}: ${value && String(value).trim() ? value : 'Not given'}`).join('\n');
 }
 
@@ -96,7 +96,7 @@ function leadRows(lead, labels, { locked = false } = {}) {
  * @param {'full'|'preview'} opts.visibility  'preview' hides the visitor's
  *   contact details. Not used yet; it is here for the later locked-lead step.
  */
-export function firmEmail({ lead, firm, labels, scope, stopUrl, visibility = 'full' }) {
+export function firmEmail({ lead, firm, labels, scope, stopUrl, claimUrl = null, dashboardUrl = null, visibility = 'full' }) {
   const locked = visibility === 'preview';
   const where = place(lead) || 'your area';
   const what = labels.length ? joinList(labels) : 'finance and accounting help';
@@ -115,8 +115,19 @@ export function firmEmail({ lead, firm, labels, scope, stopUrl, visibility = 'fu
   const replyLine = locked
     ? 'The client\u2019s contact details are hidden in this preview.'
     : `Reply to this email to answer ${firstName} directly.`;
-  const claimLine =
-    'Free listing claims are coming soon. Once they open, you can update your profile and see every request sent to you.';
+  let claimLine;
+  let claimHtml;
+  if (dashboardUrl) {
+    claimLine = `You can see this request and update your listing in your FindFinancePros dashboard: ${dashboardUrl}`;
+    claimHtml = `You can see this request and update your listing in your <a href="${escapeHtml(dashboardUrl)}" style="color:#0e221c">FindFinancePros dashboard</a>.`;
+  } else if (claimUrl) {
+    claimLine = `Claim your free listing to update your profile and see every request sent to you: ${claimUrl}`;
+    claimHtml = `<a href="${escapeHtml(claimUrl)}" style="color:#0e221c">Claim your free listing</a> to update your profile and see every request sent to you.`;
+  } else {
+    claimLine =
+      'Free listing claims are coming soon. Once they open, you can update your profile and see every request sent to you.';
+    claimHtml = escapeHtml(claimLine);
+  }
   const whyLine = `You are receiving this because ${firm.name} is listed on FindFinancePros with this email address, and this request matches the location and services on your listing. FindFinancePros does not charge for this introduction.`;
   const stopLine = `To stop receiving client requests, use this link: ${stopUrl}. You can also email ${OWNER_EMAIL}.`;
 
@@ -131,7 +142,7 @@ export function firmEmail({ lead, firm, labels, scope, stopUrl, visibility = 'fu
       ${detailRows(rows)}
       <div style="padding:20px 24px 4px">
         ${p(escapeHtml(replyLine))}
-        ${p(`<span style="color:#475569">${escapeHtml(claimLine)}</span>`)}
+        ${p(`<span style="color:#475569">${claimHtml}</span>`)}
       </div>`,
     `${escapeHtml(whyLine)}<br /><br />
      To stop receiving client requests, <a href="${escapeHtml(stopUrl)}" style="color:#475569">click here</a>, or email

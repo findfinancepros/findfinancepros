@@ -46,6 +46,7 @@ function rowToFirm(row, serviceMap = null) {
     acceptsNewClients: row.accepts_new_clients !== false,
     team: Array.isArray(row.team) ? row.team : [],
     verifiedWebsite: row.verified_website === true,
+    claimed: row.claimed === true,
   };
 }
 

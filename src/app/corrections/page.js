@@ -1,5 +1,6 @@
 import LegalPage, { V, Email, H2, P, UL, A } from '@/components/legal/LegalPage';
 import { LEGAL } from '@/lib/legal';
+import { claimsEnabled } from '@/lib/claims/config';
 
 export const metadata = {
   title: 'Corrections and Removals',
@@ -25,6 +26,13 @@ export default function CorrectionsPage() {
       </UL>
 
       <H2 id="how">2. How to ask</H2>
+      {claimsEnabled() && (
+        <P>
+          If you work at the firm, the quickest way is to claim the listing for free: open the firm&rsquo;s page and
+          choose &ldquo;Claim this listing&rdquo;. Once it is yours, you can correct most details yourself. To remove a
+          listing, or if you can&rsquo;t claim it, email us as described below.
+        </P>
+      )}
       <P>Email <Email k="listingsEmail" /> with:</P>
       <UL>
         <li>the address of the listing page (for example, www.findfinancepros.com/professional/your-firm);</li>
