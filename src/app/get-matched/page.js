@@ -17,7 +17,8 @@ const BASE_METADATA = {
 // generateMetadata runs per-request so we can read searchParams. Query-
 // parameter variants (e.g. /get-matched?firm=xxx) keep the same canonical
 // tag but are marked noindex so Google stops indexing them as separate pages.
-export function generateMetadata({ searchParams }) {
+export async function generateMetadata(props) {
+  const searchParams = await props.searchParams;
   const hasParams = searchParams && Object.keys(searchParams).length > 0;
   if (!hasParams) return BASE_METADATA;
   return {
