@@ -16,6 +16,15 @@ const MERGED_SERVICES = {
 //   select slug, city from firms where status = 'inactive';
 const RETIRED_FIRMS = require('./src/data/retired-firms.json');
 
+// Duplicate city rows merged into one (Dec 22, 2026). Their firms now use
+// the kept slug, so old city URLs redirect permanently to it.
+const MERGED_CITIES = {
+  'london-ca': 'london',
+  'london-ontario': 'london',
+  'burlington-on': 'burlington',
+  'richmond-va': 'richmond',
+};
+
 const nextConfig = {
   async redirects() {
     const mergedServices = Object.entries(MERGED_SERVICES).flatMap(([from, to]) => [
@@ -27,7 +36,11 @@ const nextConfig = {
       destination: `/city/${city}`,
       permanent: true,
     }));
-    return [...mergedServices, ...retiredFirms];
+    const mergedCities = Object.entries(MERGED_CITIES).flatMap(([from, to]) => [
+      { source: `/city/${from}`, destination: `/city/${to}`, permanent: true },
+      { source: `/city/${from}/:service`, destination: `/city/${to}/:service`, permanent: true },
+    ]);
+    return [...mergedServices, ...mergedCities, ...retiredFirms];
   },
 };
 
