@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { newsletterConfig } from '@/lib/newsletter/config';
+import BeehiivForm from '@/components/BeehiivForm';
 
 /**
  * Sign-up box for the newsletter, hosted by beehiiv. Shows nothing until
- * NEWSLETTER_BEEHIIV_EMBED_ID is set (see src/lib/newsletter/config.js).
+ * NEWSLETTER_BEEHIIV_FORM_ID is set (see src/lib/newsletter/config.js).
  * The form itself is beehiiv's, so the email address goes straight to
  * beehiiv and is never stored in our database.
  */
@@ -24,14 +25,7 @@ export default function NewsletterSignup() {
           </p>
         </div>
         <div className="md:col-span-6">
-          <iframe
-            src={cfg.embedUrl}
-            title={`Subscribe to ${cfg.name}`}
-            className="w-full rounded-md"
-            style={{ height: 52, border: 0, background: 'transparent' }}
-            loading="lazy"
-            data-test-id="beehiiv-embed"
-          />
+          <BeehiivForm formId={cfg.formId} />
           <p className="text-xs text-white/50 mt-2 leading-relaxed">
             By subscribing you agree to receive {cfg.name} by email from FPnA People Inc., Suite 1400, 18 King St E,
             Toronto, ON M5C 1C4. You can unsubscribe at any time from any issue. See our{' '}
