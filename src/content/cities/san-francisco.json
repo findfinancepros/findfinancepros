@@ -1,0 +1,212 @@
+{
+  "slug": "san-francisco",
+  "checked": "2026-12-25",
+  "title": "San Francisco Accountants, CPAs and Tax Firms",
+  "h1": "San Francisco accountants, CPAs and tax firms",
+  "metaDescription": "{count} accounting and tax firms for San Francisco startups, builders and nonprofits, with prices we checked and the city’s March 1, 2027 tax deadline.",
+  "intro": "<p>FindFinancePros lists {count} firms that serve San Francisco. Several have their office elsewhere in the Bay Area, including Oakland, Berkeley, Hayward and Walnut Creek, so ask where you would meet. Start with the kind of work you need. If you do business in the city, note March 1, 2027, when the city’s registration and tax form is due.</p>",
+  "needs": {
+    "note": "We grouped firms by the work and clients they describe on their listing or website. Names run A to Z. The order says nothing about quality.",
+    "groups": [
+      {
+        "need": "A startup that is raising money",
+        "firms": [
+          "cfo-growth-advisors",
+          "countsy",
+          "finity-san-francisco",
+          "frank-rimerman-co-san-fran"
+        ]
+      },
+      {
+        "need": "Builders, architects and designers",
+        "firms": [
+          "basta-sf",
+          "baycpa-sf"
+        ]
+      },
+      {
+        "need": "Nonprofits and affordable housing",
+        "firms": [
+          "henry-levy-group-san-fran",
+          "hood-strong-llp-san-fran",
+          "lindquist-von-husen",
+          "sdmayer-sf"
+        ]
+      },
+      {
+        "need": "An audit of your financial statements",
+        "firms": [
+          "bpm-sf",
+          "hood-strong-llp-san-fran",
+          "lindquist-von-husen",
+          "navolio-tallman-sf",
+          "safe-harbor-cpa",
+          "sdmayer-sf"
+        ]
+      },
+      {
+        "need": "Family offices, estates and trusts",
+        "firms": [
+          "frank-rimerman-co-san-fran",
+          "gga-cpa-sf",
+          "navolio-tallman-sf"
+        ]
+      },
+      {
+        "need": "Income or owners in another country",
+        "firms": [
+          "gga-cpa-sf",
+          "henry-levy-group-san-fran",
+          "safe-harbor-cpa"
+        ]
+      },
+      {
+        "need": "A letter from the IRS or the Franchise Tax Board",
+        "firms": [
+          "basta-sf",
+          "safe-harbor-cpa"
+        ]
+      },
+      {
+        "need": "Cannabis and other regulated products",
+        "firms": [
+          "treestar-sf"
+        ]
+      },
+      {
+        "need": "Books and tax returns for a small business",
+        "firms": [
+          "asnani-cpa",
+          "clearpath-cfo-advisory-san-fran",
+          "saybe-lefkowitz-inc-san-fran",
+          "sk-accountancy-san-fran",
+          "tax-financial-pros-east-bay-san-fran"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>We found two firms on this page that publish their own rates. Neither is based in the city. ClearPath’s California office is in Walnut Creek and Asnani CPA’s is in Hayward. Both sort prices by the size of your business.</p>",
+    "rows": [
+      {
+        "firm": "asnani-cpa",
+        "service": "Solo owner plan: books, tax planning and tax preparation, 1 to 3 employees",
+        "price": "$500 to $900 a month",
+        "url": "https://www.asnanicpa.com/services",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "asnani-cpa",
+        "service": "Small business plan: adds CFO meetings, 3 to 15 employees",
+        "price": "$900 to $1,500 a month",
+        "url": "https://www.asnanicpa.com/services",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "asnani-cpa",
+        "service": "Scaling business plan: adds CFO dashboards and advanced payroll",
+        "price": "$1,500 to $2,500 a month",
+        "url": "https://www.asnanicpa.com/services",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "clearpath-cfo-advisory-san-fran",
+        "service": "Bookkeeping, under $1M revenue",
+        "price": "$325 a month",
+        "url": "https://clearpath-cfo.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "clearpath-cfo-advisory-san-fran",
+        "service": "Bookkeeping, $1M to $5M revenue",
+        "price": "$725 a month",
+        "url": "https://clearpath-cfo.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "clearpath-cfo-advisory-san-fran",
+        "service": "Corporate tax return, under $1M revenue",
+        "price": "$1,799 a year",
+        "url": "https://clearpath-cfo.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "clearpath-cfo-advisory-san-fran",
+        "service": "Corporate tax return, $1M to $5M revenue",
+        "price": "$2,499 a year",
+        "url": "https://clearpath-cfo.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "clearpath-cfo-advisory-san-fran",
+        "service": "Fractional CFO, under $1M revenue",
+        "price": "$1,500 a month, plus $1,000 setup and an annual contract",
+        "url": "https://clearpath-cfo.com/pricing/",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>The two are not like for like. Asnani’s monthly plans include tax preparation, while ClearPath lists the corporate return as a separate yearly charge. Ask either firm whether the San Francisco city return is part of the quote.</p>"
+  },
+  "dates": {
+    "heading": "San Francisco filing dates for 2027",
+    "rows": [
+      [
+        "W-2 wage statements for your 2026 staff",
+        "February 1, 2027"
+      ],
+      [
+        "City registration renewal and annual business tax form",
+        "March 1, 2027. The usual date, the last day of February, is a Sunday"
+      ],
+      [
+        "Partnerships, multi-member LLCs and S corporations, federal and California",
+        "March 15, 2027"
+      ],
+      [
+        "C corporations, federal and California",
+        "April 15, 2027"
+      ],
+      [
+        "Yearly $800 LLC tax for 2027",
+        "April 15, 2027"
+      ],
+      [
+        "Estimated LLC fee for 2027, if California income is $250,000 or more",
+        "June 15, 2027"
+      ]
+    ],
+    "note": "<p>These dates are for businesses with a calendar tax year. They come from <a href=\"https://www.irs.gov/publications/p509\">IRS Publication 509</a>, the <a href=\"https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html\">Franchise Tax Board’s business due dates</a> and the <a href=\"https://sftreasurer.org/\">San Francisco Treasurer and Tax Collector</a>.</p>"
+  },
+  "local": {
+    "heading": "What San Francisco and California charge a business",
+    "html": "<h3>City registration</h3><p>You must <a href=\"https://sftreasurer.org/business/register-business\">register with the city</a> if you have a fixed place of business in San Francisco, work here on any part of seven days in a tax year, or have more than $500,000 of gross receipts allocated to the city. Registration is renewed every year. The <a href=\"https://sftreasurer.org/business/renew-business-registration\">2026-27 fee</a> started at $55 for businesses with up to $100,000 of San Francisco receipts, and it rises with receipts.</p><p>A new business may not have to pay the first fee. A <a href=\"https://media.api.sf.gov/documents/o0134-26.pdf\">2026 city ordinance</a> extends the first-year waiver to June 30, 2027, or until the money set aside runs out. It covers new businesses that expect $5 million or less in San Francisco receipts. It does not cover renewals.</p><h3>City gross receipts tax</h3><p><a href=\"https://sftreasurer.org/proposition-m-2024-business-tax-reform\">Proposition M</a> raised the small business exemption to $5 million of San Francisco gross receipts, starting with the 2025 tax year. It also put the tax return and the registration renewal on one form.</p><h3>California LLC tax and fee</h3><p>An LLC organized or doing business in California owes <a href=\"https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html\">$800 a year</a>. It owes a further fee once California income reaches $250,000.</p><table><thead><tr><th>Income from California</th><th>LLC fee</th></tr></thead><tbody><tr><td>$250,000 to $499,999</td><td>$900</td></tr><tr><td>$500,000 to $999,999</td><td>$2,500</td></tr><tr><td>$1,000,000 to $4,999,999</td><td>$6,000</td></tr><tr><td>$5,000,000 or more</td><td>$11,790</td></tr></tbody></table>"
+  },
+  "licence": {
+    "heading": "Look up a California CPA",
+    "html": "<p>Start at the California Board of Accountancy’s <a href=\"https://www.dca.ca.gov/cba/consumers/license-lookup.shtml\">License Lookup page</a> and pick the link for a California CPA, then the one for a California firm. Check both, because a firm license does not tell you who will do your work. The page has separate links for people and firms licensed in other states.</p><ol><li>Enter the CPA’s current last name. The search does not find former names.</li><li>Look for the status “Clear”. “Delinquent” and “Inactive” mean the person may not practice.</li><li>If a bank or investor wants an audit, read the experience field. An “A” means the CPA may sign audit reports. A “G” means they may not.</li></ol><p>The board explains each status on its <a href=\"https://www.dca.ca.gov/cba/consumers/about-lookup.shtml\">guide to the lookup</a>.</p>"
+  },
+  "faqs": [
+    {
+      "q": "My company is outside San Francisco but I have clients there. Do I register?",
+      "a": "You may have to. The city’s test includes working or providing services in San Francisco on any part of seven days in a tax year, or having more than $500,000 of gross receipts allocated to the city. You can meet either one without an office here."
+    },
+    {
+      "q": "My sales are under $5 million. Is there anything to do by March 1?",
+      "a": "Yes. The $5 million exemption is for the gross receipts tax. The registration renewal and its fee are still due, and the city now collects both on the same form."
+    },
+    {
+      "q": "My LLC made no money. Do I still owe California $800?",
+      "a": "Yes, if it is organized or doing business in California. The Franchise Tax Board says the tax is due even when the LLC is not conducting business, until you cancel the LLC."
+    },
+    {
+      "q": "Can I get more time to file the San Francisco return?",
+      "a": "In 2026 the city let businesses that qualified extend filing to November 30. Payment was still due at the start of March. Check the Treasurer’s site for the 2027 terms before you count on it."
+    }
+  ],
+  "nearby": [
+    "san-jose",
+    "santa-clara",
+    "santa-rosa"
+  ],
+  "disclosure": false
+}

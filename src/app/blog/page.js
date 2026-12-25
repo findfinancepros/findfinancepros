@@ -7,9 +7,9 @@ import { getAllBlogPosts } from '@/lib/data';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Blog — Guides & Insights for Finance Leaders',
+  title: 'Guides to Accounting, Tax and CFO Costs',
   description:
-    'Guides, insights, and comparisons to help business owners and finance leaders navigate fractional CFO services, FP&A, controllership, and bookkeeping.',
+    'What accountants, bookkeepers and fractional CFOs charge, how to choose one and when tax returns are due, for business owners in the US and Canada.',
   alternates: { canonical: '/blog' },
   openGraph: {
     title: 'FindFinancePros Blog',
@@ -36,7 +36,7 @@ export default async function BlogIndexPage() {
             Guides &amp; <span className="text-warm-300">Insights</span>
           </h1>
           <p className="text-white/80 font-body text-lg max-w-2xl mb-4">
-            Useful guides for business owners, executives, and sponsors — from hiring a fractional CFO to understanding FP&amp;A, controllership, and bookkeeping.
+            What accountants, bookkeepers and fractional CFOs charge, how to choose one, and when your returns are due.
           </p>
           <p className="text-warm-300 font-body text-sm uppercase tracking-wider">
             {posts.length} {posts.length === 1 ? 'article' : 'articles'}

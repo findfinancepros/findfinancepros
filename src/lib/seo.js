@@ -10,14 +10,30 @@
 // page can never be noindexed yet still advertised in the sitemap (a
 // contradiction Google treats as a quality signal in its own right).
 
-/** A city+service page needs at least this many firms to be worth indexing. */
-export const MIN_FIRMS_FOR_COMBO_INDEX = 3;
+/** A city or city+service page needs at least this many firms to be worth indexing. */
+export const MIN_FIRMS_FOR_COMBO_INDEX = 5;
+export const MIN_FIRMS_FOR_CITY_INDEX = 5;
+
+/**
+ * When a city+service page would list at least this share of the city's own
+ * firms, it repeats the city page. 204 of the 640 indexed combos listed exactly
+ * the same firms as their city. Those redirect to the city page instead.
+ */
+export const COMBO_MERGE_SHARE = 0.8;
+
+export function isComboMerged(comboCount, cityCount) {
+  return cityCount > 0 && comboCount > 0 && comboCount / cityCount >= COMBO_MERGE_SHARE;
+}
+
+export function isCityIndexable(firmCount) {
+  return (firmCount || 0) >= MIN_FIRMS_FOR_CITY_INDEX;
+}
 
 /** A firm profile needs a write-up at least this long to be worth indexing. */
 export const MIN_LONG_DESCRIPTION_CHARS = 300;
 
 /**
- * City+service combos below the threshold list one or two firms that already
+ * City+service combos below the threshold list a few firms that already
  * appear on the firm's own profile and on the parent city page, so they add no
  * information Google can't get elsewhere.
  */
@@ -35,8 +51,8 @@ export function isFirmIndexable(pro) {
 }
 
 /**
- * City, service and industry pages follow the same rule as city+service
- * combos: with fewer than three firms the page is a near-empty template.
+ * A service or industry page with fewer than three firms is a near-empty
+ * template.
  * Six services currently have no firms at all.
  */
 export const MIN_FIRMS_FOR_CATEGORY_INDEX = 3;

@@ -88,3 +88,25 @@ h1, h2, h3 {
   font-style: italic;
 }
 .prose-article strong { color: #0e221c; font-weight: 600; }
+/* Tables scroll sideways on a phone instead of widening the page. */
+.prose-article table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 1.25em 0;
+}
+.prose-article th,
+.prose-article td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6em 0.9em;
+  border-bottom: 1px solid #dfe8e3;
+  min-width: 7rem;
+}
+.prose-article th { background: #f1f6f3; color: #1c3c33; font-weight: 600; }
+/* Shorter text blocks on city pages. */
+.prose-guide p { margin-bottom: 0.9em; line-height: 1.65; }
+.prose-guide h3 { font-size: 1.1rem; margin-top: 1.2em; margin-bottom: 0.4em; }

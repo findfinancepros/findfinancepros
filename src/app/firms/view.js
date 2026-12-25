@@ -11,9 +11,9 @@ import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
 
 export function firmsMetadata(page = 1) {
   return {
-    title: page > 1 ? `Browse All Firms — Page ${page}` : 'Browse All Firms — FindFinancePros',
+    title: page > 1 ? `All Accounting and Finance Firms, page ${page}` : 'All Accounting, Tax and Finance Firms',
     description:
-      'Browse the complete finance firms directory — fractional CFOs, FP&A consultants, controllers, and bookkeeping firms across the United States and Canada.',
+      'Every firm in the FindFinancePros directory: accounting, tax, bookkeeping, controller and fractional CFO firms across the United States and Canada.',
     alternates: { canonical: page > 1 ? `/firms/page/${page}` : '/firms' },
   };
 }

@@ -1,0 +1,197 @@
+{
+  "slug": "los-angeles",
+  "checked": "2026-12-25",
+  "title": "Los Angeles CPAs, Tax Preparers and Bookkeepers",
+  "h1": "Los Angeles CPAs, tax preparers and bookkeepers",
+  "metaDescription": "{count} Los Angeles CPA and bookkeeping firms, sorted by film work, rentals, imports and more, plus the city business tax renewal due before March 1.",
+  "intro": "<p>There are {count} Los Angeles firms in this directory, from a Sunset Boulevard practice focused on real estate to a Long Beach CPA who works with importers. Pick the line of work closest to yours below. If you freelance or run a loan-out company, read the city tax section too, because one late form can cost you an exemption.</p>",
+  "needs": {
+    "note": "Each group reflects what a firm’s own site or listing says about its clients. A firm can appear more than once. The lists are alphabetical.",
+    "groups": [
+      {
+        "need": "People who work in film, TV and entertainment",
+        "firms": [
+          "gaytan-leevan-la",
+          "jarrar-cpa-la",
+          "john-weldon-cpa-la",
+          "lalea-black-la",
+          "velin-associates-la"
+        ]
+      },
+      {
+        "need": "Royalties and profit participation",
+        "firms": [
+          "green-hasson-janks",
+          "miller-kaplan"
+        ]
+      },
+      {
+        "need": "Rental property and 1031 exchanges",
+        "firms": [
+          "elias-lavi-cpa-70nog1",
+          "gaytan-leevan-la",
+          "john-weldon-cpa-la",
+          "ramirez-tax-advisory-los-ange"
+        ]
+      },
+      {
+        "need": "Importers, warehouses and manufacturers",
+        "firms": [
+          "pelletier-leo-llp-los-ange",
+          "john-ellis-la"
+        ]
+      },
+      {
+        "need": "Shops and online stores that want weekly reports",
+        "firms": [
+          "jpz-bookkeeping-los-angeles"
+        ]
+      },
+      {
+        "need": "A lawsuit or a money dispute",
+        "firms": [
+          "arxis-westlake-la",
+          "gursey-schneider",
+          "velin-associates-la"
+        ]
+      },
+      {
+        "need": "Nonprofits",
+        "firms": [
+          "green-hasson-janks",
+          "la-financial-management",
+          "miller-kaplan",
+          "windes-cpa"
+        ]
+      },
+      {
+        "need": "A company or benefit plan audit",
+        "firms": [
+          "green-hasson-janks",
+          "hcvt-la",
+          "miller-kaplan",
+          "rose-snyder-jacobs-los-ange",
+          "singer-lewak-la",
+          "windes-cpa"
+        ]
+      },
+      {
+        "need": "An office in or near the San Fernando Valley",
+        "firms": [
+          "fact-professional",
+          "la-financial-management",
+          "miller-kaplan",
+          "rose-snyder-jacobs-los-ange"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Published prices are rare here. Three firms on this page show their own. JPZ charges by the week, so multiply before you compare it with a monthly quote.</p>",
+    "rows": [
+      {
+        "firm": "dark-horse-cpas",
+        "service": "Tax assessment, a review the firm does before tax advice",
+        "price": "From $3,000",
+        "url": "https://darkhorse.cpa/business-solutions/taxes/business-tax-strategy-cpa",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "jpz-bookkeeping-los-angeles",
+        "service": "Weekly reports, payroll and cash flow planning",
+        "price": "$875 to $1,500 a week",
+        "url": "https://jpzfinancial.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "jpz-bookkeeping-los-angeles",
+        "service": "Fractional CFO",
+        "price": "$2,250 to $3,000 a week",
+        "url": "https://jpzfinancial.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "ramirez-tax-advisory-los-ange",
+        "service": "Solo owner plan, 1 to 3 employees",
+        "price": "$500 to $975 a month",
+        "url": "https://www.ramireztaxadvisorycorp.com/pricing-how-it-works",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "ramirez-tax-advisory-los-ange",
+        "service": "Growing business plan, 3 to 15 employees",
+        "price": "$975 to $2,500 a month",
+        "url": "https://www.ramireztaxadvisorycorp.com/pricing-how-it-works",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "ramirez-tax-advisory-los-ange",
+        "service": "Established business plan",
+        "price": "$2,500 to $5,500 a month",
+        "url": "https://www.ramireztaxadvisorycorp.com/pricing-how-it-works",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>With several businesses, or a loan-out plus personal returns, ask for one written quote that covers them all. Check that it includes the city renewal.</p>"
+  },
+  "dates": {
+    "heading": "2027 deadlines for a Los Angeles business",
+    "rows": [
+      [
+        "Los Angeles business tax renewal",
+        "Before March 1, 2027. February 28 is a Sunday, so Friday, February 26 is safer"
+      ],
+      [
+        "S corporation returns, including many loan-outs, federal and California",
+        "March 15, 2027"
+      ],
+      [
+        "Partnership returns, federal and California",
+        "March 15, 2027"
+      ],
+      [
+        "Rest of the California pass-through entity tax for 2026, calendar year",
+        "March 15, 2027"
+      ],
+      [
+        "Personal return with freelance income, and the first 2027 estimated tax payment",
+        "April 15, 2027"
+      ],
+      [
+        "First payment of the 2027 California pass-through entity tax, if your company elects it",
+        "June 15, 2027"
+      ]
+    ],
+    "note": "<p>See the city’s <a href=\"https://finance.lacity.gov/tax-education/business-tax-registration-renewal/renewal-deadlines-forms-and-online-services\">renewal deadlines</a>, the state’s <a href=\"https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html\">dates by business type</a> and <a href=\"https://www.ftb.ca.gov/forms/2026/2026-3893-instructions.pdf\">pass-through entity tax instructions</a>, and the <a href=\"https://www.irs.gov/publications/p509\">IRS tax calendar for 2027</a>.</p>"
+  },
+  "local": {
+    "heading": "The city tax that catches freelancers",
+    "html": "<p>Los Angeles taxes gross receipts, not profit. You count as doing business in the city once you <a href=\"https://finance.lacity.gov/business-tax-information-faq\">physically work there seven or more days a year</a>, even if your office is in Burbank or Santa Monica. You then need a Tax Registration Certificate and must renew it every year.</p><h3>Two exemptions, both lost if you renew late</h3><ul><li><strong>Small business.</strong> No city tax if your <a href=\"https://finance.lacity.gov/tax-education/tax-exemptions/tax-incentives-and-exemptions\">worldwide gross receipts</a> are $100,000 or less.</li><li><strong>Creative artists.</strong> No city tax on creative income up to <a href=\"https://finance.lacity.gov/entertainment-creative-talent-faq\">$300,000</a>. Loan-out companies can use it. Go over the limit and the whole exemption is gone. Other work, such as consulting, is still taxed.</li></ul><h3>City tax rates</h3><p>The rate depends on what you do. These come from the <a href=\"https://finance.lacity.gov/tax-information-booklet\">city’s tax booklet</a>.</p><table><thead><tr><th>Type of business</th><th>Tax per $1,000 of gross receipts</th></tr></thead><tbody><tr><td>Wholesale</td><td>$1.01</td></tr><tr><td>Multimedia</td><td>$1.01</td></tr><tr><td>Retail</td><td>$1.27</td></tr><tr><td>Renting out homes or commercial space</td><td>$1.27</td></tr><tr><td>Professions and occupations</td><td>$4.25</td></tr></tbody></table><h3>State tax on an S corporation</h3><p>California taxes an S corporation at <a href=\"https://www.ftb.ca.gov/file/business/types/corporations/s-corporations.html\">1.5% of net income, with an $800 minimum</a>. The minimum is waived in the first taxable year. The 1.5% is not.</p>"
+  },
+  "licence": {
+    "heading": "Who may prepare your return in California",
+    "html": "<p>Anyone paid to prepare a tax return here must be a CPA, an IRS enrolled agent, an attorney, or registered with the California Tax Education Council. Staff of a CPA may prepare returns too. Ask which one applies, then look the person up.</p><ul><li><strong>CPA:</strong> use the <a href=\"https://www.dca.ca.gov/cba/consumers/license-lookup.shtml\">state license lookup</a>. If the disciplinary field says yes, open “Details” to read the public documents.</li><li><strong>Registered preparer:</strong> use the <a href=\"https://ctec.org/taxpayers/find-verify-preparer/\">council’s search</a> by name, city or ZIP code. It shows registration, bond and disciplinary history.</li></ul><p>The council’s search does not cover CPAs, attorneys or enrolled agents. A bookkeeper who does not prepare returns will not appear in either tool.</p>"
+  },
+  "faqs": [
+    {
+      "q": "Does my loan-out company owe Los Angeles business tax?",
+      "a": "It can. A loan-out may claim the creative artist exemption if its creative receipts, inside and outside the city, are $300,000 or less and it renews before March 1. Wages reported on a W-2 do not count as gross receipts."
+    },
+    {
+      "q": "I earned less than $100,000. Can I skip the city renewal?",
+      "a": "No. The small business exemption only applies when you file the renewal on time. File it even though no tax is due."
+    },
+    {
+      "q": "Is a new business exempt from Los Angeles tax in its first years?",
+      "a": "Not any more. The city’s new business exemption expired on December 31, 2017. One of the city’s own renewal pages still mentions it."
+    },
+    {
+      "q": "What is the California pass-through entity tax?",
+      "a": "An S corporation or partnership can choose to pay state tax at 9.3% on its owners’ qualified income, and the owners get a credit for it. The first payment is due June 15 of the tax year. If that payment is late or too small, the credit is reduced. Ask a tax adviser whether it helps you."
+    }
+  ],
+  "nearby": [
+    "pasadena"
+  ],
+  "disclosure": false
+}

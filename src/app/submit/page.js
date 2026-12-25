@@ -7,9 +7,9 @@ import { getAllServices, getAllIndustries } from '@/lib/data';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'List Your Firm — FindFinancePros',
+  title: 'List Your Accounting Firm for Free',
   description:
-    'List your accounting firm on FindFinancePros and add your finance firm to a directory covering fractional CFOs, FP&A consultants, controllers, and bookkeepers across the United States and Canada. Free to list.',
+    'List your accounting, tax, bookkeeping or CFO firm on FindFinancePros for free. We cover the United States and Canada, and you can claim and edit your listing.',
   alternates: { canonical: '/submit' },
 };
 
@@ -29,7 +29,7 @@ export default async function SubmitPage() {
             List Your <span className="text-warm-300">Firm</span>
           </h1>
           <p className="text-white/80 font-body text-lg">
-            Add your finance firm to the largest directory of finance professionals in the United States and Canada. Free to list.
+            Add your firm to a directory of accounting, tax and finance firms in the United States and Canada. Free to list.
           </p>
         </div>
       </section>

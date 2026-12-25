@@ -13,6 +13,7 @@ import {
 import { BlogViewTracker } from '@/components/AnalyticsTracker';
 import JsonLd from '@/components/JsonLd';
 import { ORG_ID } from '@/lib/structuredData';
+import { pageTitle } from '@/lib/titles';
 
 export const revalidate = 3600;
 
@@ -27,7 +28,7 @@ export async function generateMetadata(props) {
   if (!post) return {};
   const url = `https://www.findfinancepros.com/blog/${post.slug}`;
   return {
-    title: post.title,
+    title: pageTitle(post.seoTitle || post.title),
     description: post.metaDescription,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -36,6 +37,7 @@ export async function generateMetadata(props) {
       url,
       type: 'article',
       publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       authors: [post.author],
     },
   };
@@ -46,6 +48,7 @@ function formatDate(iso) {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   });
 }
 
@@ -78,11 +81,8 @@ export default async function BlogPostPage(props) {
     headline: post.title,
     description: post.metaDescription,
     datePublished: post.date,
-    dateModified: post.date,
-    author: {
-      '@type': 'Person',
-      name: post.author,
-    },
+    dateModified: post.updated || post.date,
+    author: { '@type': 'Organization', '@id': ORG_ID, name: 'FindFinancePros' },
     publisher: {
       '@type': 'Organization',
       '@id': ORG_ID,
@@ -118,6 +118,12 @@ export default async function BlogPostPage(props) {
               </span>
             )}
             <span>{formatDate(post.date)}</span>
+            {post.updated && post.updated !== post.date && (
+              <>
+                <span aria-hidden>·</span>
+                <span>Updated {formatDate(post.updated)}</span>
+              </>
+            )}
             <span aria-hidden>·</span>
             <span>{post.readTime}</span>
           </div>
@@ -199,10 +205,10 @@ export default async function BlogPostPage(props) {
       <section className="py-14 md:py-20 hero-gradient text-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="font-display text-3xl md:text-4xl mb-3">
-            Find a <span className="text-warm-300">Finance Professional</span>
+            Find an <span className="text-warm-300">Accounting Firm</span>
           </h2>
           <p className="text-white/80 font-body text-lg mb-6">
-            Browse fractional CFOs, FP&amp;A consultants, controllers, and bookkeeping firms — or get matched with the right fit for your business.
+            Browse accounting, tax, bookkeeping and fractional CFO firms by city, or tell us what you need and we&rsquo;ll pass your request to up to three firms. It&rsquo;s free.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

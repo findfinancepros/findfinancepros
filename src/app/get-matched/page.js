@@ -9,8 +9,8 @@ export const revalidate = 3600;
 
 // Base metadata (used when no query params — the canonical variant).
 const BASE_METADATA = {
-  title: 'Get Matched with a Finance Professional',
-  description: 'Tell us about your business and we will match you with the right fractional CFO, FP&A consultant, controller, or bookkeeper. Free, no obligation.',
+  title: 'Get Matched with an Accounting or CFO Firm',
+  description: 'Tell us what you need and we pass your request to up to three accounting, tax, bookkeeping or CFO firms near you. Free, no obligation.',
   alternates: { canonical: '/get-matched' },
 };
 
