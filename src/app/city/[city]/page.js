@@ -120,7 +120,7 @@ export default async function CityPage(props) {
       </section>
 
       {guide ? (
-        <CityGuideTop guide={guide} pros={pros} />
+        <CityGuideTop guide={guide} city={city} pros={pros} />
       ) : (
         <PageIntro paragraphs={intro} updated={updated} />
       )}

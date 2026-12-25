@@ -4,7 +4,7 @@
   "title": "Accountants, Bookkeepers and Tax Firms in Toronto, ON",
   "h1": "Accountants, bookkeepers and tax firms in Toronto",
   "metaDescription": "Compare {count} Toronto accounting, tax and bookkeeping firms by what they do, see prices we checked, 2027 CRA dates and how to check a CPA licence.",
-  "intro": "<p>FindFinancePros lists {count} firms in Toronto. Most offer tax work, about half offer bookkeeping and five offer audits. Start with what you need, then compare prices and check the licence before you sign.</p>",
+  "intro": "<p>FindFinancePros lists {count} firms in Toronto. Most offer tax work, about half offer bookkeeping and a few offer audits. Start with what you need, then compare prices and check the licence before you sign.</p>",
   "needs": {
     "note": "These groups come from what each firm says on its listing or its own site. Firms are in alphabetical order, not ranked.",
     "groups": [
@@ -41,16 +41,8 @@
         "need": "An audited financial statement",
         "firms": [
           "clarke-henning-llp",
-          "kestenberg-rabinowicz-partners",
           "segal-llp",
-          "sf-partnership-llp",
-          "sloan-partners-llp"
-        ]
-      },
-      {
-        "need": "Doctors and real estate investors",
-        "firms": [
-          "sloan-partners-llp"
+          "sf-partnership-llp"
         ]
       },
       {
@@ -149,6 +141,10 @@
     {
       "q": "How soon should I call before a deadline?",
       "a": "Call in January or February for a spring return. Firms are busiest in March and April."
+    },
+    {
+      "q": "I rent my shop. Do I get Toronto’s small business property tax cut?",
+      "a": "Only through your landlord. The reduction shows on the property’s tax bill. Tenants who pay a share of property tax should ask to see the bill and check the class."
     }
   ],
   "nearby": [
@@ -159,5 +155,9 @@
     "vaughan",
     "oakville"
   ],
-  "disclosure": true
+  "disclosure": true,
+  "local": {
+    "heading": "Toronto and Ontario rules that affect your costs",
+    "html": "<h3>A lower property tax rate for small shops</h3><p>For 2026 the City cut the municipal tax rate on eligible small business properties by <a href=\"https://www.toronto.ca/services-payments/property-taxes-utilities/small-business-property-tax-subclass/\">20%</a>, up from 15%. A commercial property assessed at $1 million or less can qualify anywhere in the city. On main avenues, downtown and in growth centres the limit is $7 million, if the lot is small enough. Offices and shopping centres are left out.</p><p>Owners do not apply. The City puts the class on the tax bill. If you rent, ask your landlord whether your unit is in it, because the saving goes to the property’s bill and not to you.</p><h3>City licences</h3><p>The City licenses by trade. Its <a href=\"https://www.toronto.ca/business-economy/new-businesses-startups/business-regulations/licence-types/\">list of licence types</a> includes restaurants, food shops, personal service shops, laundries, building renovators, plumbers, public garages and driving schools. Look for your trade there before you sign a lease.</p><h3>Ontario corporate tax</h3><p>Ontario’s small business rate fell from 3.2% to <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/ontario-provincial-corporation-tax.html\">2.2% on July 1, 2026</a>. If your tax year runs across that date, the two rates are prorated by days. The general rate is 11.5%. Federal tax is on top.</p>"
+  }
 }

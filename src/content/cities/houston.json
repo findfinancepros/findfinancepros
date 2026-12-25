@@ -1,0 +1,220 @@
+{
+  "slug": "houston",
+  "checked": "2026-12-25",
+  "title": "Houston CPAs, Tax and Accounting Firms by Specialty",
+  "h1": "Houston CPAs, tax and accounting firms",
+  "metaDescription": "Houston accounting firms sorted by need: oilfield services, public company audits, exporters, IRS debt and ITINs. {count} firms, local fees and 2027 dates.",
+  "intro": "<p>Energy work sets this list apart. Among the {count} Houston firms, six say on their own websites that they serve energy or oilfield companies, and one of those works only for energy companies. Others focus on public company audits, IRS debt, ITIN applications or dental offices. Several have offices in Katy, Sugar Land, Humble or The Woodlands instead of central Houston.</p>",
+  "needs": {
+    "note": "We placed firms by what their own websites say about services and industries. The order is alphabetical and is not a rating.",
+    "groups": [
+      {
+        "need": "Oil, gas and oilfield services",
+        "firms": [
+          "doeren-mayhew-houston",
+          "hrss-cpas",
+          "kenwood-pc-houston",
+          "maloneybailey-houston",
+          "melton-melton",
+          "the-energy-cfo"
+        ]
+      },
+      {
+        "need": "Exporters and trucking companies",
+        "firms": [
+          "melton-melton",
+          "saluja-cpa-houston"
+        ]
+      },
+      {
+        "need": "Audits of public companies, including Chinese and Japanese ones",
+        "firms": [
+          "maloneybailey-houston"
+        ]
+      },
+      {
+        "need": "Private company and grant audits",
+        "firms": [
+          "hrss-cpas",
+          "melton-melton",
+          "pittsford-samuels-houston",
+          "str-cpa-houston"
+        ]
+      },
+      {
+        "need": "IRS debt and unfiled returns",
+        "firms": [
+          "la-tax-business-services-hf75dc",
+          "molen-associates"
+        ]
+      },
+      {
+        "need": "ITIN applications, with service in Spanish",
+        "firms": [
+          "la-tax-business-services-hf75dc"
+        ]
+      },
+      {
+        "need": "International and cross-border tax",
+        "firms": [
+          "rascon-cpa-houston",
+          "saluja-cpa-houston"
+        ]
+      },
+      {
+        "need": "Shopify, Amazon and Odoo accounting",
+        "firms": [
+          "mt-bachani-cpa-houston"
+        ]
+      },
+      {
+        "need": "Dentists, dermatologists and vets",
+        "firms": [
+          "dillon-business-advisors-houston"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Vo &amp; Ouk and Dillon sell books, tax returns and advice as one monthly package. Saluja lists fees for extra tax forms, including foreign account reports. The other Houston firm sites we opened show no dollar amounts.</p>",
+    "rows": [
+      {
+        "firm": "vo-ouk-cpas-houston",
+        "service": "Solopreneur plan, 1 to 3 employees: books, business return, simple payroll",
+        "price": "$400 to $750 a month",
+        "url": "https://www.vooukcpa.com/pricing-how-it-works",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "vo-ouk-cpas-houston",
+        "service": "Small Business plan, 3 to 15 employees: adds CFO-level reports",
+        "price": "$750 to $1,200 a month",
+        "url": "https://www.vooukcpa.com/pricing-how-it-works",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "vo-ouk-cpas-houston",
+        "service": "Scaling Business plan: adds monthly CFO meetings and payroll support",
+        "price": "$1,200 to $2,500 a month",
+        "url": "https://www.vooukcpa.com/pricing-how-it-works",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "dillon-business-advisors-houston",
+        "service": "Essential plan: monthly books, returns, yearly CFO review",
+        "price": "From $1,500 a month",
+        "url": "https://www.dillonadvisors.com/plans",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "dillon-business-advisors-houston",
+        "service": "Premier plan: quarterly CFO review",
+        "price": "From $2,000 a month",
+        "url": "https://www.dillonadvisors.com/plans",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "dillon-business-advisors-houston",
+        "service": "Elite plan: monthly CFO review and cash flow tracking",
+        "price": "From $3,000 a month",
+        "url": "https://www.dillonadvisors.com/plans",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "saluja-cpa-houston",
+        "service": "Foreign bank account report (FBAR), up to three accounts",
+        "price": "$250 a person",
+        "url": "https://salujaassociatescpa.com/personal-fees/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "saluja-cpa-houston",
+        "service": "Form 5471 or Form 5472, foreign ownership reports",
+        "price": "$1,100 each",
+        "url": "https://salujaassociatescpa.com/personal-fees/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "saluja-cpa-houston",
+        "service": "Rental schedule or Schedule C added to a personal return",
+        "price": "$250 each",
+        "url": "https://salujaassociatescpa.com/personal-fees/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "saluja-cpa-houston",
+        "service": "Extra state on a business return",
+        "price": "$225 each",
+        "url": "https://salujaassociatescpa.com/business-tax-fees/",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Dillon also charges a one-time setup fee of $7,500 and says its usual client has revenue of $2 million to $10 million. Its offices are in Katy and Richmond. Saluja’s base return fees sit in an online estimator, and we did not record them.</p>"
+  },
+  "dates": {
+    "heading": "Key 2027 dates for a Houston company",
+    "rows": [
+      [
+        "Texas sales tax for October to December 2026",
+        "January 20"
+      ],
+      [
+        "W-2s to staff, and state unemployment tax for the last quarter of 2026",
+        "February 1"
+      ],
+      [
+        "Partnership and S corporation income tax returns",
+        "March 15"
+      ],
+      [
+        "C corporation and personal income tax returns",
+        "April 15"
+      ],
+      [
+        "Harris County property rendition, or a written request for more time",
+        "April 15. A request moves it to May 15"
+      ],
+      [
+        "Freeport exemption application, Harris County",
+        "April 30"
+      ],
+      [
+        "Texas franchise tax report and ownership information report",
+        "May 17"
+      ],
+      [
+        "Franchise tax report on extension",
+        "November 15"
+      ]
+    ],
+    "note": "<p>Oil and gas producers have monthly dates as well. Tax on <a href=\"https://comptroller.texas.gov/taxes/crude-oil/\">crude oil</a> is due on the 25th of the month after production, and tax on <a href=\"https://comptroller.texas.gov/taxes/natural-gas/\">natural gas</a> on the 20th of the second month after. Federal dates are in <a href=\"https://www.irs.gov/publications/p509\">IRS Publication 509</a>. The rest come from the Comptroller’s <a href=\"https://comptroller.texas.gov/taxes/sales/\">sales tax</a> and <a href=\"https://comptroller.texas.gov/taxes/franchise/filing-extensions.php\">franchise extension</a> pages, the <a href=\"https://www.twc.texas.gov/programs/unemployment-tax/tax-report-payment-due-dates\">Workforce Commission</a> and the <a href=\"https://hcad.org/hcad-resources/hcad-industrial-personal-property/hcad-guide-to-personal-property-renditions\">Harris Central Appraisal District</a>. The franchise date is normally May 15, a Saturday in 2027. Companies that must pay franchise tax electronically first extend to August 15, then ask again for November.</p>"
+  },
+  "local": {
+    "heading": "Property, energy and franchise taxes in Houston",
+    "html": "<h3>Equipment, inventory and the county</h3><p>Harris County businesses report what they own on January 1, from tools to stock. If those assets are worth <a href=\"https://hcad.org/hcad-resources/hcad-industrial-personal-property/hcad-guide-to-personal-property-renditions\">more than $125,000 at one location</a>, you file a full rendition. At or below that, you can certify the value once instead. A late rendition adds 10% to the tax on the property.</p><h3>Goods passing through the port</h3><p>Stock that leaves Texas <a href=\"https://hcad.org/assets/uploads/pdf/forms/2026/2026_NEW_Blank_50.113_FILL.pdf\">within 175 days</a> of arriving can qualify for the freeport exemption. It has to be here for storage, assembly, processing or similar work. You apply again every year, and the saving counts only with the taxing units that grant it.</p><h3>Tax on oil and gas production</h3><table><thead><tr><th>Product</th><th>State rate on market value</th><th>Who usually pays</th></tr></thead><tbody><tr><td>Crude oil</td><td><a href=\"https://comptroller.texas.gov/taxes/crude-oil/\">4.6%</a></td><td>The first purchaser</td></tr><tr><td>Natural gas</td><td><a href=\"https://comptroller.texas.gov/taxes/natural-gas/\">7.5%</a></td><td>The producer</td></tr><tr><td>Condensate</td><td>4.6%</td><td>The producer</td></tr></tbody></table><p>Small cleanup fees are added to both. Some wells pay less, such as those using enhanced recovery.</p><h3>Franchise tax and names</h3><ul><li>Companies with yearly revenue above <a href=\"https://comptroller.texas.gov/taxes/franchise/\">$2.65 million</a> owe franchise tax. The rate is 0.375% for wholesalers and retailers and 0.75% for everyone else. The same figures cover 2026 and 2027.</li><li>A sole owner or general partnership with a trade name <a href=\"https://www.houstontx.gov/obo/solutionscenter/four_main_business_requirements.html\">files it with the Harris County Clerk</a>. LLCs and corporations file with the Secretary of State.</li></ul>"
+  },
+  "licence": {
+    "heading": "Use the Texas board’s license lookup",
+    "html": "<p>Decide first what you need done. For an audit, a review or a compilation, the <a href=\"https://www.tsbpa.texas.gov/consumers/\">firm itself must be licensed</a> by the Texas State Board of Public Accountancy. For books and tax returns it does not have to be.</p><ul><li><strong>Firm:</strong> use the Board’s <a href=\"https://portal.tsbpa.texas.gov/php/fpl/frmlookup.php\">CPA firm search</a>.</li><li><strong>Person:</strong> use the <a href=\"https://portal.tsbpa.texas.gov/php/fpl/indlookup.php\">individual search</a>. Both take a name or a license number.</li></ul><p>The <a href=\"https://www.tsbpa.texas.gov/license-lookup/\">Board says</a> records include enforcement action. If a CPA works through a business without a firm license, that business has to state that it is not a CPA firm. The Board does not set fees or settle fee disputes, so agree the price in writing.</p>"
+  },
+  "faqs": [
+    {
+      "q": "Who pays Texas production tax, the operator or the buyer?",
+      "a": "It depends on the product. The first purchaser of crude oil pays the 4.6% oil tax. For natural gas the producer normally pays the 7.5% tax, though a contract can pass that job to the purchaser."
+    },
+    {
+      "q": "We store goods in Houston before shipping them abroad. Is that inventory taxed by the county?",
+      "a": "It may be exempt. Freeport goods are ones held in Texas for storage, assembly or similar work and moved out of the state within 175 days. Apply to the appraisal district between January 1 and April 30. A late application can still be accepted for a short time, with a penalty."
+    },
+    {
+      "q": "My shop has about $60,000 of equipment. Do I file a rendition in Harris County?",
+      "a": "You can file a short certification that your property at that location is worth $125,000 or less. It stays in force for later years unless the value passes that amount or the chief appraiser asks for a full rendition."
+    },
+    {
+      "q": "What if a Houston LLC with no franchise tax due skips its information report?",
+      "a": "It can lose the right to do business in Texas, even with no tax owed. It could then be unable to sue or defend itself in a Texas court, and its members could become liable for some of its debts."
+    }
+  ],
+  "nearby": [],
+  "disclosure": false
+}

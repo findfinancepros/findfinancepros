@@ -148,14 +148,14 @@
       },
       {
         "firm": "stenger-tax-chicago",
-        "service": "Sole proprietor under $500,000 revenue",
+        "service": "Owner package, business under $500,000 in revenue",
         "price": "From $2,000",
         "url": "https://www.stengertax.com/pricing",
         "checked": "2026-12-25"
       },
       {
         "firm": "stenger-tax-chicago",
-        "service": "Small or medium business return",
+        "service": "Business with $500,000 or more in revenue",
         "price": "From $3,500",
         "url": "https://www.stengertax.com/pricing",
         "checked": "2026-12-25"

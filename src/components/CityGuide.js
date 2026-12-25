@@ -20,7 +20,7 @@ function Section({ id, heading, children }) {
 }
 
 /** Text above the firm list: introduction, jump links and firms by need. */
-export function CityGuideTop({ guide, pros }) {
+export function CityGuideTop({ guide, city, pros }) {
   const byName = new Map(pros.map((p) => [p.slug, p.name]));
   const groups = (guide.needs?.groups || [])
     .map((g) => ({ need: g.need, firms: g.firms.filter((s) => byName.has(s)) }))
@@ -29,7 +29,7 @@ export function CityGuideTop({ guide, pros }) {
     ['#firms', `All ${pros.length} firms`],
     guide.prices?.rows?.length && ['#prices', 'Prices'],
     guide.dates?.rows?.length && ['#dates', '2027 dates'],
-    guide.licence?.html && ['#licence', 'Check a licence'],
+    guide.licence?.html && ['#licence', city.country === 'Canada' ? 'Check a licence' : 'Check a license'],
     guide.faqs?.length && ['#questions', 'Questions'],
   ].filter(Boolean);
 

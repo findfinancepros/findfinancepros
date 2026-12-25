@@ -1,0 +1,209 @@
+{
+  "slug": "atlanta",
+  "checked": "2026-12-25",
+  "title": "Atlanta Accountants, CPAs and Fractional CFOs",
+  "h1": "Atlanta accountants, CPAs and fractional CFOs",
+  "metaDescription": "Atlanta accountants grouped by need, from film productions to restaurants and staffing firms. {count} listings, plus city license rules and 2027 dates.",
+  "intro": "<p>Film sets, restaurant groups and federal contractors all have accountants on this list of {count} Atlanta firms. Many offices are outside the city limits, in places such as Alpharetta, Roswell and Peachtree Corners. That matters for your own business too, because an address inside Atlanta brings a city tax and a higher sales tax rate.</p>",
+  "needs": {
+    "note": "Each group reflects industries or services the firm names on its own website. Firms are listed alphabetically by listing name.",
+    "groups": [
+      {
+        "need": "Film and entertainment work",
+        "firms": [
+          "bennett-thrasher-atlanta",
+          "fricke-cpa-atlanta"
+        ]
+      },
+      {
+        "need": "Restaurants and franchises",
+        "firms": [
+          "aprio-atlanta",
+          "moore-colson",
+          "virtue-cpas-atlanta",
+          "windham-brannon"
+        ]
+      },
+      {
+        "need": "Federal government contractors",
+        "firms": [
+          "aprio-atlanta"
+        ]
+      },
+      {
+        "need": "Staffing companies and private schools",
+        "firms": [
+          "wbl-cpas-atlanta"
+        ]
+      },
+      {
+        "need": "Transfer pricing and tax across borders",
+        "firms": [
+          "bennett-thrasher-atlanta",
+          "manay-cpa",
+          "virtue-cpas-atlanta"
+        ]
+      },
+      {
+        "need": "Property owners who want a cost segregation study",
+        "firms": [
+          "massey-cpa-atlanta",
+          "virtue-cpas-atlanta"
+        ]
+      },
+      {
+        "need": "IRS or state tax problems",
+        "firms": [
+          "fricke-cpa-atlanta",
+          "killingsworth-spencer-atlanta"
+        ]
+      },
+      {
+        "need": "Moving to QuickBooks or cleaning up the file",
+        "firms": [
+          "numerawise-solutions-llc-jnjdl5",
+          "wren-group-atlanta"
+        ]
+      },
+      {
+        "need": "A part-time CFO or controller",
+        "firms": [
+          "business-cfo-for-hire-atlanta",
+          "north-georgia-cfos"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Only one firm with an Atlanta address posted rates on the sites we opened. Appletree is also listed here and posts prices, but its offices are in New Hampshire and it works remotely.</p>",
+    "rows": [
+      {
+        "firm": "numerawise-solutions-llc-jnjdl5",
+        "service": "Monthly bookkeeping",
+        "price": "From $350 a month",
+        "url": "https://www.numerawisesolutions.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "numerawise-solutions-llc-jnjdl5",
+        "service": "Payroll",
+        "price": "From $50 a month, plus a fee per employee",
+        "url": "https://www.numerawisesolutions.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "numerawise-solutions-llc-jnjdl5",
+        "service": "Moving a small Sage 50 or FreshBooks file to QuickBooks",
+        "price": "From $500",
+        "url": "https://www.numerawisesolutions.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "numerawise-solutions-llc-jnjdl5",
+        "service": "Moving Sage 100 with inventory or job costs",
+        "price": "From $2,000",
+        "url": "https://www.numerawisesolutions.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "numerawise-solutions-llc-jnjdl5",
+        "service": "Moving NetSuite or Sage Intacct",
+        "price": "From $5,000",
+        "url": "https://www.numerawisesolutions.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "appletree-business-atlanta",
+        "service": "Core package for owners, tax filing fees included",
+        "price": "$750 to $1,200 a month",
+        "url": "https://appletreebusiness.com/services/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "appletree-business-atlanta",
+        "service": "Advantage package: adds accrual books and sales tax in up to two states",
+        "price": "$1,300 to $1,900 a month",
+        "url": "https://appletreebusiness.com/services/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "appletree-business-atlanta",
+        "service": "Pinnacle package: adds part-time CFO work and cash forecasts",
+        "price": "$2,000 to $4,500 or more a month",
+        "url": "https://appletreebusiness.com/services/pricing",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Numerawise says a conversion quote is a fixed price. Appletree charges a separate one-time fee for setup and cleanup, and bills payroll apart from the Core package. The other Atlanta firm sites we opened show no prices.</p>"
+  },
+  "dates": {
+    "heading": "Georgia, Atlanta and federal dates in 2027",
+    "rows": [
+      [
+        "W-2s to employees, and W-2s and 1099-NECs to Georgia with Form G-1003",
+        "February 1"
+      ],
+      [
+        "Renew the City of Atlanta occupational tax certificate",
+        "February 15. It is Presidents’ Day, so aim for Friday, February 12"
+      ],
+      [
+        "S corporation returns (1120-S and Georgia 600S) and partnership returns (1065 and Georgia 700)",
+        "March 15"
+      ],
+      [
+        "Pay the Atlanta occupational tax",
+        "April 1"
+      ],
+      [
+        "Annual registration with the Georgia Secretary of State",
+        "April 1"
+      ],
+      [
+        "Business personal property return, Fulton County",
+        "April 1"
+      ],
+      [
+        "C corporation returns (1120 and Georgia 600) and personal returns (1040 and Georgia 500)",
+        "April 15"
+      ],
+      [
+        "Federal partnership and S corporation returns on extension",
+        "September 15"
+      ],
+      [
+        "Federal personal and C corporation returns on extension",
+        "October 15"
+      ]
+    ],
+    "note": "<p>Income tax dates are for calendar-year filers, from <a href=\"https://www.irs.gov/publications/p509\">the IRS tax calendar</a> and <a href=\"https://georgia.gov/file-small-business-taxes\">Georgia.gov</a>. Payroll dates come from Georgia’s <a href=\"https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download\">withholding guide</a>. City dates repeat each year and come from the <a href=\"https://www.atlantaga.gov/home/showpublisheddocument/67212/639009773913530000\">Office of Revenue notice</a> for the last renewal season. The county date is on the <a href=\"https://fultonassessor.org/frequently-asked-questions/\">Fulton assessors’ page</a>. Georgia <a href=\"https://dor.georgia.gov/taxes/business-taxes/sales-use-tax/file-pay\">sales tax</a> is due by the 20th of the next month.</p>"
+  },
+  "local": {
+    "heading": "What an Atlanta address adds to your costs",
+    "html": "<h3>The city occupational tax</h3><p>Most people call this a business license. Atlanta works it out from <a href=\"https://atlantaga.gov/government/departments/finance/office-of-revenue/frequently-asked-questions\">last year’s gross receipts, your number of employees and your type of business</a>. The city raised its yearly administrative fee <a href=\"https://www.atlantaga.gov/home/showpublisheddocument/67212/639009773913530000\">from $75 to $191</a> in 2026. Missing the February 15 renewal costs $500, and a late payment adds 10% plus 1.5% interest a month.</p><h3>Sales tax changes at the city line</h3><table><thead><tr><th>Location</th><th>General rate, January to March 2027</th></tr></thead><tbody><tr><td>City of Atlanta</td><td>8.9%</td></tr><tr><td>DeKalb County outside Atlanta</td><td>8%</td></tr><tr><td>Most of Fulton County outside Atlanta</td><td>7.75%</td></tr><tr><td>Cobb County</td><td>6%</td></tr></tbody></table><p>These are from the state’s <a href=\"https://dor.georgia.gov/document/document/general-rate-chart-effective-january-1-2027-through-march-31-2027/download\">rate chart</a>, which can change every quarter.</p><h3>Georgia charges on companies</h3><ul><li>Corporate income tax is <a href=\"https://dor.georgia.gov/taxes/corporate-income-and-net-worth-tax\">4.99%</a>.</li><li>Corporations, S corporations included, also file a net worth tax return. Nothing is due on net worth of $100,000 or less, and the most anyone pays is $5,000. Partnerships are <a href=\"https://dor.georgia.gov/net-worth-tax-corporations-faq\">outside this tax</a>.</li><li>The Secretary of State charges corporations and LLCs <a href=\"https://sos.ga.gov/how-to-guide/how-file-annual-registration\">$60 a year</a> to stay registered, plus $25 if late.</li></ul><h3>Film tax credit</h3><p>Georgia gives productions a <a href=\"https://georgia.org/industries/film-entertainment/georgia-film-tv-production/production-incentives\">20% credit</a>, or 30% with an approved promotion, once they spend $500,000 in the state in a tax year. An audit comes first. The Department of Revenue does it, or a CPA firm that the department has approved.</p>"
+  },
+  "licence": {
+    "heading": "Check a Georgia CPA license",
+    "html": "<p>The Georgia State Board of Accountancy sends the public to <a href=\"https://www.cpaverify.org\">CPAverify.org</a>, where its license records are <a href=\"https://gsba.georgia.gov/licensure-faqs\">updated daily</a>.</p><ol><li>Pick <strong>Individual</strong> or <strong>Firm</strong> before you search. Run both.</li><li>Look for the word <strong>Active</strong>. The only other Georgia status is <strong>Lapsed</strong>.</li><li>Check the expiry date. Personal licenses run out on December 31 of odd years, so every current one is up for renewal at the end of 2027. Firm licenses run out on June 30 of even years.</li></ol><p>A Georgia resident needs an <a href=\"https://gsba.georgia.gov/frequently-asked-questions\">active Georgia license</a> to call themselves a CPA. Complaints go to the Board <a href=\"https://gsba.georgia.gov/complaints\">in writing</a>.</p>"
+  },
+  "faqs": [
+    {
+      "q": "What happens if I miss Atlanta’s February 15 license renewal?",
+      "a": "The city charges a $500 failure to file fee. The tax itself is payable by April 1, with 10% added for late payment and interest of 1.5% a month on what you owe. A business that keeps operating without renewing can also receive a citation."
+    },
+    {
+      "q": "My Georgia S corporation passes its profit to me. Does the company still file?",
+      "a": "Yes. It sends Form 600S by March 15, 2027, and that return covers net worth tax as well as income. If its net worth is $100,000 or less there is no net worth tax, but the return is still required."
+    },
+    {
+      "q": "Can any CPA audit a Georgia film tax credit?",
+      "a": "No. The audit is done by the Department of Revenue or by a CPA firm it has approved, so ask a firm whether it is on the state’s list. Audit costs do not count toward the credit. Since 2023 every certified production has needed one."
+    },
+    {
+      "q": "Do I charge the same sales tax in Marietta as in Midtown Atlanta?",
+      "a": "No. From January to March 2027 the general rate is 8.9% in the City of Atlanta and 6% in Cobb County, where Marietta is."
+    }
+  ],
+  "nearby": [],
+  "disclosure": false
+}

@@ -168,6 +168,11 @@ export async function getFirmsPage({ service, industry, page = 1, pageSize = 24 
   return { firms: await enrichFirms(data || []), total: count || 0 };
 }
 
+function listedLanguages(languages) {
+  const unique = [...new Set(languages || [])];
+  return unique.some((l) => l !== 'English') ? unique.slice(0, 4) : [];
+}
+
 // Only the fields a listing card needs. Client components receive their props
 // serialized into the page, so passing whole firm records (long descriptions,
 // team lists) bloats every listing page.
@@ -183,7 +188,8 @@ export function toCard(pro) {
     description: pro.description,
     serviceLabels: pro.serviceLabels,
     freeConsultation: pro.freeConsultation,
-    languages: (pro.languages || []).length > 1 ? pro.languages.slice(0, 4) : [],
+    // Shown only when a firm lists something besides English.
+    languages: listedLanguages(pro.languages),
     featured: pro.featured,
     createdAt: pro.createdAt,
   };
