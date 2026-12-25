@@ -57,6 +57,11 @@ export default function PrivacyPage() {
           record of when you signed in. We email you a one-time code to sign in, so we do not store a password.
         </li>
         <li>
+          <strong>Newsletter sign-ups:</strong> if you subscribe to our newsletter, your email address and the date
+          you subscribed. The sign-up form is run by beehiiv, which keeps the subscriber list and sends the emails for
+          us. You can unsubscribe from any issue.
+        </li>
+        <li>
           <strong>Emails you send us</strong>, including requests to correct or remove a listing.
         </li>
       </UL>
@@ -118,7 +123,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>With service providers</strong> who work for us under contract and may use the information only to
-          provide their services: Vercel (website hosting), Supabase (database), Resend (email delivery) and Google
+          provide their services: Vercel (website hosting), Supabase (database), Resend (email delivery), beehiiv (newsletter sign-ups and delivery) and Google
           (analytics and web fonts).
         </li>
         <li>

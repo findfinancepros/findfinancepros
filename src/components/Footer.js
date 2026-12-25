@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import CookieSettingsButton from '@/components/legal/CookieSettingsButton';
 import { claimsEnabled } from '@/lib/claims/config';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function Footer() {
   return (
     <footer className="bg-brand-950 text-white/70 font-body">
       <div className="max-w-6xl mx-auto px-6 pt-12 pb-6">
+        <NewsletterSignup />
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8">
           <div className="col-span-2 md:col-span-4">
             <h3 className="font-display text-lg text-white mb-3">
