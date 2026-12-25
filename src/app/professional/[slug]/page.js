@@ -186,6 +186,7 @@ export default async function ProfessionalPage(props) {
       <JsonLd data={jsonLd} />
       <FirmProfileViewTracker
         name={pro.name}
+        slug={pro.slug}
         city={pro.cityLabel}
         services={serviceLabels.map((s) => s.slug)}
       />

@@ -197,6 +197,19 @@ function Dashboard({ data, reload, onPick }) {
         </div>
       </div>
 
+      {/* How often the listing was opened. Hidden until counting has started. */}
+      {typeof data.views30 === 'number' && (
+        <div className={`${cardCls} flex flex-wrap items-center justify-between gap-4`}>
+          <div>
+            <h3 className="font-display text-xl text-brand-950">Listing views</h3>
+            <p className="text-brand-700 text-sm">
+              Times your page was opened in the last 30 days. Known bots are left out.
+            </p>
+          </div>
+          <p className="font-display text-3xl text-brand-900">{data.views30.toLocaleString('en-US')}</p>
+        </div>
+      )}
+
       {/* Client requests on or off */}
       <div className={`${cardCls} flex flex-wrap items-center justify-between gap-4`}>
         <div>
