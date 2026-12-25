@@ -75,7 +75,7 @@
     ]
   },
   "prices": {
-    "intro": "<p>Only one firm with an Atlanta address posted rates on the sites we opened. Appletree is also listed here and posts prices, but its offices are in New Hampshire and it works remotely.</p>",
+    "intro": "<p>Only one firm with an Atlanta address posted rates on the sites we opened.</p>",
     "rows": [
       {
         "firm": "numerawise-solutions-llc-jnjdl5",
@@ -111,30 +111,9 @@
         "price": "From $5,000",
         "url": "https://www.numerawisesolutions.com/",
         "checked": "2026-12-25"
-      },
-      {
-        "firm": "appletree-business-atlanta",
-        "service": "Core package for owners, tax filing fees included",
-        "price": "$750 to $1,200 a month",
-        "url": "https://appletreebusiness.com/services/pricing",
-        "checked": "2026-12-25"
-      },
-      {
-        "firm": "appletree-business-atlanta",
-        "service": "Advantage package: adds accrual books and sales tax in up to two states",
-        "price": "$1,300 to $1,900 a month",
-        "url": "https://appletreebusiness.com/services/pricing",
-        "checked": "2026-12-25"
-      },
-      {
-        "firm": "appletree-business-atlanta",
-        "service": "Pinnacle package: adds part-time CFO work and cash forecasts",
-        "price": "$2,000 to $4,500 or more a month",
-        "url": "https://appletreebusiness.com/services/pricing",
-        "checked": "2026-12-25"
       }
     ],
-    "outro": "<p>Numerawise says a conversion quote is a fixed price. Appletree charges a separate one-time fee for setup and cleanup, and bills payroll apart from the Core package. The other Atlanta firm sites we opened show no prices.</p>"
+    "outro": "<p>Numerawise says a conversion quote is a fixed price. The other Atlanta firm sites we opened show no prices.</p>"
   },
   "dates": {
     "heading": "Georgia, Atlanta and federal dates in 2027",
