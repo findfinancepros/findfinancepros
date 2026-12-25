@@ -10,7 +10,7 @@ const clone = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)
 export function client(role, uid) {
   const mine = () => new Set((db.tables.firm_users || []).filter((r) => r.user_id === uid).map((r) => r.firm_id));
   return {
-    auth: { getUser: async (t) => { const u = (db.tables._users || []).find((x) => x.token === t); return u ? { data: { user: u }, error: null } : { data: {}, error: { message: 'bad token' } }; } },
+    auth: { getUser: async (t) => { await loadState(db); const u = (db.tables._users || []).find((x) => x.token === t); return u ? { data: { user: u }, error: null } : { data: {}, error: { message: 'bad token' } }; } },
     storage: { from: () => ({ upload: async () => ({ error: null }), getPublicUrl: () => ({ data: { publicUrl: '/sample/public/firm-logos/logo.svg' } }) }) },
     from(table) {
       const q = { op: 'select', f: [], order: [], one: null, ret: false };
