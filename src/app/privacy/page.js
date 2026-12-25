@@ -80,6 +80,10 @@ export default function PrivacyPage() {
       <H3>Information collected automatically</H3>
       <UL>
         <li>
+          <strong>Listing views:</strong> we count how many times each firm&rsquo;s page is opened, as a daily total. The
+          count holds no information about who opened it.
+        </li>
+        <li>
           <strong>Analytics:</strong> if you accept analytics cookies, we use Google Analytics to learn how the site is
           used. It records pages you view, searches you run on the site, clicks on firm websites and contact links, when
           you start or submit a form (not what you type in it), the names of firms whose pages you view, and general

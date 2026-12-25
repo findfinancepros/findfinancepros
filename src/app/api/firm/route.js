@@ -40,7 +40,8 @@ export async function GET(request) {
 
   const firm = firms.find((f) => f.slug === wanted) || firms[0];
 
-  const [deliveries, direct, changes, log, services, cities] = await Promise.all([
+  const since = new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10);
+  const [deliveries, direct, changes, log, services, cities, viewDays] = await Promise.all([
     uc
       .from('lead_deliveries')
       .select(`id, status, match_scope, created_at, lead:leads(${LEAD_COLS})`)
@@ -62,7 +63,10 @@ export async function GET(request) {
       .limit(30),
     service.from('services').select('slug, label').order('label'),
     service.from('cities').select('slug, label, province, country').order('label'),
+    uc.from('firm_view_days').select('views').eq('firm_id', firm.id).gte('day', since),
   ]);
+  // null until the view table exists, so the dashboard leaves the line out.
+  const views30 = viewDays.error ? null : (viewDays.data || []).reduce((sum, d) => sum + d.views, 0);
 
   // Test rows from lead routing trials show only on preview sites.
   const showTest = !cfg.isProd;
@@ -86,6 +90,7 @@ export async function GET(request) {
     ...base,
     firm,
     leads,
+    views30,
     changes: changes.data || [],
     log: log.data || [],
     services: services.data || [],
