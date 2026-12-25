@@ -40,7 +40,12 @@ const nextConfig = {
       { source: `/city/${from}`, destination: `/city/${to}`, permanent: true },
       { source: `/city/${from}/:service`, destination: `/city/${to}/:service`, permanent: true },
     ]);
-    return [...mergedServices, ...mergedCities, ...retiredFirms];
+    // Addresses people and crawlers try most often that never existed.
+    const usualPages = [
+      { source: '/about-us', destination: '/about', permanent: true },
+      { source: '/contact-us', destination: '/contact', permanent: true },
+    ];
+    return [...usualPages, ...mergedServices, ...mergedCities, ...retiredFirms];
   },
 };
 

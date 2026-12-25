@@ -1,0 +1,227 @@
+{
+  "slug": "new-york",
+  "checked": "2026-12-25",
+  "title": "Accountants and Tax Firms in New York City",
+  "h1": "Accountants, tax and finance firms in New York City",
+  "metaDescription": "Compare {count} New York accounting firms by specialty, see fees from four of them, and check the city taxes and 2027 dates that apply to small businesses.",
+  "intro": "<p>{count} firms are listed under New York. The offices we checked range from Midtown Manhattan to Jackson Heights in Queens and 86th Street in Brooklyn. A few listings belong to firms in Westchester or in other states, so look at the address first if you want to meet face to face.</p>",
+  "needs": {
+    "note": "We opened each firm’s own site and used the services and clients it names there. Within a group, firms are in alphabetical order.",
+    "groups": [
+      {
+        "need": "Freelancers and self-employed people",
+        "firms": [
+          "medows-cpa-new-york",
+          "mei-cpa-new-york",
+          "upside-tax-nyc"
+        ]
+      },
+      {
+        "need": "Law, medical and dental practices",
+        "firms": [
+          "cpafirmnyc",
+          "midtown-cpa-firm-nyc",
+          "spear-cpa-cfp-new-york"
+        ]
+      },
+      {
+        "need": "Co-op and condo building accounts",
+        "firms": [
+          "aggarwal-cpa-nyc",
+          "cpafirmnyc"
+        ]
+      },
+      {
+        "need": "Restaurants, hospitality and convenience stores",
+        "firms": [
+          "medows-cpa-new-york",
+          "nyc-cpa"
+        ]
+      },
+      {
+        "need": "Service in Chinese",
+        "firms": [
+          "mei-cpa-new-york",
+          "midtown-cpa-firm-nyc"
+        ]
+      },
+      {
+        "need": "Setting up a US business from abroad",
+        "firms": [
+          "aggarwal-cpa-nyc",
+          "nyc-cpa"
+        ]
+      },
+      {
+        "need": "Social service agencies that file consolidated fiscal reports",
+        "firms": [
+          "roth-cpa-nyc"
+        ]
+      },
+      {
+        "need": "Online retail and consumer brands",
+        "firms": [
+          "finaloop-new-york",
+          "nyc-cpa"
+        ]
+      },
+      {
+        "need": "Finance teams for startups",
+        "firms": [
+          "aircfo-new-york",
+          "wells-group-ny"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Four firms on the New York list publish fees. They cover different jobs: personal returns, startup accounting, books for online sellers, and earnings checks before you buy a company.</p>",
+    "rows": [
+      {
+        "firm": "upside-tax-nyc",
+        "service": "Personal return with a W-2 and bank interest",
+        "price": "From $250",
+        "url": "https://www.upsidetax.com/freelancer",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "upside-tax-nyc",
+        "service": "Return with freelance income, a single-member LLC, rentals or several states",
+        "price": "From $550",
+        "url": "https://www.upsidetax.com/freelancer",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "upside-tax-nyc",
+        "service": "Complex return that needs planning",
+        "price": "From $995",
+        "url": "https://www.upsidetax.com/freelancer",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "finaloop-new-york",
+        "service": "Starter bookkeeping, brands with up to $1 million in yearly sales",
+        "price": "$245 a month",
+        "url": "https://www.finaloop.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "aircfo-new-york",
+        "service": "Cash-basis accounting for a pre-seed startup",
+        "price": "From $500 a month",
+        "url": "https://aircfo.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "aircfo-new-york",
+        "service": "Accounting for a seed-stage startup",
+        "price": "From $1,600 a month",
+        "url": "https://aircfo.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "aircfo-new-york",
+        "service": "Startup tax returns, one federal and one state",
+        "price": "From $2,400 a year",
+        "url": "https://aircfo.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "bankable-deal-r6ie4h",
+        "service": "Deal Screen, before the letter of intent",
+        "price": "$750",
+        "url": "https://bankabledeal.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "bankable-deal-r6ie4h",
+        "service": "Quality of earnings report, purchase price under $2 million",
+        "price": "$4,500",
+        "url": "https://bankabledeal.com/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "bankable-deal-r6ie4h",
+        "service": "Quality of earnings report, purchase price $2 million to $5 million",
+        "price": "$6,500",
+        "url": "https://bankabledeal.com/",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Upside Tax says the number and complexity of forms change its fee. airCFO adds 25% to tax work filed in busy season without an extension. Finaloop limits its Starter plan to brands that are no more than four years old. Bankable Deal credits the $750 if the full report starts within 60 days. The airCFO and Bankable Deal sites show no New York street address.</p>"
+  },
+  "dates": {
+    "heading": "2027 filing dates for New York City businesses",
+    "rows": [
+      [
+        "W-2s to staff, and fourth quarter state payroll return (NYS-45)",
+        "February 1"
+      ],
+      [
+        "Last day to opt in to the 2027 state and city pass-through entity taxes",
+        "March 15"
+      ],
+      [
+        "S corporation and partnership returns, federal and state",
+        "March 15"
+      ],
+      [
+        "State filing fee for LLCs and LLPs (IT-204-LL)",
+        "March 15, with no extension"
+      ],
+      [
+        "State sales tax, annual filers and the winter quarter",
+        "March 22"
+      ],
+      [
+        "C corporation and personal returns, federal and state",
+        "April 15"
+      ],
+      [
+        "City unincorporated business tax, sole owners (NYC-202)",
+        "April 15"
+      ],
+      [
+        "City commercial rent tax, yearly return",
+        "June 21, because June 20 is a Sunday"
+      ],
+      [
+        "Extended personal and C corporation returns",
+        "October 15"
+      ]
+    ],
+    "note": "<p>These assume a calendar tax year. State dates are from the Tax Department’s <a href=\"https://www.tax.ny.gov/help/calendar/2027.htm\">2027 calendar</a> and federal ones from <a href=\"https://www.irs.gov/publications/p509\">Publication 509</a>. The city had not posted its 2027 <a href=\"https://www.nyc.gov/site/finance/about/finance-calendar.page\">finance calendar</a> when we looked on December 25, 2026. We took city dates from the <a href=\"https://www.nyc.gov/assets/finance/html/business_tax_forms/nyc-202-instr_2026.pdf\">NYC-202 instructions</a>, a draft dated July 2026, and the <a href=\"https://www.nyc.gov/site/finance/business/business-commercial-rent-tax-crt.page\">rent tax page</a>.</p>"
+  },
+  "local": {
+    "heading": "City and state taxes a New York owner deals with",
+    "html": "<p>New York City taxes business profit itself, on top of state and federal income tax. Which tax you pay depends on how the business is set up.</p><table><thead><tr><th>Business</th><th>City tax</th><th>Main figures</th></tr></thead><tbody><tr><td>Sole owner, partnership or most LLCs</td><td><a href=\"https://nyc-business.nyc.gov/nycbusiness/description/unincorporated-business-tax-ubt\">Unincorporated business tax</a></td><td>4% of taxable income</td></tr><tr><td>S corporation</td><td><a href=\"https://home4.nyc.gov/assets/finance/downloads/pdf/25pdf/business_tax_forms/nyc-4s_instr_2025.pdf\">General corporation tax</a></td><td><a href=\"https://www.nyc.gov/assets/finance/downloads/pdf/tax_rates/general_corp_tax_rates.pdf\">8.85% of net income</a> from the city for most, with a minimum tax of $25 to $5,000</td></tr></tbody></table><h3>When the 4% tax starts to cost money</h3><p>A sole owner files if gross income from all businesses is <a href=\"https://www.nyc.gov/assets/finance/downloads/pdf/25pdf/business_tax_forms/nyc-202s-instr_2025.pdf\">more than $95,000</a>. A $5,000 exemption comes off profit. So does an allowance for the owner’s work, up to $10,000. A credit then wipes out a tax of $3,400 or less, and shrinks to nothing at $5,400.</p><h3>Rent in lower and midtown Manhattan</h3><p>The <a href=\"https://www.nyc.gov/site/finance/business/business-commercial-rent-tax-crt.page\">commercial rent tax</a> applies to business tenants south of 96th Street who pay $250,000 or more a year. The working rate is 3.9% of base rent. Tenants with total income of $5 million or less and rent under $500,000 get a credit that removes it. A return is still required once yearly rent passes $200,000.</p><h3>State charges</h3><ul><li>LLCs pay a <a href=\"https://www.tax.ny.gov/pit/efile/annual_filing_fee.htm\">yearly filing fee</a>: $25 for a single-member LLC, and $25 to $4,500 for one taxed as a partnership.</li><li>Employers with payroll above $312,500 in a quarter owe the <a href=\"https://www.tax.ny.gov/bus/mctmt/emp.htm\">commuter transportation tax</a>. In the five boroughs it runs from 0.055% to 0.895% of payroll.</li></ul>"
+  },
+  "licence": {
+    "heading": "Look up a New York CPA",
+    "html": "<p>The State Education Department, not the tax department, licenses accountants here. Its <a href=\"https://www.op.nysed.gov/verification-search\">verification search</a> covers people and public accounting firms.</p><ol><li>Choose the profession, then type the last name, a space and the first name. Leave out the comma.</li><li>Click the license number to open the record.</li><li>Read the status. <strong>Registered</strong> means the person may practice now. <strong>Not registered</strong> means the registration lapsed, and <strong>inactive</strong> means the person told the state they would not practice in New York.</li></ol><p>A license alone is not enough. The CPA <a href=\"https://www.op.nysed.gov/professions/certified-public-accountants/consumer-information\">registers again every three years</a>. A firm that does <a href=\"https://www.op.nysed.gov/professions/certified-public-accountants/registration-public-accounting-firms\">audits, reviews or compilations</a> for New York clients registers too. The state also says your CPA should give you an engagement letter with the services, timing and expected total cost.</p>"
+  },
+  "faqs": [
+    {
+      "q": "I freelance in New York City. At what profit do I start paying the unincorporated business tax?",
+      "a": "In a simple case, above about $100,000. Take off the $10,000 allowance and the $5,000 exemption, and 4% of the remaining $85,000 is $3,400, which the credit cancels. At $120,000 of profit the tax is $4,200 and the credit is $2,520, so $1,680 is due. Other adjustments can change this. You still file once gross income passes $95,000, even if no tax is due."
+    },
+    {
+      "q": "Will an S corporation get me out of New York City business tax?",
+      "a": "No. It moves you from the unincorporated business tax to the general corporation tax. The city has S corporations file as ordinary corporations. A minimum tax applies, from $25 to $5,000 depending on receipts in the city."
+    },
+    {
+      "q": "Does my Brooklyn or Queens office owe commercial rent tax?",
+      "a": "No. The tax covers only Manhattan south of the center line of 96th Street, and the World Trade Center area is exempt."
+    },
+    {
+      "q": "My single-member LLC lost money. Do I still owe New York State something?",
+      "a": "Usually yes. If the LLC had any New York income, gain, loss or deduction, it pays $25 with Form IT-204-LL. For a calendar year the form is due March 15, 2027, and the state grants no extra time for it."
+    }
+  ],
+  "nearby": [
+    "jersey-city",
+    "newark",
+    "stamford"
+  ],
+  "disclosure": false
+}

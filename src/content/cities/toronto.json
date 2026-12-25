@@ -1,0 +1,163 @@
+{
+  "slug": "toronto",
+  "checked": "2026-12-25",
+  "title": "Accountants, Bookkeepers and Tax Firms in Toronto, ON",
+  "h1": "Accountants, bookkeepers and tax firms in Toronto",
+  "metaDescription": "Compare {count} Toronto accounting, tax and bookkeeping firms by what they do, see prices we checked, 2027 CRA dates and how to check a CPA licence.",
+  "intro": "<p>FindFinancePros lists {count} firms in Toronto. Most offer tax work, about half offer bookkeeping and a few offer audits. Start with what you need, then compare prices and check the licence before you sign.</p>",
+  "needs": {
+    "note": "These groups come from what each firm says on its listing or its own site. Firms are in alphabetical order, not ranked.",
+    "groups": [
+      {
+        "need": "Bookkeeping",
+        "firms": [
+          "cassar-cpa",
+          "orbit-accountants",
+          "vistance-accounting"
+        ]
+      },
+      {
+        "need": "Tax between Canada and the US",
+        "firms": [
+          "maroof-hs-cpa-toronto",
+          "sal-accounting-toronto",
+          "sdg-accountant-toronto",
+          "sf-partnership-llp"
+        ]
+      },
+      {
+        "need": "A CRA audit or dispute",
+        "firms": [
+          "faris-cpa-toronto"
+        ]
+      },
+      {
+        "need": "Late or unfiled returns",
+        "firms": [
+          "leonard-tam-cpa-toronto"
+        ]
+      },
+      {
+        "need": "An audited financial statement",
+        "firms": [
+          "clarke-henning-llp",
+          "segal-llp",
+          "sf-partnership-llp"
+        ]
+      },
+      {
+        "need": "Online stores",
+        "firms": [
+          "sal-accounting-toronto"
+        ]
+      },
+      {
+        "need": "Charities and not-for-profits",
+        "firms": [
+          "clarke-henning-llp",
+          "hilborn-llp",
+          "segal-llp"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Few Toronto firms publish prices. These are the ones we could confirm on the firms’ own sites in December 2026.</p>",
+    "rows": [
+      {
+        "firm": "orbit-accountants",
+        "service": "Bookkeeping, reported yearly",
+        "price": "C$125 a month",
+        "url": "https://orbitaccountants.ca/accounting-bookkeeping-services/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "orbit-accountants",
+        "service": "Bookkeeping, reported quarterly",
+        "price": "C$265 a month",
+        "url": "https://orbitaccountants.ca/accounting-bookkeeping-services/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "orbit-accountants",
+        "service": "Bookkeeping, reported monthly",
+        "price": "C$595 a month",
+        "url": "https://orbitaccountants.ca/accounting-bookkeeping-services/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "sal-accounting-toronto",
+        "service": "Corporate tax preparation",
+        "price": "Usually from $3,000",
+        "url": "https://salaccounting.ca/toronto/corporate-tax-accountant-toronto",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Ask each firm whether HST filing, payroll slips and your own personal return are included. A low monthly price can leave all three out.</p>"
+  },
+  "dates": {
+    "heading": "Dates for Toronto businesses in 2027",
+    "rows": [
+      [
+        "T4 slips for 2026",
+        "March 1, 2027, because February 28 is a Sunday"
+      ],
+      [
+        "Corporate tax owing, December 31 year end",
+        "March 1, 2027, or March 31 for many small Canadian-controlled companies"
+      ],
+      [
+        "Self-employed tax owing",
+        "April 30, 2027"
+      ],
+      [
+        "HST, self-employed yearly filer, December 31 year end",
+        "Pay by April 30, file by June 15, 2027"
+      ],
+      [
+        "Self-employed return (T1)",
+        "June 15, 2027"
+      ],
+      [
+        "Corporate return (T2), December 31 year end",
+        "June 30, 2027"
+      ]
+    ],
+    "note": "<p>A corporation with another year end files its T2 within six months of that date. Dates come from the <a href=\"https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html\">CRA’s business deadlines</a> and its <a href=\"https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-before-you-start.html\">T2 guide</a>.</p>"
+  },
+  "licence": {
+    "heading": "Check the licence first",
+    "html": "<p>CPA Ontario keeps <a href=\"https://www.cpaontario.ca/protecting-the-public/directories\">public directories</a> of members, firms and public accounting licences.</p><ol><li>Search the person’s name in the member directory.</li><li>Search the firm in the firm directory.</li><li>If you need an audit, check that someone at the firm holds a public accounting licence.</li></ol><p>Bookkeepers don’t need a CPA designation, so ask for references instead.</p>"
+  },
+  "faqs": [
+    {
+      "q": "Do I need a CPA or a bookkeeper?",
+      "a": "A bookkeeper keeps your records up to date through the year. A CPA is the better choice for a corporate return, tax planning, an audit or a dispute with the CRA. Many Toronto firms do both."
+    },
+    {
+      "q": "Can I use a firm outside Toronto?",
+      "a": "Yes. Many work online, and nearby cities give you more choice."
+    },
+    {
+      "q": "How soon should I call before a deadline?",
+      "a": "Call in January or February for a spring return. Firms are busiest in March and April."
+    },
+    {
+      "q": "I rent my shop. Do I get Toronto’s small business property tax cut?",
+      "a": "Only through your landlord. The reduction shows on the property’s tax bill. Tenants who pay a share of property tax should ask to see the bill and check the class."
+    }
+  ],
+  "nearby": [
+    "mississauga",
+    "brampton",
+    "richmond-hill",
+    "markham",
+    "vaughan",
+    "oakville"
+  ],
+  "disclosure": true,
+  "local": {
+    "heading": "Toronto and Ontario rules that affect your costs",
+    "html": "<h3>A lower property tax rate for small shops</h3><p>For 2026 the City cut the municipal tax rate on eligible small business properties by <a href=\"https://www.toronto.ca/services-payments/property-taxes-utilities/small-business-property-tax-subclass/\">20%</a>, up from 15%. A commercial property assessed at $1 million or less can qualify anywhere in the city. On main avenues, downtown and in growth centres the limit is $7 million, if the lot is small enough. Offices and shopping centres are left out.</p><p>Owners do not apply. The City puts the class on the tax bill. If you rent, ask your landlord whether your unit is in it, because the saving goes to the property’s bill and not to you.</p><h3>City licences</h3><p>The City licenses by trade. Its <a href=\"https://www.toronto.ca/business-economy/new-businesses-startups/business-regulations/licence-types/\">list of licence types</a> includes restaurants, food shops, personal service shops, laundries, building renovators, plumbers, public garages and driving schools. Look for your trade there before you sign a lease.</p><h3>Ontario corporate tax</h3><p>Ontario’s small business rate fell from 3.2% to <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/ontario-provincial-corporation-tax.html\">2.2% on July 1, 2026</a>. If your tax year runs across that date, the two rates are prorated by days. The general rate is 11.5%. Federal tax is on top.</p>"
+  }
+}

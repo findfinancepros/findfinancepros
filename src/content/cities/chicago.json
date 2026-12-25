@@ -1,0 +1,224 @@
+{
+  "slug": "chicago",
+  "checked": "2026-12-25",
+  "title": "Chicago Accounting Firms: Prices, Taxes and 2027 Dates",
+  "h1": "Chicago accounting, tax and bookkeeping firms",
+  "metaDescription": "{count} accounting firms for Chicago contractors, condo boards, unions and startups. See published prices, Illinois tax dates and the city software tax.",
+  "intro": "<p>Chicago has {count} firms in our directory, and we found three that publish their prices. Others work in fields that need particular experience, such as condo associations, union benefit plans and car dealerships. Some are based in suburbs such as Deerfield, Elk Grove Village and Naperville.</p>",
+  "needs": {
+    "note": "Placed by the industries and services each firm names on its website or listing. Alphabetical within each group.",
+    "groups": [
+      {
+        "need": "Condo and homeowner associations",
+        "firms": [
+          "odoni-partners-chicago"
+        ]
+      },
+      {
+        "need": "Unions and employee benefit plans",
+        "firms": [
+          "legacy-professionals-chicago"
+        ]
+      },
+      {
+        "need": "Contractors and the trades",
+        "firms": [
+          "chicagoland-cpas",
+          "fgmk-chicago",
+          "mowery-schoenfeld",
+          "porte-brown",
+          "warady-davis"
+        ]
+      },
+      {
+        "need": "Restaurants, hotels and franchises",
+        "firms": [
+          "chicagoland-cpas",
+          "lewis-cpa-chicago"
+        ]
+      },
+      {
+        "need": "Car dealerships",
+        "firms": [
+          "miller-cooper",
+          "rsm-chicago"
+        ]
+      },
+      {
+        "need": "Startups in software, fintech and crypto",
+        "firms": [
+          "founders-cpa-chicago"
+        ]
+      },
+      {
+        "need": "Podcasters, influencers and artisans",
+        "firms": [
+          "joshua-lance-cpa-chicago"
+        ]
+      },
+      {
+        "need": "An independent audit",
+        "firms": [
+          "fgmk-chicago",
+          "miller-cooper",
+          "mowery-schoenfeld",
+          "rsm-chicago",
+          "topel-forman-chicago",
+          "warady-davis"
+        ]
+      },
+      {
+        "need": "Everyday books and returns for a small company",
+        "firms": [
+          "chicagoland-cpas",
+          "fred-lundin-cpa-chicago",
+          "john-griffin-cpa-chicago",
+          "pasquesi-partners",
+          "ste-corporation-chicago",
+          "stenger-tax-chicago"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Three local firms put prices online. Chicagoland CPA rolls books and tax returns into one monthly fee. Pasquesi Partners and Stenger price them separately, and their figures are starting points.</p>",
+    "rows": [
+      {
+        "firm": "chicagoland-cpas",
+        "service": "Foundation plan: monthly books, quarterly statements, business and personal returns",
+        "price": "$595 a month",
+        "url": "https://cpa-in-chicago.com",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "chicagoland-cpas",
+        "service": "Growth plan: adds payroll and monthly statements",
+        "price": "$895 a month",
+        "url": "https://cpa-in-chicago.com",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "chicagoland-cpas",
+        "service": "Strategic plan: adds CFO advice, budgeting and dashboards",
+        "price": "$1,395 a month",
+        "url": "https://cpa-in-chicago.com",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "pasquesi-partners",
+        "service": "Startup plan: monthly bookkeeping and 1099-NEC forms",
+        "price": "From $500 a month",
+        "url": "https://pasquesipartners.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "pasquesi-partners",
+        "service": "Core plan: adds bills, invoicing, payroll and quarterly budgeting",
+        "price": "From $1,500 a month",
+        "url": "https://pasquesipartners.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "pasquesi-partners",
+        "service": "Business tax return, monthly accounting clients only",
+        "price": "From $3,800",
+        "url": "https://pasquesipartners.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "pasquesi-partners",
+        "service": "Individual tax, compliance plan",
+        "price": "From $2,200 a year",
+        "url": "https://pasquesipartners.com/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "stenger-tax-chicago",
+        "service": "Bookkeeping",
+        "price": "From $500 a month",
+        "url": "https://www.stengertax.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "stenger-tax-chicago",
+        "service": "Basic personal return",
+        "price": "From $1,000",
+        "url": "https://www.stengertax.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "stenger-tax-chicago",
+        "service": "Owner package, business under $500,000 in revenue",
+        "price": "From $2,000",
+        "url": "https://www.stengertax.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "stenger-tax-chicago",
+        "service": "Business with $500,000 or more in revenue",
+        "price": "From $3,500",
+        "url": "https://www.stengertax.com/pricing",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Add up twelve months before you choose. A bundle with returns included can cost less than a low monthly fee plus a separate tax bill.</p>"
+  },
+  "dates": {
+    "heading": "Illinois and Chicago tax dates in 2027",
+    "rows": [
+      [
+        "W-2s to employees for 2026",
+        "February 1, 2027"
+      ],
+      [
+        "S corporation, federal and Illinois (IL-1120-ST)",
+        "March 15, 2027"
+      ],
+      [
+        "Partnership, federal return",
+        "March 15, 2027"
+      ],
+      [
+        "Partnership, Illinois return (IL-1065)",
+        "April 15, 2027, one month after the federal return"
+      ],
+      [
+        "C corporation, federal and Illinois (IL-1120)",
+        "April 15, 2027"
+      ],
+      [
+        "City of Chicago tax returns for July 2026 to June 2027",
+        "August 15, 2027. This is a Sunday, so file by Friday, August 13"
+      ]
+    ],
+    "note": "<p>State dates assume a December 31 year end and come from the Illinois Department of Revenue pages for <a href=\"https://tax.illinois.gov/research/taxinformation/income/subchapters.html\">S corporations</a>, <a href=\"https://tax.illinois.gov/research/taxinformation/income/partnership.html\">partnerships</a> and <a href=\"https://tax.illinois.gov/research/taxinformation/income/corporate.html\">corporations</a>. Illinois gives more time to file automatically, but not more time to pay. The other dates follow <a href=\"https://www.irs.gov/publications/p509\">IRS Publication 509</a> and the <a href=\"https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/TaxDivisionFAQs.html\">city’s tax questions page</a>.</p>"
+  },
+  "local": {
+    "heading": "Three costs owners miss in Chicago",
+    "html": "<h3>Illinois replacement tax</h3><p>Illinois charges this <a href=\"https://tax.illinois.gov/research/taxrates/income.html\">as well as income tax</a>. S corporations and partnerships pay it even though their owners pay the income tax.</p><table><thead><tr><th>Business</th><th>Replacement tax</th><th>Illinois income tax</th></tr></thead><tbody><tr><td>S corporation or partnership</td><td>1.5%</td><td>Paid by the owners, 4.95% for individuals</td></tr><tr><td>C corporation</td><td>2.5%</td><td>7%</td></tr></tbody></table><h3>City tax on online software</h3><p>Chicago’s lease transaction tax covers <a href=\"https://www.chicago.gov/content/dam/city/depts/rev/supp_info/TaxSupportingInformation/TransTaxInfoBulletinNonpossessoryComputerLeases.pdf\">software you use over the internet</a>, such as office, project and customer management tools. The <a href=\"https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2606475\">city code</a> sets the rate at 15% of the price. If the seller does not add the tax, you owe it yourself. A change for 2027 was under debate in December 2026, so check the current rate with the Department of Finance.</p><p>City taxes are mostly paid by the 15th of the following month, with one return a year in August.</p><h3>A license to work from home</h3><p>You need a <a href=\"https://www.chicago.gov/city/en/sites/chicago-business-licensing/home/homebasedbusiness.html\">city license</a> to run a business from your home. It costs $250 and lasts two years. No more than one employee who lives elsewhere may work there.</p>"
+  },
+  "licence": {
+    "heading": "Find a CPA on the state register",
+    "html": "<p>The Illinois Department of Financial and Professional Regulation licenses CPAs and accounting firms. Open its <a href=\"https://idfpr.illinois.gov/checklicense.html\">Check License page</a> and choose the lookup for Professional Regulation, not the ones for banks or financial institutions.</p><ol><li>Look up the individual who will be responsible for your work.</li><li>Look up the firm as a separate entity.</li><li>If a name is missing, ask when the license was issued. New ones can take 24 hours to show.</li></ol><p>The lookup is updated daily. Disciplinary documents are not on that page. You ask the department for them through a public records request.</p>"
+  },
+  "faqs": [
+    {
+      "q": "Why does my S corporation owe Illinois tax when I already pay on my own return?",
+      "a": "That is the replacement tax. Illinois charges S corporations 1.5% of net income at the company level. Your share of the profit is also taxed on your personal return at 4.95%."
+    },
+    {
+      "q": "Can my partnership pay Illinois income tax for its owners?",
+      "a": "Yes. A partnership or S corporation can elect the pass-through entity tax of 4.95% of net income. Each owner then gets a credit for their share. If replacement tax and this tax will total more than $500, quarterly payments are required."
+    },
+    {
+      "q": "Do I owe Chicago tax on software subscriptions?",
+      "a": "Often, yes, if your business uses the software in Chicago. Look for the lease transaction tax on your invoices. If a vendor left it off, your accountant can help you register with the city and pay it."
+    },
+    {
+      "q": "Who can prepare statements for a condo association?",
+      "a": "Your association’s documents or lender may call for an audit or only a review, so check that first. Among the firms listed here, Odoni Partners says it does both for condo and homeowner associations, along with budgets and reserve calculations."
+    }
+  ],
+  "nearby": [],
+  "disclosure": false
+}

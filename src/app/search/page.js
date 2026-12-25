@@ -10,7 +10,7 @@ import { NOINDEX } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Search Finance Professionals',
+  title: 'Search Accounting and Finance Firms',
   description: 'Search fractional CFOs, FP&A consultants, controllers, and bookkeeping firms across the United States and Canada.',
   alternates: { canonical: '/search' },
   // Search results are an unbounded URL space (?q=...) whose content is always

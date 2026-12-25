@@ -10,13 +10,14 @@ import {
   isComboIndexable,
   isFirmIndexable,
   isCategoryIndexable,
+  isCityIndexable,
   latestUpdate,
 } from '@/lib/seo';
 
 export const revalidate = 3600;
 
 // A single urlset is fine: the sitemap protocol allows 50,000 URLs per file
-// and this lists about 2,700. Split with generateSitemaps() past ~40,000.
+// and this lists about 2,200. Split with generateSitemaps() past ~40,000.
 //
 // lastModified comes from the data: a firm's own updated_at, and for a
 // category page the newest updated_at among its firms. Stamping every URL with
@@ -53,7 +54,7 @@ export default async function sitemap() {
   }
 
   const siteUpdated = latestUpdate(facets);
-  const postDates = posts.map((p) => (p.date ? new Date(p.date) : null)).filter((d) => d && !isNaN(d));
+  const postDates = posts.map((p) => (p.date ? new Date(p.updated || p.date) : null)).filter((d) => d && !isNaN(d));
   const blogUpdated = postDates.length ? new Date(Math.max(...postDates)) : siteUpdated;
 
   // /search is deliberately absent: it's noindexed (unbounded ?q= URL space).
@@ -66,6 +67,8 @@ export default async function sitemap() {
     { url: `${baseUrl}/blog`, lastModified: blogUpdated, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/get-matched`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/submit`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${baseUrl}/about`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${baseUrl}/contact`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${baseUrl}/terms`, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${baseUrl}/disclaimer`, changeFrequency: 'yearly', priority: 0.2 },
@@ -74,15 +77,16 @@ export default async function sitemap() {
 
   const blogPages = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    ...(post.date && !isNaN(new Date(post.date)) ? { lastModified: new Date(post.date) } : {}),
+    ...(!isNaN(new Date(post.updated || post.date)) ? { lastModified: new Date(post.updated || post.date) } : {}),
     changeFrequency: 'monthly',
     priority: 0.6,
   }));
 
-  // Category pages with fewer than three firms are noindexed on the page
+  // City pages with fewer than five firms, and service and industry pages
+  // with fewer than three, are noindexed on the page
   // itself; a noindexed URL in the sitemap is a contradictory signal.
   const cityPages = cities
-    .filter((c) => isCategoryIndexable((byCity.get(c.slug) || []).length))
+    .filter((c) => isCityIndexable((byCity.get(c.slug) || []).length))
     .map((city) => ({
       url: `${baseUrl}/city/${city.slug}`,
       lastModified: latestUpdate(byCity.get(city.slug)),
@@ -116,7 +120,8 @@ export default async function sitemap() {
     priority: 0.6,
   }));
 
-  // Only emit combos whose city and service are registered categories —
+  // Combos that repeat their city's list are already left out of `combos`.
+  // Only emit combos whose city and service are registered categories:
   // otherwise the resulting /city/[city]/[service] page 404s.
   const citySlugs = new Set(cities.map((c) => c.slug));
   const serviceSlugs = new Set(services.map((s) => s.slug));

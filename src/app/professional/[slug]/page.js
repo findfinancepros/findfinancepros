@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { getFirmFacets, getFirmBySlug, getFirmsByCity, getCityServiceCombinations } from '@/lib/data';
-import { industries as allIndustries } from '@/data/directory';
+import { getFirmFacets, getFirmBySlug, getFirmsByCity, getCityServiceCombinations, getAllIndustries } from '@/lib/data';
+import { industryChips, httpUrl } from '@/lib/industries';
+import { firmTitle, metaFromText } from '@/lib/titles';
 import Link from 'next/link';
 import {
   FirmProfileViewTracker,
@@ -23,26 +24,16 @@ export async function generateStaticParams() {
   return firms.map((p) => ({ slug: p.slug }));
 }
 
-const industryLabel = (slug) =>
-  allIndustries.find((i) => i.slug === slug)?.label || slug.replace(/-/g, ' ');
-
 export async function generateMetadata(props) {
   const params = await props.params;
   const pro = await getFirmBySlug(params.slug);
   if (!pro) return {};
 
-  const svc = (pro.serviceLabels || []).slice(0, 3).map((s) => s.label).join(', ');
-  const title = svc
-    ? `${pro.name} — ${svc} in ${pro.cityLabel}, ${pro.province}`
-    : `${pro.name} — ${pro.cityLabel}, ${pro.province}`;
-  const base = pro.tagline ? `${pro.tagline}. ` : '';
-  const description = `${base}${pro.longDescription || pro.description || ''}`
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 158);
+  const title = firmTitle(pro);
+  const description = metaFromText(pro.longDescription || pro.description);
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/professional/${pro.slug}` },
     // Un-enriched profiles are contact details in a shared template, with
@@ -63,9 +54,10 @@ export async function generateMetadata(props) {
 
 export default async function ProfessionalPage(props) {
   const params = await props.params;
-  const [pro, { byCity }] = await Promise.all([
+  const [pro, { byCity }, allIndustries] = await Promise.all([
     getFirmBySlug(params.slug),
     getCityServiceCombinations(),
+    getAllIndustries(),
   ]);
   if (!pro) return notFound();
 
@@ -89,8 +81,10 @@ export default async function ProfessionalPage(props) {
     cityServices.has(slug) ? `/city/${pro.city}/${slug}` : `/service/${slug}`;
 
   const pageUrl = absoluteUrl(`/professional/${pro.slug}`);
-  const website = pro.website && pro.website !== 'https://example.com' ? pro.website : null;
-  const sameAs = [website, pro.linkedin].filter(Boolean);
+  const website = pro.website !== 'https://example.com' ? httpUrl(pro.website) : null;
+  const linkedin = httpUrl(pro.linkedin);
+  const sameAs = [website, linkedin].filter(Boolean);
+  const industries = industryChips(pro.industries, allIndustries);
   const updated = pro.updatedAt ? new Date(pro.updatedAt) : null;
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -209,7 +203,7 @@ export default async function ProfessionalPage(props) {
                 <p className="text-warm-200 font-body text-lg md:text-xl mb-3">{pro.tagline}</p>
               )}
               <p className="text-white/70 font-body">
-                {pro.contact}{pro.title ? ` · ${pro.title}` : ''} · {pro.cityLabel}, {pro.province}, {pro.country}
+                {pro.contact ? `${pro.contact}${pro.title ? ` · ${pro.title}` : ''} · ` : ''}{pro.cityLabel}, {pro.province}, {pro.country}
               </p>
               {(pro.certifications?.length > 0 || pro.freeConsultation) && (
                 <div className="flex flex-wrap gap-2 mt-4">
@@ -284,18 +278,31 @@ export default async function ProfessionalPage(props) {
                   ))}
                 </div>
 
-                <h3 className="font-display text-xl text-brand-950 mt-8 mb-4">Industries Served</h3>
-                <div className="flex flex-wrap gap-2">
-                  {pro.industries.map((industry) => (
-                    <Link
-                      key={industry}
-                      href={`/industry/${industry}`}
-                      className="text-sm bg-warm-50 text-warm-700 px-4 py-2 rounded-full border border-warm-100 hover:border-warm-300 transition-colors capitalize"
-                    >
-                      {industryLabel(industry)}
-                    </Link>
-                  ))}
-                </div>
+                {industries.length > 0 && (
+                  <>
+                    <h3 className="font-display text-xl text-brand-950 mt-8 mb-4">Industries Served</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {industries.map(({ label, href }) =>
+                        href ? (
+                          <Link
+                            key={label}
+                            href={href}
+                            className="text-sm bg-warm-50 text-warm-700 px-4 py-2 rounded-full border border-warm-100 hover:border-warm-300 transition-colors"
+                          >
+                            {label}
+                          </Link>
+                        ) : (
+                          <span
+                            key={label}
+                            className="text-sm bg-warm-50 text-warm-700 px-4 py-2 rounded-full border border-warm-100"
+                          >
+                            {label}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  </>
+                )}
 
                 {pro.minEngagement && (
                   <>
@@ -332,9 +339,9 @@ export default async function ProfessionalPage(props) {
               <div className="bg-white rounded-xl p-6 border border-brand-100">
                 <h3 className="font-display text-lg text-brand-950 mb-4">Get in Touch</h3>
                 <div className="space-y-3">
-                  {pro.website && pro.website !== 'https://example.com' && (
+                  {website && (
                     <ContactLink
-                      href={pro.website}
+                      href={website}
                       type="website"
                       firmName={pro.name}
                       outbound
@@ -366,9 +373,9 @@ export default async function ProfessionalPage(props) {
                       Email
                     </ContactLink>
                   )}
-                  {pro.linkedin && (
+                  {linkedin && (
                     <ContactLink
-                      href={pro.linkedin}
+                      href={linkedin}
                       type="linkedin"
                       firmName={pro.name}
                       target="_blank"
@@ -410,7 +417,7 @@ export default async function ProfessionalPage(props) {
                   href={`/city/${pro.city}`}
                   className="text-brand-600 hover:text-brand-700 font-medium text-sm mt-3 inline-block"
                 >
-                  View all professionals in {pro.cityLabel} →
+                  All firms in {pro.cityLabel} →
                 </Link>
               </div>
 
@@ -455,7 +462,7 @@ export default async function ProfessionalPage(props) {
           {/* Internal linking: related firms in the same city */}
           {relatedFirms.length > 0 && (
             <div className="mt-12 pt-8 border-t border-brand-100">
-              <h2 className="font-display text-2xl text-brand-950 mb-6">Other finance professionals in {pro.cityLabel}</h2>
+              <h2 className="font-display text-2xl text-brand-950 mb-6">Other firms in {pro.cityLabel}</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {relatedFirms.map((f) => (
                   <Link

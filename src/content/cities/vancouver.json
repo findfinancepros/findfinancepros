@@ -1,0 +1,238 @@
+{
+  "slug": "vancouver",
+  "checked": "2026-12-25",
+  "title": "Vancouver, BC Accounting Firms by Specialty, With Prices",
+  "h1": "Vancouver accounting firms, by specialty",
+  "metaDescription": "{count} Vancouver, BC firms sorted by specialty, from strata books to mining audits, with posted fees and 2027 PST, WorkSafeBC and licence dates.",
+  "intro": "<p>Vancouver has {count} listings on FindFinancePros. They run from solo bookkeepers to firms that audit listed mining companies. Some have their office in Burnaby, Richmond or North Vancouver, so check the address if you want to meet in person.</p>",
+  "needs": {
+    "note": "We placed firms using the services and industries named on their websites. Names run A to Z and the order means nothing more.",
+    "groups": [
+      {
+        "need": "Mining, listed and going-public companies",
+        "firms": [
+          "davidson-company",
+          "dh-group-vancouver",
+          "dmcl-chartered-accountants",
+          "manning-elliott-llp"
+        ]
+      },
+      {
+        "need": "Audit or review for a private company",
+        "firms": [
+          "business-360-cpa-vancouver",
+          "clearline-cpa",
+          "crowe-mackay",
+          "lohn-caulder-llp-vancouve",
+          "mew-company-vancouve"
+        ]
+      },
+      {
+        "need": "Strata corporations",
+        "firms": [
+          "rhn-cpa-vancouver"
+        ]
+      },
+      {
+        "need": "First Nations and Indigenous organizations",
+        "firms": [
+          "crowe-mackay",
+          "dh-group-vancouver",
+          "rhn-cpa-vancouver",
+          "treewalk-vancouve"
+        ]
+      },
+      {
+        "need": "Charities and societies",
+        "firms": [
+          "clearline-cpa",
+          "crowe-mackay",
+          "dmcl-chartered-accountants",
+          "rhn-cpa-vancouver",
+          "rolfe-benson-llp"
+        ]
+      },
+      {
+        "need": "US returns and cross-border tax",
+        "firms": [
+          "business-360-cpa-vancouver",
+          "davidson-company",
+          "dh-group-vancouver",
+          "manning-elliott-llp",
+          "smythe-llp"
+        ]
+      },
+      {
+        "need": "Film, entertainment and game studios",
+        "firms": [
+          "dmcl-chartered-accountants"
+        ]
+      },
+      {
+        "need": "Bookkeeping for shops and online sellers",
+        "firms": [
+          "homeroom-bookkeeping-vancouver",
+          "jw-cga-vancouver",
+          "purpose-cpa"
+        ]
+      },
+      {
+        "need": "A part-time CFO",
+        "firms": [
+          "argento-cpa-vancouver",
+          "cfo-consulting-vancouver",
+          "entreflow",
+          "pivot-advantage-vancouver"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Five firms on this page post fees in enough detail to compare. Two of them, BCSUN in Richmond and P&amp;L CPA in Burnaby, are outside the city. Plyo gives a North Vancouver address.</p>",
+    "rows": [
+      {
+        "firm": "cfo-inbox",
+        "service": "One-employee company: books, invoices, payroll and corporate tax",
+        "price": "From $249 a month",
+        "url": "https://cfoinbox.com/services",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "plyo-bookkeeping-vancouver",
+        "service": "Bookkeeping, under 15 transactions a month",
+        "price": "$399 a month, indicative",
+        "url": "https://plyobookkeeping.com/vancouver-bookkeeping/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "plyo-bookkeeping-vancouver",
+        "service": "Bookkeeping, under 100 transactions a month",
+        "price": "$499 a month, indicative",
+        "url": "https://plyobookkeeping.com/vancouver-bookkeeping/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "purpose-cpa",
+        "service": "Compliance plan: books, receipts and reconciliations",
+        "price": "From $500 a month",
+        "url": "https://www.purposecpa.ca/bookkeeping-plans/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "purpose-cpa",
+        "service": "Growth plan: adds monthly reports and GST/PST filing",
+        "price": "From $700 a month",
+        "url": "https://www.purposecpa.ca/bookkeeping-plans/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "pl-cpa-vancouver",
+        "service": "Bookkeeping, one company and one bank account",
+        "price": "From $600 a month",
+        "url": "https://www.placcountant.ca/bookkeeping-burnaby",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "pl-cpa-vancouver",
+        "service": "Corporate return, reconciled books supplied",
+        "price": "From $2,200",
+        "url": "https://www.placcountant.ca/corporate-tax",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "pl-cpa-vancouver",
+        "service": "Corporate return, nothing reconciled for the year",
+        "price": "From $3,500",
+        "url": "https://www.placcountant.ca/corporate-tax",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "bcsun-vancouver",
+        "service": "Business return",
+        "price": "From $1,000 plus GST",
+        "url": "https://bcsun.ca/services/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "bcsun-vancouver",
+        "service": "Personal return",
+        "price": "From $150 plus GST",
+        "url": "https://bcsun.ca/services/",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Purpose CPA adds a one-time setup fee of $500 to $1,000. Plyo does not charge for setup, and treats payroll as a separate service. P&amp;L CPA drops its corporate return to $1,500 for its own monthly bookkeeping clients.</p>"
+  },
+  "dates": {
+    "heading": "Vancouver filing calendar for 2027",
+    "rows": [
+      [
+        "WorkSafeBC, fourth quarter of 2026",
+        "January 20"
+      ],
+      [
+        "Empty Homes Tax declaration for 2026",
+        "February 2"
+      ],
+      [
+        "WorkSafeBC yearly payroll report",
+        "March 3 to 11, on the date assigned to you"
+      ],
+      [
+        "BC employer health tax return and final payment for 2026",
+        "March 31"
+      ],
+      [
+        "WorkSafeBC quarterly reports",
+        "April 20, July 20 and October 20"
+      ],
+      [
+        "BC employer health tax instalments",
+        "June 15, September 15 and December 15"
+      ],
+      [
+        "Corporate income tax return, December 31 year end",
+        "June 30"
+      ],
+      [
+        "PST return",
+        "Last day of the month after each reporting period"
+      ],
+      [
+        "City business licence renewal for 2028",
+        "December 31"
+      ]
+    ],
+    "note": "<p>Check these against <a href=\"https://www.worksafebc.com/en/insurance/manage-account/report-payroll-pay-premiums/date-deadlines\">WorkSafeBC</a>, the <a href=\"https://vancouver.ca/home-property-development/declare-property-status.aspx\">City’s Empty Homes Tax page</a>, the <a href=\"https://www2.gov.bc.ca/gov/content/taxes/employer-health-tax/employer-health-tax-overview/eht-file-pay\">BC employer health tax page</a>, the <a href=\"https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/publications/small-business-guide\">BC guide to PST</a>, the <a href=\"https://vancouver.ca/doing-business/renew-your-business-licence.aspx\">City’s licence renewal page</a> and the <a href=\"https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-before-you-start.html\">federal T2 guide</a>. WorkSafeBC lists its dates by month and day, without a year.</p>"
+  },
+  "local": {
+    "heading": "What BC and the City charge a small business",
+    "html": "<p>Every business in Vancouver needs a City licence, and that includes a business run from home. <a href=\"https://vancouver.ca/doing-business/get-a-business-licence.aspx\">Applying costs $77</a>, plus a yearly fee that depends on the type of business. Pay the renewal after December 31 and the City adds $47 or 10% of the fee, <a href=\"https://vancouver.ca/doing-business/renew-your-business-licence.aspx\">whichever is greater</a>.</p><table><thead><tr><th>BC payroll in the year</th><th>Employer health tax</th></tr></thead><tbody><tr><td>$1,000,000 or less</td><td>None</td></tr><tr><td>Up to $1,500,000</td><td>5.85% of the part above $1,000,000</td></tr><tr><td>Above $1,500,000</td><td>1.95% of the whole payroll</td></tr></tbody></table><p>Those are the <a href=\"https://www2.gov.bc.ca/gov/content/taxes/employer-health-tax/employer-health-tax-overview\">province’s 2026 rates</a>. Charities and associated companies follow separate rules.</p><p>A company incorporated in BC also files an <a href=\"https://www.corporateonline.gov.bc.ca/WebHelp/overview_annbc.htm\">annual report</a> within two months of its incorporation anniversary. It is separate from the tax return.</p>"
+  },
+  "licence": {
+    "heading": "Look the accountant up with CPABC",
+    "html": "<p>CPABC, the regulator for BC, runs <a href=\"https://www.bccpa.ca/protecting-the-public/cpabc-member-firm-directories/\">two public directories</a>. One lists members with the city where they work. The other lists registered firms in good standing. Each opens on a user agreement page.</p><p>CPABC says you can use its directory to confirm that a person is a member and <a href=\"https://bccpa.ca/news-views-kb/news-views-kb-entries/cpabc/public-practice-regulation/guidance/finding-a-practitioner-that-suits-your-needs\">holds a public practice licence</a>. Do that before you sign an engagement letter. A bookkeeping or CFO practice that is not a CPA firm will not be in the firm list.</p>"
+  },
+  "faqs": [
+    {
+      "q": "Will my accountant add BC PST to the bill?",
+      "a": "Not under the plan announced for October 1, 2026. BC meant to extend its 7% PST to accounting services that day, then announced on September 18 that the expansion was paused. The province’s page gave no restart date when we checked on December 25, 2026. GST still applies."
+    },
+    {
+      "q": "I opened in October. When does my Vancouver business licence run out?",
+      "a": "On December 31, like every other City licence. The first year’s fee is prorated from your start date, and the City sends renewal notices in November."
+    },
+    {
+      "q": "What does BC employer health tax cost on a $1.2 million payroll?",
+      "a": "At the 2026 rates the tax is 5.85% of the $200,000 above the exemption, which is $11,700. That assumes one employer with no associated companies."
+    },
+    {
+      "q": "I live in the home I own. Do I still declare for the Empty Homes Tax?",
+      "a": "Yes. Every homeowner in the city declares each year, and one owner can file for the property. If you miss the February 2, 2027 deadline, the City treats the home as vacant, taxes it at 3% of its assessed taxable value and adds a $250 fine."
+    }
+  ],
+  "nearby": [
+    "surrey"
+  ],
+  "disclosure": false
+}

@@ -9,6 +9,7 @@ import {
   getAllCities,
   getAllServices,
   getAllIndustries,
+  getAllBlogPosts,
 } from '@/lib/data';
 
 export const revalidate = 3600;
@@ -20,13 +21,17 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const [featured, allFirms, cities, services, industries] = await Promise.all([
+  const [featured, allFirms, cities, services, industries, posts] = await Promise.all([
     getFeaturedFirms(),
     getFirmFacets(),
     getAllCities(),
     getAllServices(),
     getAllIndustries(),
+    getAllBlogPosts(),
   ]);
+
+  // The four newest guides.
+  const guides = posts.filter((p) => p.category === 'guides').slice(0, 4);
 
   // Stats — use the cities table as single source of truth so the homepage
   // and /cities page never drift apart.
@@ -73,15 +78,15 @@ export default async function Home() {
     .map((slug) => servicesBySlug.get(slug))
     .filter(Boolean);
 
-  // Top cities per country by firm count (4 each)
+  // Top cities per country by firm count (8 each)
   const canadaCitiesTop = cities
     .filter((c) => c.country === 'Canada')
     .sort((a, b) => (cityFirmCounts[b.slug] || 0) - (cityFirmCounts[a.slug] || 0))
-    .slice(0, 4);
+    .slice(0, 8);
   const usCitiesTop = cities
     .filter((c) => c.country === 'United States')
     .sort((a, b) => (cityFirmCounts[b.slug] || 0) - (cityFirmCounts[a.slug] || 0))
-    .slice(0, 4);
+    .slice(0, 8);
 
   return (
     <>
@@ -91,10 +96,10 @@ export default async function Home() {
       <section className="hero-gradient text-white py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h1 className="font-display text-4xl md:text-6xl leading-tight mb-6 fade-in">
-            Find the Right <span className="text-warm-300">Finance Professional</span> for Your Business
+            Find an <span className="text-warm-300">Accounting, Tax or CFO Firm</span> for Your Business
           </h1>
           <p className="font-body text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8 fade-in stagger-1">
-            Browse fractional CFOs, FP&A consultants, controllers, and bookkeeping firms across the United States and Canada.
+            Compare accountants, bookkeepers, tax firms and fractional CFOs by city and service across the United States and Canada.
           </p>
           <div className="max-w-xl mx-auto fade-in stagger-2">
             <SearchBar />
@@ -189,11 +194,35 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Guides */}
+      {guides.length > 0 && (
+        <section id="guides" className="py-16 md:py-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <h2 className="font-display text-3xl text-brand-950 mb-2">Costs and Tax Season Guides</h2>
+            <p className="text-brand-600 font-body mb-8">What firms charge, how to choose one and when returns are due</p>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {guides.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group p-6 bg-white rounded-xl border border-brand-100 card-hover"
+                >
+                  <h3 className="font-display text-lg text-brand-950 group-hover:text-brand-600 transition-colors mb-2">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-brand-700 leading-relaxed">{post.metaDescription}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Industries */}
       <section id="industries" className="py-16 md:py-20">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="font-display text-3xl text-brand-950 mb-2">Browse by Industry</h2>
-          <p className="text-brand-600 font-body mb-8">Find finance professionals with expertise in your sector</p>
+          <p className="text-brand-600 font-body mb-8">Find firms that list your sector among the ones they serve</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {topIndustries.map((industry) => {
               const count = industryFirmCounts[industry.slug] || 0;
@@ -233,7 +262,7 @@ export default async function Home() {
       <section id="cities" className="py-16 md:py-20 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="font-display text-3xl text-brand-950 mb-2">Browse by City</h2>
-          <p className="text-brand-600 font-body mb-8">Finance professionals in major markets across North America</p>
+          <p className="text-brand-600 font-body mb-8">Accounting, tax and finance firms in major markets across North America</p>
 
           <div className="mb-8">
             <h3 className="text-sm uppercase tracking-wider text-brand-500 font-medium mb-4">Canada</h3>
@@ -294,10 +323,10 @@ export default async function Home() {
       <section id="contact" className="py-16 md:py-20 hero-gradient text-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="font-display text-3xl md:text-4xl mb-4">
-            Need Help Finding the Right <span className="text-warm-300">Finance Professional</span>?
+            Need Help Finding the Right <span className="text-warm-300">Firm</span>?
           </h2>
           <p className="text-white/80 font-body mb-8 text-lg">
-            Tell us about your business and we will match you with the right expert. Free, no obligation.
+            Tell us what you need and we&rsquo;ll pass your request to up to three firms. Free, no obligation.
           </p>
           <Link
             href="/get-matched"
@@ -311,9 +340,9 @@ export default async function Home() {
       {/* Are You a Finance Professional? */}
       <section className="py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="font-display text-3xl text-brand-950 mb-4">Are You a Finance Professional?</h2>
+          <h2 className="font-display text-3xl text-brand-950 mb-4">Do You Run an Accounting or Finance Firm?</h2>
           <p className="text-brand-700 font-body mb-8 text-lg leading-relaxed">
-            Join the FindFinancePros directory and get discovered by business owners looking for exactly your expertise. Free basic listing included.
+            Add your firm to the FindFinancePros directory so business owners can find you. A basic listing is free.
           </p>
           <Link
             href="/submit"
