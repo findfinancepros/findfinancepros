@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FirmGrid from '@/components/FirmGrid';
@@ -19,6 +19,7 @@ import JsonLd from '@/components/JsonLd';
 import { collectionPage, firmListItem } from '@/lib/structuredData';
 import PageIntro from '@/components/PageIntro';
 import { comboIntro, trimDescription } from '@/lib/intros';
+import { pageTitle, regionCode, serviceFirms } from '@/lib/titles';
 
 export const revalidate = 3600;
 
@@ -47,12 +48,12 @@ export async function generateMetadata(props) {
   if (!city || !service) return {};
 
   return {
-    title: `${service.label} in ${city.label}, ${city.province}`,
+    title: pageTitle(`${serviceFirms(service)} in ${city.label}, ${regionCode(city.province)}`),
     description: trimDescription(
       `Compare ${pros.length} firm${pros.length === 1 ? '' : 's'} offering ${service.label.toLowerCase()} in ${city.label}, ${city.province}, with their other services and contact details.`
     ),
     alternates: { canonical: `/city/${city.slug}/${service.slug}` },
-    // Combos with only one or two firms duplicate the parent city page and the
+    // Combos with fewer than five firms duplicate the parent city page and the
     // firms' own profiles; keep them live but out of the index.
     ...(isComboIndexable(pros.length) ? {} : NOINDEX),
   };
@@ -60,7 +61,7 @@ export async function generateMetadata(props) {
 
 export default async function CityServicePage(props) {
   const params = await props.params;
-  const [city, service, pros, { byCity, byService }, allCities, allServices, facets] =
+  const [city, service, pros, { byCity, byService, merged }, allCities, allServices, facets] =
     await Promise.all([
       getCityBySlug(params.city),
       getServiceBySlug(params.service),
@@ -71,12 +72,14 @@ export default async function CityServicePage(props) {
       getFirmFacets(),
     ]);
   if (!city || !service) return notFound();
+  // This page would repeat the city's own list, so send visitors there.
+  if (merged.has(`${city.slug}|${service.slug}`)) permanentRedirect(`/city/${city.slug}`);
 
   const intro = comboIntro(city, service, facets, allServices);
   const updated = latestUpdate(pros);
   const jsonLd = collectionPage({
     path: `/city/${city.slug}/${service.slug}`,
-    name: `${service.label} in ${city.label}, ${city.province}`,
+    name: `${serviceFirms(service)} in ${city.label}, ${city.province}`,
     description:
       intro[0] || `Directory of ${service.label.toLowerCase()} professionals in ${city.label}, ${city.province}`,
     numberOfItems: pros.length,
@@ -98,9 +101,12 @@ export default async function CityServicePage(props) {
     .map((slug) => serviceMap.get(slug))
     .sort((a, b) => a.label.localeCompare(b.label));
 
+  // Same state or province only. Linking every city from every page put up to
+  // 258 near-identical links on each one.
   const otherCitiesForService = Array.from(byService.get(service.slug) || [])
     .filter((slug) => slug !== city.slug && cityMap.has(slug))
     .map((slug) => cityMap.get(slug))
+    .filter((c) => c.province === city.province && c.country === city.country)
     .sort((a, b) => a.label.localeCompare(b.label));
 
   return (
@@ -124,10 +130,10 @@ export default async function CityServicePage(props) {
             <span>{service.label}</span>
           </p>
           <h1 className="font-display text-3xl md:text-5xl mb-3">
-            <span className="text-warm-300">{service.label}</span> in {city.label}
+            <span className="text-warm-300">{serviceFirms(service)}</span> in {city.label}
           </h1>
           <p className="text-white/80 font-body text-lg">
-            {city.province}, {city.country} · {pros.length} professional{pros.length !== 1 ? 's' : ''} listed
+            {city.province}, {city.country} · {pros.length} firm{pros.length !== 1 ? 's' : ''} listed
           </p>
         </div>
       </section>
@@ -183,7 +189,7 @@ export default async function CityServicePage(props) {
             {otherCitiesForService.length > 0 && (
               <div>
                 <h2 className="font-display text-2xl text-brand-950 mb-6">
-                  {service.label} in other cities
+                  {serviceFirms(service)} elsewhere in {city.province}
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                   {otherCitiesForService.map((c) => (

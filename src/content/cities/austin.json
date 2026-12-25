@@ -1,0 +1,210 @@
+{
+  "slug": "austin",
+  "checked": "2026-12-25",
+  "title": "Austin CPAs, Bookkeepers and Part-Time CFOs Compared",
+  "h1": "Austin CPAs, bookkeepers and part-time CFOs",
+  "metaDescription": "See {count} Austin, TX listings by what they handle, starting prices from four firms, and the 2027 Texas franchise tax and Travis County dates.",
+  "intro": "<p>This page covers {count} listings under Austin. A few of those businesses are based elsewhere and serve Austin remotely, so confirm the office before you plan a visit. Many are CPA firms. Others keep books or work as an outside CFO, and one group below is particular to a state capital: campaign finance reporting.</p>",
+  "needs": {
+    "note": "Based on what each firm’s website says it does. Sorted by listing name, with no ranking.",
+    "groups": [
+      {
+        "need": "An audit of your financial statements",
+        "firms": [
+          "atchley-austin",
+          "maxwell-locke-ritter"
+        ]
+      },
+      {
+        "need": "Campaign and political committee reporting",
+        "firms": [
+          "atchley-austin"
+        ]
+      },
+      {
+        "need": "Nonprofits, schools and religious groups",
+        "firms": [
+          "atchley-austin",
+          "maxwell-locke-ritter"
+        ]
+      },
+      {
+        "need": "Buying or selling a company",
+        "firms": [
+          "ccg-austin",
+          "maxwell-locke-ritter"
+        ]
+      },
+      {
+        "need": "E-commerce sellers",
+        "firms": [
+          "insogna-austin",
+          "perceptive-cfo"
+        ]
+      },
+      {
+        "need": "Rental property owners",
+        "firms": [
+          "insogna-austin"
+        ]
+      },
+      {
+        "need": "Family offices, estate tax and foreign tax",
+        "firms": [
+          "millan-austin"
+        ]
+      },
+      {
+        "need": "Law firms and medical practices",
+        "firms": [
+          "austin-bookkeeping-hub-austin",
+          "ccg-austin"
+        ]
+      },
+      {
+        "need": "A controller or CFO by the month",
+        "firms": [
+          "ccg-austin",
+          "insogna-austin",
+          "mueller-cfo",
+          "perceptive-cfo"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Four firms with an Austin listing post starting prices. Monthly bookkeeping opens at $299 to $595, and part-time CFO work at $1,599 to $6,500.</p>",
+    "rows": [
+      {
+        "firm": "perceptive-cfo",
+        "service": "Bookkeeping",
+        "price": "From $299 a month",
+        "url": "https://perceptivecfo.com/home/services/bookkeeeping-services/bookkeeping-services-pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "zeni-austin-austin",
+        "service": "Bookkeeping, company with no revenue yet",
+        "price": "From $494 a month, billed yearly",
+        "url": "https://www.zeni.ai/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "insogna-austin",
+        "service": "Monthly books, profit and loss, and balance sheet",
+        "price": "From $595 a month",
+        "url": "https://insognacpa.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "insogna-austin",
+        "service": "Business return (1065, 1120-S or 1120)",
+        "price": "From $2,400 a year, plus $500 for a C corporation",
+        "url": "https://insognacpa.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "insogna-austin",
+        "service": "Individual return",
+        "price": "From $950 a year",
+        "url": "https://insognacpa.com/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "mueller-cfo",
+        "service": "Accounting and finance support",
+        "price": "From $2,500 a month",
+        "url": "https://muellercfo.com",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "zeni-austin-austin",
+        "service": "CFO Lite",
+        "price": "From $1,599 a month plus $2,000 setup",
+        "url": "https://www.zeni.ai/pricing",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "perceptive-cfo",
+        "service": "Fractional CFO",
+        "price": "From $2,499 a month",
+        "url": "https://perceptivecfo.com/home/services/fractional-cfo-services/fractional-cfo-services-pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "mueller-cfo",
+        "service": "Fractional controller and CFO",
+        "price": "From $6,500 a month",
+        "url": "https://muellercfo.com",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Zeni’s address is in Palo Alto, California. Insogna’s monthly price assumes one entity, up to four bank or card accounts and about 200 transactions. PerceptiveCFO says it charges no setup fee.</p>"
+  },
+  "dates": {
+    "heading": "Federal, Texas and Travis County deadlines, 2027",
+    "rows": [
+      [
+        "Texas sales tax, fourth quarter and yearly filers",
+        "Wednesday, January 20"
+      ],
+      [
+        "Forms W-2 to employees",
+        "Monday, February 1"
+      ],
+      [
+        "Texas unemployment tax report, fourth quarter",
+        "Monday, February 1"
+      ],
+      [
+        "Partnership (1065) and S corporation (1120-S) returns",
+        "Monday, March 15"
+      ],
+      [
+        "C corporation (1120) and individual (1040) returns",
+        "Thursday, April 15"
+      ],
+      [
+        "Business personal property rendition, Travis County",
+        "Thursday, April 15"
+      ],
+      [
+        "Texas franchise tax report",
+        "Monday, May 17, because May 15 is a Saturday"
+      ],
+      [
+        "Partnership and S corporation returns on extension",
+        "Wednesday, September 15"
+      ],
+      [
+        "1040 and calendar-year 1120 returns on extension",
+        "Friday, October 15"
+      ]
+    ],
+    "note": "<p>Federal dates follow <a href=\"https://www.irs.gov/publications/p509\">IRS Publication 509</a> for calendar-year filers. State dates follow the Comptroller’s <a href=\"https://comptroller.texas.gov/taxes/franchise/\">franchise tax</a> and <a href=\"https://comptroller.texas.gov/taxes/sales/\">sales tax</a> pages and the <a href=\"https://www.twc.texas.gov/programs/unemployment-tax/tax-report-payment-due-dates\">Texas Workforce Commission</a>, moved to the next business day where one lands on a weekend. The rendition date is on <a href=\"https://www.traviscountytx.gov/services/Important-Property-Tax-Dates\">Travis County’s list</a>. Quarterly sales tax is also due April 20, July 20 and October 20.</p>"
+  },
+  "local": {
+    "heading": "Texas franchise tax and local filings",
+    "html": "<p>The Comptroller lists a <a href=\"https://comptroller.texas.gov/taxes/franchise/\">no tax due threshold of $2,650,000</a> for 2026 and 2027 reports. A company at or below it files no franchise tax report and pays no franchise tax. It still files a <a href=\"https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php\">Public Information Report or an Ownership Information Report</a>.</p><p>Above the threshold the rate is 0.375% for retail and wholesale and 0.75% for others. Companies with revenue up to $20 million can choose the EZ computation at 0.331%. A <a href=\"https://comptroller.texas.gov/taxes/publications/98-806.php\">sole proprietorship</a> is outside the tax. A single-member LLC is not.</p><h3>In Austin and Travis County</h3><ul><li>Texas requires no general business license, though <a href=\"https://www.austintexas.gov/economic-development/projects/start-business\">most Austin businesses need some permit</a>. A sole owner using a trade name files it with the Travis County Clerk, and the filing lasts 10 years.</li><li>Business equipment and inventory are listed each year with the Travis Central Appraisal District. Texas voters approved a <a href=\"https://comptroller.texas.gov/taxes/property-tax/newsletter/vol35-jan26.php\">$125,000 exemption</a> for property used to earn income. Ask the district how it applies to you.</li><li>State and local sales tax together <a href=\"https://comptroller.texas.gov/taxes/sales/\">can reach 8.25%</a>.</li></ul>"
+  },
+  "licence": {
+    "heading": "Confirm the Texas license",
+    "html": "<ol><li>Open the Texas State Board of Public Accountancy’s <a href=\"https://portal.tsbpa.texas.gov/php/fpl/frmlookup.php\">firm search</a>. You can search by firm name, city, ZIP code or license ID.</li><li>Check the person in the <a href=\"https://www.tsbpa.texas.gov/license-lookup/\">license lookup</a>. Results show license status and any disciplinary action.</li></ol><p>In Texas, audits, reviews and compilations may only come from a <a href=\"https://www.tsbpa.texas.gov/consumers/\">firm the Board licenses</a>. A CPA’s personal license is not enough for those. A bookkeeping firm needs no CPA license to keep your books. The search is offline from 12:01 to 4:00 a.m. Central.</p>"
+  },
+  "faqs": [
+    {
+      "q": "My Austin LLC earned $300,000. Does it file anything for franchise tax?",
+      "a": "Yes, in most cases. It is under the $2,650,000 threshold, so there is no franchise tax report and no tax. The LLC still sends the Comptroller a Public Information Report, due with the franchise tax deadline of May 17, 2027."
+    },
+    {
+      "q": "Is sales tax charged on bookkeeping or tax preparation in Texas?",
+      "a": "The Comptroller’s list of taxable services does not include accounting or bookkeeping. It also says a bookkeeper or accountant is not providing taxable data processing, even when the work is done on a computer."
+    },
+    {
+      "q": "What does the City of Austin require before I open?",
+      "a": "There is no general business license from the state. The city says most businesses need permits or licenses that depend on the type of business, the location and the activity, such as food service or construction. State trade licenses are handled by the Texas Department of Licensing and Regulation."
+    }
+  ],
+  "nearby": [],
+  "disclosure": false
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "what-is-fpa-financial-planning-analysis",
+  "title": "What Is FP&A? Financial Planning and Analysis Explained",
+  "meta_description": "FP&A means financial planning and analysis. See what the work includes, how it differs from accounting, a worked example and when you need it.",
+  "author": "FindFinancePros Team",
+  "author_title": "Editorial Team",
+  "date": "2026-04-14",
+  "updated": "2026-12-25",
+  "read_time": "3 min read",
+  "category": "guides",
+  "tags": [
+    "FP&A",
+    "financial planning",
+    "business strategy"
+  ],
+  "content": "<p>FP&amp;A stands for financial planning and analysis. It is the part of finance that sets the budget, updates the forecast and explains why results differ from the plan. The Association for Financial Professionals defines it as a function that <a href=\"https://www.financialprofessionals.org/glossary/financial-planning-and-analysis\">supports strategic decisions</a> through planning, performance management and financial analysis.</p>\n<h2>FP&amp;A and accounting</h2>\n<p>Both use the same numbers for different purposes. The association sums it up this way: accounting answers what happened, while FP&amp;A asks why it happened and <a href=\"https://www.financialprofessionals.org/glossary/financial-planning-and-analysis\">what should be done next</a>.</p>\n<table><thead><tr><th></th><th>Accounting</th><th>FP&amp;A</th></tr></thead><tbody><tr><td>Looks at</td><td>The past</td><td>The future</td></tr><tr><td>Follows</td><td>Standards such as GAAP or IFRS</td><td>The needs of the business</td></tr><tr><td>Values most</td><td>Accuracy and compliance</td><td>Support for decisions</td></tr><tr><td>Produces</td><td>Financial statements</td><td>Budgets, forecasts and scenarios</td></tr></tbody></table>\n<p>FP&amp;A depends on accounting. A forecast built on late or wrong books will be wrong too.</p>\n<h2>What the work includes</h2>\n<ul><li><strong>Budget.</strong> The plan for the year: sales, staff, costs and large purchases.</li><li><strong>Forecast.</strong> The latest estimate of where the year will end.</li><li><strong>Variance analysis.</strong> The reasons that results differ from the plan.</li><li><strong>Management reports.</strong> The few numbers that leaders need each month.</li><li><strong>Models for decisions.</strong> The effect of a price change, a hire, a loan or a purchase.</li></ul>\n<h2>Budget and forecast are different</h2>\n<p>A budget is a target. You usually set it once a year and measure results against it. A forecast is a prediction. You change it when the facts change. Keep both: the budget shows whether you did what you planned, and the forecast shows where you are heading.</p>\n<h2>A worked example of variance analysis</h2>\n<p>A company plans to sell 1,000 units in March at $500 each, for $500,000. It sells 900 units at an average of $470, for $423,000. The shortfall is $77,000.</p>\n<ul><li><strong>Volume:</strong> 100 fewer units at the planned $500 is $50,000.</li><li><strong>Price:</strong> 900 units at $30 less than planned is $27,000.</li></ul>\n<p>The two parts add up to $77,000. The first is a question about demand or delivery. The second is a question about discounts. Without the split, the owner knows only that sales were low.</p>\n<h2>Choosing measures to watch</h2>\n<p>Pick a short list, define each one in writing and calculate it the same way every month. Common examples are:</p>\n<ul><li><strong><a href=\"/industry/saas\">Software subscriptions</a>:</strong> recurring revenue, customer churn, gross margin</li><li><strong><a href=\"/industry/manufacturing\">Manufacturing</a>:</strong> gross margin, inventory turns, on-time delivery, scrap</li><li><strong><a href=\"/industry/professional-services\">Professional services</a>:</strong> billable hours as a share of total hours, project margin</li><li><strong>Retail and online shops:</strong> average order value, repeat orders, margin per order</li></ul>\n<h2>When a small business needs it</h2>\n<p>Look at the decisions you face, not only at your revenue. You may be ready for FP&amp;A if:</p>\n<ul><li>you cannot say how much cash you will have in three months</li><li>a bank, investor or board has asked for a forecast</li><li>results surprise you, and nobody can explain why</li><li>you are about to hire, borrow, open a location or change prices</li></ul>\n<p>A very small company can start with a one-page budget and a cash forecast in a spreadsheet, updated each month.</p>\n<h2>Ways to get it</h2>\n<ol><li><strong>Give it to someone you have.</strong> A controller or senior accountant may be able to build the first budget.</li><li><strong>Hire a consultant for a fixed project.</strong> Ask for a budget, a forecast model and a report your own staff can keep up.</li><li><strong>Use a fractional CFO.</strong> This suits a company that also needs help with lenders, investors or large decisions.</li><li><strong>Hire an analyst.</strong> This makes sense once the work is steady and someone can direct it.</li></ol>\n<p>Before any of these, close your books on time for two or three months in a row. It makes the first forecast much faster to build.</p>\n<p>Browse firms that list <a href=\"/service/fpa-consulting\">FP&amp;A consulting</a> or <a href=\"/service/fractional-cfo\">fractional CFO services</a>. To compare the roles, read <a href=\"/blog/what-does-a-fractional-cfo-do\">what a fractional CFO does</a>.</p>",
+  "related_services": [
+    "fpa-consulting",
+    "fractional-cfo",
+    "controller-services"
+  ],
+  "related_cities": [
+    "toronto",
+    "new-york",
+    "vancouver",
+    "chicago"
+  ],
+  "related_industries": [
+    "saas",
+    "manufacturing",
+    "professional-services"
+  ]
+}

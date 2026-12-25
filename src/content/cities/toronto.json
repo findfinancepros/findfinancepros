@@ -1,0 +1,163 @@
+{
+  "slug": "toronto",
+  "checked": "2026-12-25",
+  "title": "Accountants, Bookkeepers and Tax Firms in Toronto, ON",
+  "h1": "Accountants, bookkeepers and tax firms in Toronto",
+  "metaDescription": "Compare {count} Toronto accounting, tax and bookkeeping firms by what they do, see prices we checked, 2027 CRA dates and how to check a CPA licence.",
+  "intro": "<p>FindFinancePros lists {count} firms in Toronto. Most offer tax work, about half offer bookkeeping and five offer audits. Start with what you need, then compare prices and check the licence before you sign.</p>",
+  "needs": {
+    "note": "These groups come from what each firm says on its listing or its own site. Firms are in alphabetical order, not ranked.",
+    "groups": [
+      {
+        "need": "Bookkeeping",
+        "firms": [
+          "cassar-cpa",
+          "orbit-accountants",
+          "vistance-accounting"
+        ]
+      },
+      {
+        "need": "Tax between Canada and the US",
+        "firms": [
+          "maroof-hs-cpa-toronto",
+          "sal-accounting-toronto",
+          "sdg-accountant-toronto",
+          "sf-partnership-llp"
+        ]
+      },
+      {
+        "need": "A CRA audit or dispute",
+        "firms": [
+          "faris-cpa-toronto"
+        ]
+      },
+      {
+        "need": "Late or unfiled returns",
+        "firms": [
+          "leonard-tam-cpa-toronto"
+        ]
+      },
+      {
+        "need": "An audited financial statement",
+        "firms": [
+          "clarke-henning-llp",
+          "kestenberg-rabinowicz-partners",
+          "segal-llp",
+          "sf-partnership-llp",
+          "sloan-partners-llp"
+        ]
+      },
+      {
+        "need": "Doctors and real estate investors",
+        "firms": [
+          "sloan-partners-llp"
+        ]
+      },
+      {
+        "need": "Online stores",
+        "firms": [
+          "sal-accounting-toronto"
+        ]
+      },
+      {
+        "need": "Charities and not-for-profits",
+        "firms": [
+          "clarke-henning-llp",
+          "hilborn-llp",
+          "segal-llp"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>Few Toronto firms publish prices. These are the ones we could confirm on the firms’ own sites in December 2026.</p>",
+    "rows": [
+      {
+        "firm": "orbit-accountants",
+        "service": "Bookkeeping, reported yearly",
+        "price": "C$125 a month",
+        "url": "https://orbitaccountants.ca/accounting-bookkeeping-services/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "orbit-accountants",
+        "service": "Bookkeeping, reported quarterly",
+        "price": "C$265 a month",
+        "url": "https://orbitaccountants.ca/accounting-bookkeeping-services/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "orbit-accountants",
+        "service": "Bookkeeping, reported monthly",
+        "price": "C$595 a month",
+        "url": "https://orbitaccountants.ca/accounting-bookkeeping-services/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "sal-accounting-toronto",
+        "service": "Corporate tax preparation",
+        "price": "Usually from $3,000",
+        "url": "https://salaccounting.ca/toronto/corporate-tax-accountant-toronto",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>Ask each firm whether HST filing, payroll slips and your own personal return are included. A low monthly price can leave all three out.</p>"
+  },
+  "dates": {
+    "heading": "Dates for Toronto businesses in 2027",
+    "rows": [
+      [
+        "T4 slips for 2026",
+        "March 1, 2027, because February 28 is a Sunday"
+      ],
+      [
+        "Corporate tax owing, December 31 year end",
+        "March 1, 2027, or March 31 for many small Canadian-controlled companies"
+      ],
+      [
+        "Self-employed tax owing",
+        "April 30, 2027"
+      ],
+      [
+        "HST, self-employed yearly filer, December 31 year end",
+        "Pay by April 30, file by June 15, 2027"
+      ],
+      [
+        "Self-employed return (T1)",
+        "June 15, 2027"
+      ],
+      [
+        "Corporate return (T2), December 31 year end",
+        "June 30, 2027"
+      ]
+    ],
+    "note": "<p>A corporation with another year end files its T2 within six months of that date. Dates come from the <a href=\"https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html\">CRA’s business deadlines</a> and its <a href=\"https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-before-you-start.html\">T2 guide</a>.</p>"
+  },
+  "licence": {
+    "heading": "Check the licence first",
+    "html": "<p>CPA Ontario keeps <a href=\"https://www.cpaontario.ca/protecting-the-public/directories\">public directories</a> of members, firms and public accounting licences.</p><ol><li>Search the person’s name in the member directory.</li><li>Search the firm in the firm directory.</li><li>If you need an audit, check that someone at the firm holds a public accounting licence.</li></ol><p>Bookkeepers don’t need a CPA designation, so ask for references instead.</p>"
+  },
+  "faqs": [
+    {
+      "q": "Do I need a CPA or a bookkeeper?",
+      "a": "A bookkeeper keeps your records up to date through the year. A CPA is the better choice for a corporate return, tax planning, an audit or a dispute with the CRA. Many Toronto firms do both."
+    },
+    {
+      "q": "Can I use a firm outside Toronto?",
+      "a": "Yes. Many work online, and nearby cities give you more choice."
+    },
+    {
+      "q": "How soon should I call before a deadline?",
+      "a": "Call in January or February for a spring return. Firms are busiest in March and April."
+    }
+  ],
+  "nearby": [
+    "mississauga",
+    "brampton",
+    "richmond-hill",
+    "markham",
+    "vaughan",
+    "oakville"
+  ],
+  "disclosure": true
+}

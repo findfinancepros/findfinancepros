@@ -6,9 +6,9 @@ import { getAllCities, getFirmFacets } from '@/lib/data';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'All Cities — Browse Finance Professionals by Location',
+  title: 'Accounting and Tax Firms by City',
   description:
-    'Browse finance professionals across every city we cover in the United States and Canada. Fractional CFOs, FP&A consultants, controllers, and bookkeeping firms organized by province and state.',
+    'Every city we cover in the United States and Canada, by state and province, with the number of accounting, tax and bookkeeping firms listed in each.',
   alternates: { canonical: '/cities' },
 };
 
@@ -49,7 +49,7 @@ export default async function CitiesPage() {
             All <span className="text-warm-300">Cities</span>
           </h1>
           <p className="text-white/80 font-body text-lg">
-            Finance professionals across {cities.length} cities in the United States and Canada
+            Accounting, tax and finance firms across {cities.length} cities in the United States and Canada
           </p>
         </div>
       </section>

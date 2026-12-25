@@ -10,7 +10,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 export const metadata = {
   metadataBase: new URL('https://www.findfinancepros.com'),
   title: {
-    default: 'FindFinancePros — Find Trusted Finance Professionals',
+    default: 'Find Accounting, Tax and CFO Firms | FindFinancePros',
     template: '%s | FindFinancePros',
   },
   description:
@@ -35,7 +35,7 @@ export const metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'FindFinancePros — Find Trusted Finance Professionals',
+    title: 'Find Accounting, Tax and CFO Firms | FindFinancePros',
     description:
       'Directory of accounting, tax, advisory and fractional CFO firms across the United States and Canada.',
     url: 'https://www.findfinancepros.com',

@@ -6,7 +6,7 @@ import { getAllIndustries, getFirmFacets } from '@/lib/data';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'All Industries — Browse Finance Professionals by Sector',
+  title: 'Accounting Firms by Industry',
   description:
     'Browse finance professionals by industry expertise. Find fractional CFOs, FP&A consultants, controllers, and bookkeeping firms with experience in your sector.',
   alternates: { canonical: '/industries' },

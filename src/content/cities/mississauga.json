@@ -1,0 +1,212 @@
+{
+  "slug": "mississauga",
+  "checked": "2026-12-25",
+  "title": "Mississauga Accountants, Payroll and Business Tax Firms",
+  "h1": "Mississauga accountants for owners, employers and trades",
+  "metaDescription": "{count} Mississauga accounting firms grouped by the work they list, three with published fees, plus 2027 EHT and WSIB dates and city licence rules.",
+  "intro": "<p>There are {count} Mississauga listings here. Most give a street address in the city, and a few work mainly online. Three publish fees we could confirm. The groups below cover drivers, restaurants, builders, clinics and people who live outside Canada.</p>",
+  "needs": {
+    "note": "Each firm appears where its own website lists that kind of work. The order is alphabetical.",
+    "groups": [
+      {
+        "need": "Payroll with WSIB and Ontario health tax reports",
+        "firms": [
+          "beta-taxes-ntm1bc"
+        ]
+      },
+      {
+        "need": "Rideshare, taxi and transport businesses",
+        "firms": [
+          "beta-taxes-ntm1bc",
+          "gsp-miss"
+        ]
+      },
+      {
+        "need": "Restaurants and bars",
+        "firms": [
+          "gsp-miss",
+          "gta-accounting"
+        ]
+      },
+      {
+        "need": "Home builders, flippers and landlords",
+        "firms": [
+          "capex-miss",
+          "madan-cpa"
+        ]
+      },
+      {
+        "need": "Doctors, dentists and other clinics",
+        "firms": [
+          "dean-assoc-miss",
+          "dharna-miss",
+          "gsp-miss"
+        ]
+      },
+      {
+        "need": "Non-residents and US tax",
+        "firms": [
+          "dean-assoc-miss",
+          "gta-accounting",
+          "madan-cpa"
+        ]
+      },
+      {
+        "need": "An audit or review engagement",
+        "firms": [
+          "bateman-miss",
+          "dean-assoc-miss",
+          "gta-accounting"
+        ]
+      },
+      {
+        "need": "A CRA letter, reassessment or objection",
+        "firms": [
+          "accountingmiss-miss",
+          "madan-cpa",
+          "tangent-consulting"
+        ]
+      },
+      {
+        "need": "Crypto and digital assets",
+        "firms": [
+          "capex-miss"
+        ]
+      }
+    ]
+  },
+  "prices": {
+    "intro": "<p>We checked every Mississauga firm’s site on December 25, 2026. Three show figures of their own. A corporate return starts at $90 at one and $1,500 at another, so ask what work each figure covers.</p>",
+    "rows": [
+      {
+        "firm": "beta-taxes-ntm1bc",
+        "service": "Corporate tax filing (T2)",
+        "price": "From $90",
+        "url": "https://betataxes.ca/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "beta-taxes-ntm1bc",
+        "service": "Notice to Reader statements with corporate tax",
+        "price": "From $500",
+        "url": "https://betataxes.ca/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "beta-taxes-ntm1bc",
+        "service": "Personal return (T1)",
+        "price": "From $25",
+        "url": "https://betataxes.ca/pricing/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "wtcca-miss",
+        "service": "Corporate tax return",
+        "price": "$1,500 to $3,000",
+        "url": "https://wtcca.com/blog/how-much-do-accountants-and-bookkeepers-cost-for-a-small-business/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "wtcca-miss",
+        "service": "Corporate return with compiled statements",
+        "price": "$2,000 to $4,500",
+        "url": "https://wtcca.com/blog/how-much-do-accountants-and-bookkeepers-cost-for-a-small-business/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "wtcca-miss",
+        "service": "Corporate return with a review engagement",
+        "price": "$3,500 to $7,000",
+        "url": "https://wtcca.com/blog/how-much-do-accountants-and-bookkeepers-cost-for-a-small-business/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "wtcca-miss",
+        "service": "Bookkeeping",
+        "price": "$300 to $900 a month",
+        "url": "https://wtcca.com/blog/how-much-do-accountants-and-bookkeepers-cost-for-a-small-business/",
+        "checked": "2026-12-25"
+      },
+      {
+        "firm": "smr-cpa",
+        "service": "Bookkeeping, HST, payroll, year end and tax returns",
+        "price": "From $499 a month",
+        "url": "https://smrcpa.ca/pricing/",
+        "checked": "2026-12-25"
+      }
+    ],
+    "outro": "<p>WTCCA’s ranges come from an article it last updated in August 2025. SMR CPA lists street addresses in St. Catharines, Whitby and Niagara Falls, and a Mississauga phone line by appointment only. None of the three pages says whether HST is extra.</p>"
+  },
+  "dates": {
+    "heading": "2027 dates for Mississauga employers and contractors",
+    "rows": [
+      [
+        "T4 slips for 2026 pay",
+        "March 1, 2027 (the last day of February is a Sunday)"
+      ],
+      [
+        "Ontario Employer Health Tax return for 2026",
+        "March 15, 2027"
+      ],
+      [
+        "WSIB reconciliation, if you report monthly",
+        "March 31, 2027"
+      ],
+      [
+        "WSIB report, payroll under $20,000",
+        "April 30, 2027"
+      ],
+      [
+        "WSIB reports, payroll of $20,000 to $999,999",
+        "End of January, April, July and October"
+      ],
+      [
+        "T5018 contract payment return, calendar-year period",
+        "June 30, 2027"
+      ],
+      [
+        "Ontario annual return, December 31 year end",
+        "June 30, 2027"
+      ],
+      [
+        "T2 return, December 31 year end",
+        "June 30, 2027"
+      ]
+    ],
+    "note": "<p>Sources: <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/file-information-returns-slip-summaries/when-to-file.html\">CRA slip dates</a>, <a href=\"https://www.ontario.ca/document/employer-health-tax-eht\">Ontario Employer Health Tax</a>, <a href=\"https://www.wsib.ca/en/businesses/premiums-and-payment/how-report-and-pay-your-premiums\">WSIB reporting schedule</a>, <a href=\"https://www.wsib.ca/en/businesses/premiums-and-payment/completing-reconciliation-form\">WSIB reconciliation</a>, <a href=\"https://forms.mgcs.gov.on.ca/dataset/6c1fdc85-c100-493d-93ca-d86ef2c6a260/resource/a1e78643-e06e-403f-9aec-f26c10b26712/download/on00229e.pdf\">Ontario annual return notice</a> and the <a href=\"https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-before-you-start.html\">CRA’s T2 guide</a>.</p>"
+  },
+  "local": {
+    "heading": "City and Ontario rules to budget for",
+    "html": "<ul><li><strong>City licence.</strong> The City says <a href=\"https://www.mississauga.ca/city-of-mississauga-news/news/thinking-about-starting-a-business-in-mississauga-heres-what-you-should-know/\">most businesses in Mississauga need one</a>. The <a href=\"https://www.mississauga.ca/services-and-programs/business/licences-and-permits/trades-business-licensing/\">licensed trades</a> are building renovation, drain laying, driveway paving, heating and plumbing.</li><li><strong>Food businesses.</strong> A <a href=\"https://www.mississauga.ca/services-and-programs/business/licences-and-permits/restaurant-or-retail-food-business-licensing/\">restaurant or retail food licence</a> lasts one year from the day it is issued. The page shows $225.66 for a new licence and $220.04 to renew.</li><li><strong>Employer Health Tax.</strong> Eligible employers get a <a href=\"https://www.ontario.ca/document/employer-health-tax-eht\">$1 million payroll exemption</a>. Monthly instalments start once Ontario payroll passes $1.2 million.</li><li><strong>Property tax.</strong> The City mails <a href=\"https://www.mississauga.ca/services-and-programs/property-taxes/understand-your-property-tax-bill/interim-and-final-tax-bills/\">non-residential bills</a> in the first week of February and the second week of July. The due dates are printed on the bill.</li></ul>"
+  },
+  "licence": {
+    "heading": "How to check a Mississauga CPA firm",
+    "html": "<p>Look the firm up in CPA Ontario’s <a href=\"https://www.cpaontario.ca/protecting-the-public/directories/firm\">firm directory</a>. It lists registered firms that are in good standing or suspended, so read the status and not only the name.</p><p>An audit or review of financial statements in Ontario has to be signed by someone with a <a href=\"https://www.cpaontario.ca/members/regulations-guidance/public-accounting-licence\">public accounting licence</a>. Ask who will sign, then find that person in the <a href=\"https://www.cpaontario.ca/protecting-the-public/directories/pal\">licence directory</a>. It also shows people whose licence ended in the last five years.</p><p>The letters CPA can stand for other things, such as a payroll certificate. The directory settles it.</p>"
+  },
+  "faqs": [
+    {
+      "q": "My payroll is under $1 million. Do I owe Ontario Employer Health Tax?",
+      "a": "Usually not, if your business is eligible for the exemption and is not associated with another employer. Associated employers have to register whatever their own payroll. Employers whose payroll passes their exemption must register and file by March 15."
+    },
+    {
+      "q": "Does my T2 cover the Ontario annual return?",
+      "a": "No. The CRA stopped accepting the Ontario annual return in May 2021. A corporation files it through the Ontario Business Registry within six months of its tax year end. The province charges no statutory fee, though an intermediary may charge for filing it."
+    },
+    {
+      "q": "Does a Mississauga restaurant licence renew every January?",
+      "a": "No. It expires one year after the City issues it. The City sends a renewal notice by email, or by post if it has no email address for you."
+    },
+    {
+      "q": "How often do I report to the WSIB?",
+      "a": "It depends on yearly payroll. The WSIB lists yearly reporting under $20,000, quarterly reporting from $20,000 up to $1 million, and monthly reporting from $1 million."
+    }
+  ],
+  "nearby": [
+    "oakville",
+    "etobicoke",
+    "brampton",
+    "burlington",
+    "toronto"
+  ],
+  "disclosure": false
+}

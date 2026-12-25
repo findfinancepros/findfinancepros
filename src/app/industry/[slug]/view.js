@@ -14,6 +14,7 @@ import {
   toCard,
 } from '@/lib/data';
 import { industryIntro, trimDescription } from '@/lib/intros';
+import { pageTitle } from '@/lib/titles';
 import { isCategoryIndexable, LISTING_PAGE_SIZE, latestUpdate, NOINDEX } from '@/lib/seo';
 import Link from 'next/link';
 import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
@@ -28,15 +29,15 @@ export async function industryMetadata(slug, page = 1) {
   const path = page > 1 ? `${base}/page/${page}` : base;
   const title =
     page > 1
-      ? `Finance Firms for ${industry.label} — Page ${page}`
-      : `Finance Firms for ${industry.label}`;
+      ? `Accounting Firms for ${industry.label}, page ${page}`
+      : `Accounting and Finance Firms for ${industry.label}`;
   const description = trimDescription(
     count > 0
       ? `Compare ${count.toLocaleString('en-US')} finance firms serving the ${industry.label.toLowerCase()} industry across the United States and Canada. ${industry.description || ''}`
       : `${industry.description || ''} Browse finance professionals serving the ${industry.label.toLowerCase()} industry.`
   );
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: path },
     ...(isCategoryIndexable(count) ? {} : NOINDEX),
@@ -62,7 +63,7 @@ export default async function IndustryView({ slug, page = 1 }) {
   const updated = latestUpdate(facets.filter((f) => f.industries.includes(industry.slug)));
   const jsonLd = collectionPage({
     path: page > 1 ? `${basePath}/page/${page}` : basePath,
-    name: `Finance Professionals for ${industry.label}${page > 1 ? `, page ${page}` : ''}`,
+    name: `Accounting and finance firms for ${industry.label}${page > 1 ? `, page ${page}` : ''}`,
     description: intro[0] || industry.description,
     numberOfItems: total,
     items: firms.map((p, i) => firmListItem(p, (page - 1) * LISTING_PAGE_SIZE + 1 + i)),
@@ -94,14 +95,14 @@ export default async function IndustryView({ slug, page = 1 }) {
             )}
           </p>
           <h1 className="font-display text-3xl md:text-5xl mb-3">
-            Finance Firms for <span className="text-warm-300">{industry.label}</span>
+            Accounting and Finance Firms for <span className="text-warm-300">{industry.label}</span>
             {page > 1 && <span className="block text-xl md:text-2xl mt-2 text-white/80">Page {page} of {totalPages}</span>}
           </h1>
           <p className="text-white/80 font-body text-lg max-w-2xl">
             {industry.description}
           </p>
           <p className="text-white/60 font-body text-sm mt-3">
-            {total.toLocaleString('en-US')} professional{total !== 1 ? 's' : ''} listed
+            {total.toLocaleString('en-US')} firm{total !== 1 ? 's' : ''} listed
           </p>
         </div>
       </section>

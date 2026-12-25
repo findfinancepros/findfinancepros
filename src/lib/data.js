@@ -1,5 +1,7 @@
 import { cache } from 'react';
 import { supabase } from './supabase';
+import { isComboMerged } from './seo';
+import { repoPosts, repoPost } from '@/content/posts';
 
 // -- Shape transformers -------------------------------------------------------
 // DB uses snake_case; components expect the original camelCase shape.
@@ -66,6 +68,8 @@ function rowToPost(row) {
     relatedServices: row.related_services || [],
     relatedCities: row.related_cities || [],
     relatedIndustries: row.related_industries || [],
+    seoTitle: row.seo_title || null,
+    updated: row.updated || null,
   };
 }
 
@@ -178,6 +182,8 @@ export function toCard(pro) {
     country: pro.country,
     description: pro.description,
     serviceLabels: pro.serviceLabels,
+    freeConsultation: pro.freeConsultation,
+    languages: (pro.languages || []).length > 1 ? pro.languages.slice(0, 4) : [],
     featured: pro.featured,
     createdAt: pro.createdAt,
   };
@@ -233,8 +239,11 @@ export async function getFirmsByCityAndService(citySlug, serviceSlug) {
 
 // Returns { combos: Array<{citySlug, serviceSlug, count}>,
 //           byCity: Map<citySlug, Set<serviceSlug>>,
-//           byService: Map<serviceSlug, Set<citySlug>> }
-// Only includes combinations with at least one active firm.
+//           byService: Map<serviceSlug, Set<citySlug>>,
+//           merged: Set<`${citySlug}|${serviceSlug}`> }
+// Only includes combinations with at least one active firm. A combination that
+// repeats its city's list (see isComboMerged) is left out of combos, byCity and
+// byService, so nothing links to it, and is named in `merged`.
 export async function getCityServiceCombinations() {
   // Page through to avoid the 1000-row cap.
   const rows = [];
@@ -254,21 +263,33 @@ export async function getCityServiceCombinations() {
   }
 
   const counts = new Map(); // `${city}|${service}` -> count
+  const cityCounts = new Map();
   const byCity = new Map();
   const byService = new Map();
 
   for (const row of rows) {
     const city = row.city;
     const services = row.services || [];
+    if (city) cityCounts.set(city, (cityCounts.get(city) || 0) + 1);
     if (!city || services.length === 0) continue;
     for (const service of services) {
       const key = `${city}|${service}`;
       counts.set(key, (counts.get(key) || 0) + 1);
-      if (!byCity.has(city)) byCity.set(city, new Set());
-      byCity.get(city).add(service);
-      if (!byService.has(service)) byService.set(service, new Set());
-      byService.get(service).add(city);
     }
+  }
+
+  const merged = new Set();
+  for (const [key, count] of counts) {
+    const [city, service] = key.split('|');
+    if (isComboMerged(count, cityCounts.get(city) || 0)) {
+      merged.add(key);
+      counts.delete(key);
+      continue;
+    }
+    if (!byCity.has(city)) byCity.set(city, new Set());
+    byCity.get(city).add(service);
+    if (!byService.has(service)) byService.set(service, new Set());
+    byService.get(service).add(city);
   }
 
   const combos = Array.from(counts.entries()).map(([key, count]) => {
@@ -276,7 +297,7 @@ export async function getCityServiceCombinations() {
     return { citySlug, serviceSlug, count };
   });
 
-  return { combos, byCity, byService };
+  return { combos, byCity, byService, merged };
 }
 
 export async function getFirmsByIndustry(industrySlug) {
@@ -380,6 +401,9 @@ export async function getIndustryBySlug(slug) {
 }
 
 // -- Blog ---------------------------------------------------------------------
+// Posts live in the blog_posts table. A post with the same slug in
+// src/content/posts replaces the stored one, so an edit is reviewed like any
+// other change and undone by reverting it; new guides live only there.
 
 export const blogCategories = {
   guides: { label: 'Guides', description: 'In-depth guides for business owners' },
@@ -393,10 +417,16 @@ export async function getAllBlogPosts() {
     .select('*')
     .order('date', { ascending: false });
   if (error) throw error;
-  return (data || []).map(rowToPost);
+  const repo = repoPosts();
+  const inRepo = new Set(repo.map((p) => p.slug));
+  return [...repo, ...(data || []).filter((p) => !inRepo.has(p.slug))]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .map(rowToPost);
 }
 
 export async function getBlogPostBySlug(slug) {
+  const fromRepo = repoPost(slug);
+  if (fromRepo) return rowToPost(fromRepo);
   const { data, error } = await supabase
     .from('blog_posts')
     .select('*')

@@ -28,7 +28,11 @@ export default function ProfessionalCard({ pro }) {
           </span>
         )}
         <h3 className="font-display text-xl text-brand-950 mb-1">{pro.name}</h3>
-        <p className="text-sm text-brand-600 font-medium mb-1">{pro.contact} · {pro.title}</p>
+        {(pro.contact || pro.title) && (
+          <p className="text-sm text-brand-600 font-medium mb-1">
+            {[pro.contact, pro.title].filter(Boolean).join(' · ')}
+          </p>
+        )}
         <p className="text-sm text-brand-500 mb-3">
           {pro.cityLabel}, {pro.province} · {pro.country}
         </p>
@@ -50,6 +54,16 @@ export default function ProfessionalCard({ pro }) {
             </span>
           )}
         </div>
+        {(pro.freeConsultation || pro.languages?.length > 0) && (
+          <p className="text-xs text-brand-600 mt-3">
+            {[
+              pro.freeConsultation && 'Says the first call is free',
+              pro.languages?.length > 0 && `Languages: ${pro.languages.join(', ')}`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        )}
       </div>
     </Link>
   );

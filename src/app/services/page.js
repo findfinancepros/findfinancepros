@@ -6,9 +6,9 @@ import { getAllServices, getFirmFacets } from '@/lib/data';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'All Services — Browse Finance Professionals by Service',
+  title: 'Accounting and Finance Services',
   description:
-    'Browse every type of finance support on FindFinancePros. Fractional CFOs, FP&A consultants, controllers, bookkeeping, Power BI, and more.',
+    'Browse firms by service: tax, bookkeeping, audit, controller services, fractional CFO, FP&A and more, across the United States and Canada.',
   alternates: { canonical: '/services' },
 };
 
