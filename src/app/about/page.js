@@ -11,7 +11,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: pageTitle('About FindFinancePros'),
   description:
-    'Who runs FindFinancePros, how firms get listed, what we check and what we do not, and how the site makes money.',
+    'Who runs FindFinancePros, how firms get listed, what we check and what we do not, and where your request goes.',
   alternates: { canonical: '/about' },
 };
 
