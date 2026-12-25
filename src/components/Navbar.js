@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import SearchBar from './SearchBar';
+import { NEWSLETTER_HOME_URL } from '@/lib/newsletter/config';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -46,11 +47,12 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-6 text-sm font-body flex-1 justify-end">
+        <div className="hidden lg:flex items-center gap-6 text-sm font-body flex-1 justify-end">
           <Link href="/services" className="hover:text-warm-300 transition-colors">Services</Link>
           <Link href="/industries" className="hover:text-warm-300 transition-colors">Industries</Link>
           <Link href="/cities" className="hover:text-warm-300 transition-colors">Cities</Link>
           <Link href="/blog" className="hover:text-warm-300 transition-colors">Blog</Link>
+          <a href={NEWSLETTER_HOME_URL} className="hover:text-warm-300 transition-colors">Newsletter</a>
           {showSearch && (
             <SearchBar
               compact
@@ -68,7 +70,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile controls */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           {showSearch && (
             <button
               className="text-white p-1"
@@ -102,18 +104,19 @@ export default function Navbar() {
 
       {/* Mobile search expanded */}
       {showSearch && mobileSearchOpen && (
-        <div ref={mobileSearchRef} className="md:hidden px-6 pb-4">
+        <div ref={mobileSearchRef} className="lg:hidden px-6 pb-4">
           <SearchBar compact limit={5} placeholder="Search firms..." className="w-full" />
         </div>
       )}
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden px-6 pb-4 space-y-3 text-sm font-body">
+        <div className="lg:hidden px-6 pb-4 space-y-3 text-sm font-body">
           <Link href="/services" className="block hover:text-warm-300" onClick={() => setOpen(false)}>Services</Link>
           <Link href="/industries" className="block hover:text-warm-300" onClick={() => setOpen(false)}>Industries</Link>
           <Link href="/cities" className="block hover:text-warm-300" onClick={() => setOpen(false)}>Cities</Link>
           <Link href="/blog" className="block hover:text-warm-300" onClick={() => setOpen(false)}>Blog</Link>
+          <a href={NEWSLETTER_HOME_URL} className="block hover:text-warm-300" onClick={() => setOpen(false)}>Newsletter</a>
           <Link
             href="/get-matched"
             className="block bg-warm-500 text-white text-center px-5 py-2 rounded-lg"
