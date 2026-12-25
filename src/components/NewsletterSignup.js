@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { newsletterConfig } from '@/lib/newsletter/config';
+import { newsletterConfig, NEWSLETTER_ARCHIVE_URL } from '@/lib/newsletter/config';
 import BeehiivForm from '@/components/BeehiivForm';
 
 /**
@@ -23,6 +23,12 @@ export default function NewsletterSignup() {
             A free weekly email for owners and partners of accounting, tax and advisory firms in the US and Canada:
             who is buying firms, how firms are using AI, and the numbers worth knowing.
           </p>
+          <a
+            href={NEWSLETTER_ARCHIVE_URL}
+            className="inline-block mt-3 text-sm font-medium text-warm-300 hover:text-white underline underline-offset-4"
+          >
+            Read the latest issue
+          </a>
         </div>
         <div className="md:col-span-6">
           <BeehiivForm formId={cfg.formId} />

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import SearchBar from './SearchBar';
+import { NEWSLETTER_HOME_URL } from '@/lib/newsletter/config';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -51,6 +52,7 @@ export default function Navbar() {
           <Link href="/industries" className="hover:text-warm-300 transition-colors">Industries</Link>
           <Link href="/cities" className="hover:text-warm-300 transition-colors">Cities</Link>
           <Link href="/blog" className="hover:text-warm-300 transition-colors">Blog</Link>
+          <a href={NEWSLETTER_HOME_URL} className="hover:text-warm-300 transition-colors">Newsletter</a>
           {showSearch && (
             <SearchBar
               compact
@@ -114,6 +116,7 @@ export default function Navbar() {
           <Link href="/industries" className="block hover:text-warm-300" onClick={() => setOpen(false)}>Industries</Link>
           <Link href="/cities" className="block hover:text-warm-300" onClick={() => setOpen(false)}>Cities</Link>
           <Link href="/blog" className="block hover:text-warm-300" onClick={() => setOpen(false)}>Blog</Link>
+          <a href={NEWSLETTER_HOME_URL} className="block hover:text-warm-300" onClick={() => setOpen(false)}>Newsletter</a>
           <Link
             href="/get-matched"
             className="block bg-warm-500 text-white text-center px-5 py-2 rounded-lg"

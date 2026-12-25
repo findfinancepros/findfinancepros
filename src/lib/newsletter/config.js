@@ -9,6 +9,11 @@
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Public pages of the newsletter on beehiiv. The archive lists issues newest
+// first, so a link to it always shows the latest issue at the top.
+export const NEWSLETTER_HOME_URL = 'https://adjustingentry.beehiiv.com';
+export const NEWSLETTER_ARCHIVE_URL = 'https://adjustingentry.beehiiv.com/archive';
+
 export const BEEHIIV_LOADER_SRC = 'https://subscribe-forms.beehiiv.com/v3/loader.js';
 
 export function newsletterConfig(env = process.env) {
