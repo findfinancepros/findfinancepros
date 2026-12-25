@@ -66,11 +66,56 @@ export async function logEdit(service, entry) {
   if (error) console.error('firm_edit_log insert failed', error);
 }
 
-/** Refresh the cached public pages that show this firm. */
-export function refreshFirmPages(firm) {
+/**
+ * Save the main text on a firm's page. Owners have no direct write access to
+ * long_description, so the server writes it, after the caller has checked that
+ * the signed-in user manages the firm. The text being replaced goes into
+ * firm_edit_log first: if it can't be kept, nothing is changed.
+ */
+export async function saveAboutText(service, { firm, user, email, text }) {
+  const { data: entry, error: logError } = await service
+    .from('firm_edit_log')
+    .insert({
+      firm_id: firm.id,
+      firm_slug: firm.slug,
+      actor_user_id: user.id,
+      actor_email: email,
+      actor_role: 'owner',
+      action: 'edit',
+      changes: { long_description: { from: firm.long_description ?? null, to: text } },
+    })
+    .select('id')
+    .single();
+  if (logError || !entry) {
+    console.error('about text: old version not kept, nothing saved', logError);
+    return false;
+  }
+  const { data: updated, error } = await service
+    .from('firms')
+    .update({ long_description: text, updated_at: new Date().toISOString() })
+    .eq('id', firm.id)
+    .select('id');
+  if (error || !updated?.length) {
+    console.error('about text save failed', error);
+    await service.from('firm_edit_log').delete().eq('id', entry.id);
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Refresh the cached public pages that show this firm: its own page, its city
+ * and the first page of each service it lists or used to list. Other lists
+ * catch up within the hour.
+ */
+export function refreshFirmPages(firm, moreServices = []) {
   try {
     if (firm?.slug) revalidatePath(`/professional/${firm.slug}`);
     if (firm?.city) revalidatePath(`/city/${firm.city}`);
+    for (const s of new Set([...(firm?.services || []), ...moreServices])) {
+      revalidatePath(`/service/${s}`);
+      if (firm.city) revalidatePath(`/city/${firm.city}/${s}`);
+    }
   } catch (err) {
     console.warn('revalidate failed', err?.message);
   }

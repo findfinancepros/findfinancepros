@@ -4,7 +4,7 @@ import { clean } from '@/lib/leadRouting/guard';
 
 export const runtime = 'nodejs';
 
-const FIRM_MINI = 'id, slug, name, city, city_label, province, website, email';
+const FIRM_MINI = 'id, slug, name, city, city_label, province, website, email, services';
 
 // Site owner's queue: claims, disputes, name and city changes, and the log.
 export async function GET(request) {
@@ -167,7 +167,7 @@ export async function POST(request) {
     const to = owner.data?.email || req.email;
     await sendEmail({ to, ...changeResultEmail({ firm, request: req, approved, note, dashboardUrl }) });
     refreshFirmPages(firm);
-    if (approved && req.field === 'city') refreshFirmPages({ city: req.new_value });
+    if (approved && req.field === 'city') refreshFirmPages({ city: req.new_value, services: firm.services });
     return json({ ok: true });
   }
 

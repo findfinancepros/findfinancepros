@@ -68,6 +68,9 @@ export default async function ProfessionalPage(props) {
     .map((p) => p.trim())
     .filter(Boolean);
 
+  // A logo the firm uploaded itself. Logos collected from the web are not shown.
+  const ownLogo = pro.claimed && /\/public\/firm-logos\//.test(pro.logoUrl || '') ? pro.logoUrl : null;
+
   // Related firms in the same city for internal linking / crawl depth.
   const cityFirms = await getFirmsByCity(pro.city);
   const relatedFirms = cityFirms
@@ -198,6 +201,10 @@ export default async function ProfessionalPage(props) {
           </nav>
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div className="max-w-3xl">
+              {ownLogo && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={ownLogo} alt={`${pro.name} logo`} className="w-20 h-20 object-contain bg-white rounded-lg p-2 mb-4" />
+              )}
               <h1 className="font-display text-3xl md:text-5xl mb-3">{pro.name}</h1>
               {pro.tagline && (
                 <p className="text-warm-200 font-body text-lg md:text-xl mb-3">{pro.tagline}</p>
@@ -261,7 +268,13 @@ export default async function ProfessionalPage(props) {
                 <h2 className="font-display text-2xl text-brand-950 mb-4">About {pro.name}</h2>
                 <div className="space-y-4">
                   {aboutParas.map((para, i) => (
-                    <p key={i} className="text-brand-800 font-body leading-relaxed text-base">{para}</p>
+                    <p
+                      key={i}
+                      // A firm's own line breaks are kept.
+                      className={`text-brand-800 font-body leading-relaxed text-base${pro.claimed ? ' whitespace-pre-line' : ''}`}
+                    >
+                      {para}
+                    </p>
                   ))}
                 </div>
 
