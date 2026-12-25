@@ -9,10 +9,19 @@ import {
   trackOutboundClick,
 } from '@/lib/analytics';
 
-/** Fires a firm_profile_view event once on mount. */
-export function FirmProfileViewTracker({ name, city, services }) {
+/**
+ * Fires a firm_profile_view event once on mount, and after three seconds with
+ * the page in view adds one to the listing's own view count (/api/view).
+ */
+export function FirmProfileViewTracker({ name, slug, city, services }) {
   useEffect(() => {
     trackFirmProfileView(name, city, services);
+    if (!slug) return undefined;
+    const timer = setTimeout(() => {
+      if (document.visibilityState !== 'visible') return;
+      fetch('/api/view', { method: 'POST', body: slug, keepalive: true }).catch(() => {});
+    }, 3000);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return null;
