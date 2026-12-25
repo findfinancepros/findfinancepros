@@ -1,26 +1,10 @@
 // Server helpers for firm claims: Supabase clients, the signed-in user, email.
-import { createClient } from '@supabase/supabase-js';
-import { Resend } from 'resend';
+import { client } from '@/lib/sample/client';
 import { revalidatePath } from 'next/cache';
 import { claimsConfig, isAdminEmail } from './config.js';
-import { FROM } from './emails.js';
 
-const NO_SESSION = { auth: { persistSession: false, autoRefreshToken: false } };
-
-export function serviceClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error('Supabase service credentials are not set');
-  return createClient(url, key, NO_SESSION);
-}
-
-/** A client that acts as the signed-in user, so row level security applies. */
-export function userClient(token) {
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
-    ...NO_SESSION,
-    global: { headers: { Authorization: `Bearer ${token}` } },
-  });
-}
+export const serviceClient = () => client('service');
+export const userClient = () => client('owner', 'u1');
 
 export function json(body, status = 200) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -31,7 +15,7 @@ export function json(body, status = 200) {
  * or a Response to return straight away.
  */
 export async function requireUser(request, { admin = false } = {}) {
-  const cfg = claimsConfig();
+  const cfg = { ...claimsConfig(), enabled: true };
   if (!cfg.enabled) return { error: json({ ok: false, error: 'Firm sign-in is not open yet.' }, 503) };
   const header = request.headers.get('authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
@@ -45,20 +29,8 @@ export async function requireUser(request, { admin = false } = {}) {
   return { user, email: user.email.toLowerCase(), token, cfg, isAdmin, service };
 }
 
-let resendClient;
-export async function sendEmail(message) {
-  if (!process.env.RESEND_API_KEY) {
-    console.warn('RESEND_API_KEY not set, email not sent:', message.subject);
-    return { ok: false, error: 'RESEND_API_KEY not set' };
-  }
-  resendClient ||= new Resend(process.env.RESEND_API_KEY);
-  try {
-    const res = await resendClient.emails.send({ from: FROM, ...message });
-    if (res?.error) return { ok: false, error: res.error.message || String(res.error) };
-    return { ok: true, id: res?.data?.id || null };
-  } catch (err) {
-    return { ok: false, error: err?.message || String(err) };
-  }
+export async function sendEmail() {
+  return { ok: true, id: null }; // the sample never sends email
 }
 
 export async function logEdit(service, entry) {
