@@ -18,7 +18,7 @@ export default function DashboardPage() {
       <section className="py-10 md:py-14 bg-brand-50/40 min-h-[60vh]">
         <div className="max-w-5xl mx-auto px-6">
           <h1 className="font-display text-3xl md:text-4xl text-brand-950 mb-6">Firm dashboard</h1>
-          {claimsEnabled() ? (
+          {true ? (
             <Suspense fallback={<p className="text-brand-500 text-sm">Loading...</p>}>
               <FirmDashboard />
             </Suspense>

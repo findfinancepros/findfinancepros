@@ -1,4 +1,6 @@
 import { requireUser, userClient, sendEmail, saveAboutText, refreshFirmPages, json } from '@/lib/claims/server';
+import { db } from '@/lib/sample/client';
+import { saveState } from '@/lib/sample/state';
 import { checkEdits, needsConfirmation } from '@/lib/claims/validate';
 import { changeRequestOwnerEmail } from '@/lib/claims/emails';
 import { OWNER_EMAIL } from '@/lib/leadRouting/emails';
@@ -182,6 +184,7 @@ export async function PATCH(request) {
     });
   }
 
+  await saveState(db);
   if (Object.keys(live).length) refreshFirmPages(firm, live.services);
   return json({ ok: true, saved: Object.keys(live), pending: pending.map((r) => r.field) });
 }

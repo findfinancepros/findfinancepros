@@ -1,4 +1,6 @@
 import { requireUser, userClient, refreshFirmPages, json } from '@/lib/claims/server';
+import { db } from '@/lib/sample/client';
+import { saveState } from '@/lib/sample/state';
 
 export const runtime = 'nodejs';
 
@@ -63,6 +65,7 @@ export async function POST(request) {
     console.error('logo save failed', error);
     return json({ ok: false, error: 'Could not save the logo. Please try again.' }, 500);
   }
+  await saveState(db);
   refreshFirmPages(firm);
   return json({ ok: true, logoUrl: pub.publicUrl });
 }

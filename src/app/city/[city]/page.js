@@ -23,9 +23,9 @@ import { collectionPage, firmListItem } from '@/lib/structuredData';
 import Link from 'next/link';
 import { CategoryPageViewTracker } from '@/components/AnalyticsTracker';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
-export async function generateStaticParams() {
+async function unusedParams() {
   const cities = await getAllCities();
   return cities.map((city) => ({ city: city.slug }));
 }

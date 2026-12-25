@@ -15,9 +15,9 @@ import { claimsEnabled } from '@/lib/claims/config';
 import JsonLd from '@/components/JsonLd';
 import { absoluteUrl, breadcrumbList, ORG_ID, WEBSITE_ID } from '@/lib/structuredData';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
-export async function generateStaticParams() {
+async function unusedParams() {
   // Slugs only: selecting every column for all firms exceeds Next's 2MB
   // data-cache limit at build time.
   const firms = await getFirmFacets();

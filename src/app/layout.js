@@ -54,7 +54,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="antialiased">
         <JsonLd data={siteGraph()} />
-        {GA_ID && (
+        {false && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
@@ -82,6 +82,9 @@ export default function RootLayout({ children }) {
             </Script>
           </>
         )}
+        <p className="bg-warm-100 text-brand-900 text-sm text-center px-4 py-2">
+          Sample with an invented firm. Nothing here touches the real directory. <a href="/dashboard" className="underline">Dashboard</a> · <a href="/professional/sample-accounting" className="underline">Public page</a> · <a href="/city/toronto" className="underline">City list</a>
+        </p>
         {children}
         <BackToTop />
         <CookieConsent />
