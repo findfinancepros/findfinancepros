@@ -1,10 +1,15 @@
 // Check a firm owner's edits. Pure, so it can be tested without a database.
 import { isValidEmail } from '../leadRouting/match.js';
 
-export const EDIT_LIMITS = { description: 3000, phone: 40, website: 300, name: 160, maxServices: 12 };
+export const EDIT_LIMITS = { summary: 500, about: 3000, phone: 40, website: 300, name: 160, maxServices: 12 };
 
 function text(v) {
   return typeof v === 'string' ? v.replace(/\u0000/g, '').trim() : '';
+}
+
+/** Text from a multi-line box. Browsers send \r\n, the database holds \n. */
+function lines(v) {
+  return text(v).replace(/\r\n?/g, '\n');
 }
 
 export function normalizeWebsite(v) {
@@ -21,6 +26,10 @@ export function normalizeWebsite(v) {
 }
 
 /**
+ * `description` is the short summary shown in lists. `about` is the main text
+ * on the firm's page (the long_description column). A page with no main text
+ * shows the summary instead.
+ *
  * @param {object} input   fields the owner sent (only those present are changed)
  * @param {object} current the firm row
  * @param {{ serviceSlugs:string[], citySlugs:string[] }} ref
@@ -33,9 +42,19 @@ export function checkEdits(input, current, { serviceSlugs, citySlugs }) {
   const has = (k) => Object.prototype.hasOwnProperty.call(input || {}, k);
 
   if (has('description')) {
-    const v = text(input.description);
-    if (v.length > EDIT_LIMITS.description) errors.push(`Keep the description under ${EDIT_LIMITS.description} characters.`);
-    else if (v !== (current.description || '')) live.description = v || null;
+    const v = lines(input.description);
+    if (v !== lines(current.description)) {
+      if (!v) errors.push('Please write a short summary.');
+      else if (v.length > EDIT_LIMITS.summary) errors.push(`Keep the short summary under ${EDIT_LIMITS.summary} characters.`);
+      else live.description = v;
+    }
+  }
+  if (has('about')) {
+    const v = lines(input.about);
+    if (v !== lines(current.long_description)) {
+      if (v.length > EDIT_LIMITS.about) errors.push(`Keep the text about your firm under ${EDIT_LIMITS.about} characters.`);
+      else live.long_description = v || null;
+    }
   }
   if (has('services')) {
     const list = Array.isArray(input.services) ? [...new Set(input.services.map(text).filter(Boolean))] : null;

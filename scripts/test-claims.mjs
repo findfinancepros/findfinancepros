@@ -96,6 +96,13 @@ t('edits: unchanged form sends nothing', () => {
   assert.deepEqual(r.pending, []);
 });
 
+t('edits: the page text is saved, emptied, or left alone', () => {
+  const firm = { ...current, long_description: 'One.\n\nTwo.' };
+  assert.deepEqual(checkEdits({ about: 'One.\r\n\r\nTwo.' }, firm, ref).live, {});
+  assert.deepEqual(checkEdits({ about: ' Ours. ' }, firm, ref).live, { long_description: 'Ours.' });
+  assert.deepEqual(checkEdits({ about: '' }, firm, ref).live, { long_description: null });
+});
+
 t('edits: bad values are refused', () => {
   assert.ok(checkEdits({ services: ['made-up'] }, current, ref).errors.length);
   assert.ok(checkEdits({ services: [] }, current, ref).errors.length);
@@ -103,7 +110,9 @@ t('edits: bad values are refused', () => {
   assert.ok(checkEdits({ website: 'javascript:alert(1)' }, current, ref).errors.length);
   assert.ok(checkEdits({ city: 'atlantis' }, current, ref).errors.length);
   assert.ok(checkEdits({ phone: 'call me' }, current, ref).errors.length);
-  assert.ok(checkEdits({ description: 'x'.repeat(3001) }, current, ref).errors.length);
+  assert.ok(checkEdits({ description: 'x'.repeat(501) }, current, ref).errors.length);
+  assert.ok(checkEdits({ description: '' }, current, ref).errors.length);
+  assert.ok(checkEdits({ about: 'x'.repeat(3001) }, current, ref).errors.length);
   assert.equal(normalizeWebsite('ftp://abc.com'), null);
 });
 

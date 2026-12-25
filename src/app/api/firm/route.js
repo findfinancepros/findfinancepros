@@ -1,4 +1,4 @@
-import { requireUser, userClient, sendEmail, refreshFirmPages, json } from '@/lib/claims/server';
+import { requireUser, userClient, sendEmail, saveAboutText, refreshFirmPages, json } from '@/lib/claims/server';
 import { checkEdits, needsConfirmation } from '@/lib/claims/validate';
 import { changeRequestOwnerEmail } from '@/lib/claims/emails';
 import { OWNER_EMAIL } from '@/lib/leadRouting/emails';
@@ -7,7 +7,7 @@ import { clean } from '@/lib/leadRouting/guard';
 export const runtime = 'nodejs';
 
 const FIRM_COLS =
-  'id, slug, name, city, city_label, province, country, description, services, phone, email, website, logo_url, leads_opt_out, status, claimed_at, plan';
+  'id, slug, name, city, city_label, province, country, description, long_description, services, phone, email, website, logo_url, leads_opt_out, status, claimed_at, plan';
 const LEAD_COLS = 'id, name, email, phone, company, message, city, services_needed, is_test, created_at';
 
 async function ownedFirms(uc) {
@@ -98,8 +98,8 @@ export async function GET(request) {
   });
 }
 
-// Save the owner's edits. Description, services, phone, email, website and
-// lead pausing go live at once; name and city wait for review.
+// Save the owner's edits. The summary, main text, services, phone, email,
+// website and lead pausing go live at once; name and city wait for review.
 export async function PATCH(request) {
   const auth = await requireUser(request);
   if (auth.error) return auth.error;
@@ -127,10 +127,14 @@ export async function PATCH(request) {
     return json({ ok: false, error: 'Please confirm that the details are accurate.' }, 400);
   }
 
-  if (Object.keys(live).length) {
+  const { long_description: about, ...columns } = live;
+  if (about !== undefined && !(await saveAboutText(service, { firm, user, email, text: about }))) {
+    return json({ ok: false, error: 'Could not save your changes. Please try again.' }, 500);
+  }
+  if (Object.keys(columns).length) {
     const { data: updated, error } = await uc
       .from('firms')
-      .update({ ...live, updated_at: new Date().toISOString() })
+      .update({ ...columns, updated_at: new Date().toISOString() })
       .eq('id', firm.id)
       .select('id');
     if (error || !updated?.length) {
@@ -178,6 +182,6 @@ export async function PATCH(request) {
     });
   }
 
-  if (Object.keys(live).length) refreshFirmPages(firm);
+  if (Object.keys(live).length) refreshFirmPages(firm, live.services);
   return json({ ok: true, saved: Object.keys(live), pending: pending.map((r) => r.field) });
 }

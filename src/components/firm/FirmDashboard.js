@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import EmailCodeSignIn from './EmailCodeSignIn';
 import { useFirmSession, signOut } from './useFirmSession';
 import { firmApi } from '@/lib/supabaseBrowser';
+import { EDIT_LIMITS } from '@/lib/claims/validate';
+import { MIN_LONG_DESCRIPTION_CHARS } from '@/lib/seo';
 import { inputCls, labelCls, btnCls, btnQuietCls, cardCls, Notice, fmtDate } from './ui';
 
 const ACTION_LABELS = {
@@ -21,11 +23,20 @@ const ACTION_LABELS = {
   claim_rejected: 'Claim not approved',
 };
 
+// Names for the edited columns in "Recent activity".
+const FIELD_LABELS = {
+  description: 'short summary',
+  long_description: 'about your firm',
+  logo_url: 'logo',
+  leads_opt_out: 'client requests',
+};
+
 function formFromFirm(f) {
   return {
     name: f.name || '',
     city: f.city || '',
     description: f.description || '',
+    about: f.long_description || '',
     services: f.services || [],
     phone: f.phone || '',
     email: f.email || '',
@@ -148,7 +159,7 @@ function Dashboard({ data, reload, onPick }) {
     try {
       const out = await firmApi('/api/firm', { method: 'PATCH', body: { firmSlug: firm.slug, changes: form, confirm } });
       const parts = [];
-      if (out.saved.length) parts.push('Your changes are live.');
+      if (out.saved.length) parts.push('Your changes are live on your page. City and service lists can take up to an hour.');
       if (out.pending.length) parts.push(`Your ${out.pending.join(' and ')} change will show once our team approves it.`);
       setMsg({ tone: 'ok', text: parts.join(' ') || 'Nothing changed.' });
       await reload();
@@ -254,16 +265,42 @@ function Dashboard({ data, reload, onPick }) {
         </div>
 
         <div>
-          <label htmlFor="f-desc" className={labelCls}>Description</label>
+          <label htmlFor="f-about" className={labelCls}>About your firm</label>
+          <textarea
+            id="f-about"
+            rows={12}
+            maxLength={EDIT_LIMITS.about}
+            value={form.about}
+            onChange={(e) => setForm({ ...form, about: e.target.value })}
+            className={inputCls}
+          />
+          <p className="text-xs text-brand-500 mt-1">
+            The main text on your page, shown exactly as you write it. {form.about.length.toLocaleString('en-US')} of{' '}
+            {EDIT_LIMITS.about.toLocaleString('en-US')} characters.
+          </p>
+          {form.about.trim().length < MIN_LONG_DESCRIPTION_CHARS && (
+            <p className="text-xs text-warm-700 mt-1">
+              {form.about.trim() ? '' : 'While this is empty, your page shows the short summary. '}
+              Write at least {MIN_LONG_DESCRIPTION_CHARS} characters if you want Google to be able to list your page.
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="f-desc" className={labelCls}>Short summary</label>
           <textarea
             id="f-desc"
-            rows={6}
-            maxLength={3000}
+            rows={3}
+            maxLength={EDIT_LIMITS.summary}
+            required
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             className={inputCls}
           />
-          <p className="text-xs text-brand-500 mt-1">{form.description.length} of 3,000 characters</p>
+          <p className="text-xs text-brand-500 mt-1">
+            Shown under your name in city and service lists, which fit about two lines. {form.description.length} of{' '}
+            {EDIT_LIMITS.summary} characters.
+          </p>
         </div>
 
         <fieldset>
@@ -364,7 +401,7 @@ function Dashboard({ data, reload, onPick }) {
             {log.map((e) => (
               <li key={e.id}>
                 {fmtDate(e.created_at)}: {ACTION_LABELS[e.action] || e.action}
-                {e.action === 'edit' && e.changes ? ` (${Object.keys(e.changes).join(', ').replace(/_/g, ' ')})` : ''}
+                {e.action === 'edit' && e.changes ? ` (${Object.keys(e.changes).map((k) => FIELD_LABELS[k] || k).join(', ')})` : ''}
               </li>
             ))}
           </ul>
