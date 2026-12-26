@@ -1,8 +1,10 @@
 import sitemap from '@/app/sitemap';
-import { changedUrls, INDEXNOW_ENDPOINT, INDEXNOW_KEY } from '@/lib/indexNow';
+import { changedUrls, sendUrls } from '@/lib/indexNow';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+// Leaves room for three waits of a minute.
+export const maxDuration = 300;
 
 // Runs once a day (vercel.json). Vercel sends CRON_SECRET with the request;
 // until that variable is set in Vercel, this route refuses and sends nothing.
@@ -16,15 +18,7 @@ export async function GET(request) {
   if (process.env.VERCEL_ENV !== 'production' || urlList.length === 0) {
     return Response.json({ ok: true, sent: 0, changed: urlList.length });
   }
-  const res = await fetch(INDEXNOW_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({
-      host: 'www.findfinancepros.com',
-      key: INDEXNOW_KEY,
-      keyLocation: `https://www.findfinancepros.com/${INDEXNOW_KEY}.txt`,
-      urlList,
-    }),
-  });
-  return Response.json({ ok: res.ok, status: res.status, sent: urlList.length }, { status: res.ok ? 200 : 502 });
+  const result = await sendUrls(urlList);
+  console.log(`IndexNow: ${result.status} for ${urlList.length} pages after ${result.attempts} tries`);
+  return Response.json({ ...result, sent: result.ok ? urlList.length : 0 }, { status: result.ok ? 200 : 502 });
 }
