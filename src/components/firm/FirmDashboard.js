@@ -7,6 +7,8 @@ import EmailCodeSignIn from './EmailCodeSignIn';
 import { useFirmSession, signOut } from './useFirmSession';
 import { firmApi } from '@/lib/supabaseBrowser';
 import { EDIT_LIMITS } from '@/lib/claims/validate';
+import { listingChecklist, hasOwnLogo } from '@/lib/claims/checklist';
+import { industryChips } from '@/lib/industries';
 import { MIN_LONG_DESCRIPTION_CHARS } from '@/lib/seo';
 import { inputCls, labelCls, btnCls, btnQuietCls, cardCls, Notice, fmtDate } from './ui';
 
@@ -29,7 +31,20 @@ const FIELD_LABELS = {
   long_description: 'about your firm',
   logo_url: 'logo',
   leads_opt_out: 'client requests',
+  contact: 'contact name',
+  title: 'contact title',
+  min_engagement: 'pricing',
+  service_area: 'area served',
+  linkedin: 'LinkedIn',
+  team_size: 'team size',
+  year_founded: 'year founded',
+  free_consultation: 'free consultation',
+  certifications: 'credentials',
 };
+
+// A small number early on says little about a listing, so the count shows once
+// a page has been opened this many times in 30 days.
+const MIN_VIEWS_SHOWN = 10;
 
 function formFromFirm(f) {
   return {
@@ -41,6 +56,19 @@ function formFromFirm(f) {
     phone: f.phone || '',
     email: f.email || '',
     website: f.website || '',
+    contact: f.contact || '',
+    contactTitle: f.title || '',
+    tagline: f.tagline || '',
+    pricing: f.min_engagement || '',
+    serviceArea: f.service_area || '',
+    linkedin: f.linkedin || '',
+    teamSize: f.team_size || '',
+    yearFounded: f.year_founded ? String(f.year_founded) : '',
+    freeConsultation: f.free_consultation === true,
+    languages: (f.languages || []).join(', '),
+    certifications: (f.certifications || []).join(', '),
+    industries: f.industries || [],
+    team: (f.team || []).map((m) => ({ name: m?.name || '', title: m?.title || '', credentials: m?.credentials || '' })),
   };
 }
 
@@ -131,7 +159,7 @@ export default function FirmDashboard() {
 }
 
 function Dashboard({ data, reload, onPick }) {
-  const { firm, leads, changes, log, services, cities } = data;
+  const { firm, leads, changes, log, services, cities, industries } = data;
   const [form, setForm] = useState(() => formFromFirm(firm));
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -183,11 +211,9 @@ function Dashboard({ data, reload, onPick }) {
     }
   }
 
-  const toggleService = (slug) =>
-    setForm((f) => ({
-      ...f,
-      services: f.services.includes(slug) ? f.services.filter((s) => s !== slug) : [...f.services, slug],
-    }));
+  const toggleIn = (key) => (slug) =>
+    setForm((f) => ({ ...f, [key]: f[key].includes(slug) ? f[key].filter((s) => s !== slug) : [...f[key], slug] }));
+  const toggleService = toggleIn('services');
 
   return (
     <div className="space-y-8">
@@ -209,6 +235,8 @@ function Dashboard({ data, reload, onPick }) {
       </div>
 
       {/* How often the listing was opened. Hidden until counting has started. */}
+      <Checklist firm={firm} />
+
       {typeof data.views30 === 'number' && (
         <div className={`${cardCls} flex flex-wrap items-center justify-between gap-4`}>
           <div>
@@ -217,7 +245,13 @@ function Dashboard({ data, reload, onPick }) {
               Times your page was opened in the last 30 days. Known bots are left out.
             </p>
           </div>
-          <p className="font-display text-3xl text-brand-900">{data.views30.toLocaleString('en-US')}</p>
+          {data.views30 >= MIN_VIEWS_SHOWN ? (
+            <p className="font-display text-3xl text-brand-900">{data.views30.toLocaleString('en-US')}</p>
+          ) : (
+            <p className="text-brand-700 text-sm">
+              The number shows here once your page has been opened {MIN_VIEWS_SHOWN} times.
+            </p>
+          )}
         </div>
       )}
 
@@ -330,6 +364,8 @@ function Dashboard({ data, reload, onPick }) {
           </div>
         </div>
 
+        <PageDetails firm={firm} form={form} setForm={setForm} industries={industries} onIndustry={toggleIn('industries')} />
+
         <label className="flex items-start gap-3 text-sm text-brand-800">
           <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} className="mt-1" />
           <span>
@@ -348,7 +384,8 @@ function Dashboard({ data, reload, onPick }) {
         <h3 className="font-display text-xl text-brand-950 mb-1">Requests sent to you</h3>
         <p className="text-brand-600 text-sm mb-4">Client requests from Get Matched and introduction requests from your listing.</p>
         {leads.length === 0 ? (
-          <p className="text-brand-700 text-sm">No requests yet. New ones arrive by email and show here.</p>
+          <p className="text-brand-700 text-sm">No requests yet. We send each one to up to three firms that match its city and services. New ones reach you by
+            email and show here.</p>
         ) : (
           <div className="space-y-3">
             {leads.map((l) => (
@@ -411,6 +448,163 @@ function Dashboard({ data, reload, onPick }) {
   );
 }
 
+/** What the listing still lacks. Each line jumps to its box below. */
+function Checklist({ firm }) {
+  const items = listingChecklist(firm);
+  const done = items.filter((i) => i.done).length;
+  if (done === items.length) {
+    return (
+      <Notice tone="ok">
+        Your listing has everything on our list. Update it here whenever something at your firm changes.
+      </Notice>
+    );
+  }
+  return (
+    <div className={cardCls}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+        <h3 className="font-display text-xl text-brand-950">Finish your listing</h3>
+        <p className="text-brand-600 text-sm">
+          {done} of {items.length} done
+        </p>
+      </div>
+      <ul className="divide-y divide-brand-100">
+        {[...items].sort((a, b) => a.done - b.done).map((i) => (
+          <li key={i.key} className="py-3 flex gap-3 text-sm">
+            <span
+              aria-hidden="true"
+              className={`mt-0.5 w-5 h-5 shrink-0 rounded-full border flex items-center justify-center text-xs ${
+                i.done ? 'bg-brand-600 border-brand-600 text-white' : 'border-brand-300'
+              }`}
+            >
+              {i.done ? '\u2713' : ''}
+            </span>
+            {i.done ? (
+              <p className="text-brand-500">
+                {i.title}
+                <span className="sr-only"> (done)</span>
+              </p>
+            ) : (
+              <div>
+                <a href={`#${i.field}`} className="font-medium text-brand-900 underline">
+                  {i.title}
+                </a>
+                <p className="text-brand-700">{i.why}</p>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The other details the public page shows. All of them can be left empty. */
+function PageDetails({ firm, form, setForm, industries, onIndustry }) {
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+  const field = (id, key, label, hint, props = {}) => (
+    <div>
+      <label htmlFor={id} className={labelCls}>{label}</label>
+      <input id={id} value={form[key]} onChange={set(key)} className={inputCls} {...props} />
+      {hint && <p className="text-xs text-brand-500 mt-1">{hint}</p>}
+    </div>
+  );
+  // Industries with a page, then any other tag the listing already has.
+  const known = new Set(industries.map((i) => i.slug));
+  const options = [
+    ...industries,
+    ...(firm.industries || [])
+      .filter((s) => !known.has(s))
+      .map((slug) => ({ slug, label: industryChips([slug], [])[0]?.label || slug })),
+  ];
+
+  const setMember = (n, key, value) =>
+    setForm({ ...form, team: form.team.map((m, i) => (i === n ? { ...m, [key]: value } : m)) });
+
+  return (
+    <div className="border-t border-brand-100 pt-6 space-y-5">
+      <div>
+        <h3 className="font-display text-xl text-brand-950">More on your page</h3>
+        <p className="text-brand-600 text-sm">
+          Some of this may have come from your website before you claimed the listing. Correct it, or empty a box to take
+          the detail off your page.
+        </p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        {field('f-contact', 'contact', 'Contact person')}
+        {field('f-contact-title', 'contactTitle', 'Their title', null, { placeholder: 'Managing partner' })}
+      </div>
+      {field('f-tagline', 'tagline', 'Tagline', 'One line under your name at the top of your page.', { maxLength: EDIT_LIMITS.tagline })}
+
+      <fieldset id="f-industries" className="scroll-mt-24">
+        <legend className={labelCls}>Industries you serve</legend>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-1">
+          {options.map((i) => (
+            <label key={i.slug} className="flex items-center gap-2 text-sm text-brand-800">
+              <input type="checkbox" checked={form.industries.includes(i.slug)} onChange={() => onIndustry(i.slug)} />
+              {i.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        {field('f-languages', 'languages', 'Languages', 'Separate them with commas.', { placeholder: 'English, Spanish' })}
+        {field('f-certs', 'certifications', 'Credentials', 'Separate them with commas.', { placeholder: 'CPA, QuickBooks ProAdvisor' })}
+        {field('f-pricing', 'pricing', 'Pricing', 'For example, bookkeeping from $400 a month.', { maxLength: EDIT_LIMITS.pricing })}
+        {field('f-area', 'serviceArea', 'Area you serve', null, { maxLength: EDIT_LIMITS.serviceArea })}
+        {field('f-size', 'teamSize', 'Team size', 'A number. Your page shows it with a plus sign.', { inputMode: 'numeric' })}
+        {field('f-year', 'yearFounded', 'Year founded', null, { inputMode: 'numeric' })}
+        {field('f-linkedin', 'linkedin', 'LinkedIn page')}
+      </div>
+      <label className="flex items-center gap-2 text-sm text-brand-800">
+        <input
+          type="checkbox"
+          checked={form.freeConsultation}
+          onChange={(e) => setForm({ ...form, freeConsultation: e.target.checked })}
+        />
+        We offer a free first consultation
+      </label>
+
+      <fieldset>
+        <legend className={labelCls}>Team shown on your page</legend>
+        <div className="space-y-3">
+          {form.team.map((m, n) => (
+            <div key={n} className="grid sm:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-center">
+              {[['name', 'Name'], ['title', 'Title'], ['credentials', 'Credentials']].map(([key, label]) => (
+                <input
+                  key={key}
+                  aria-label={`${label}, team member ${n + 1}`}
+                  placeholder={label}
+                  value={m[key]}
+                  onChange={(e) => setMember(n, key, e.target.value)}
+                  className={inputCls}
+                />
+              ))}
+              <button
+                type="button"
+                onClick={() => setForm({ ...form, team: form.team.filter((_, i) => i !== n) })}
+                className={btnQuietCls}
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          {form.team.length < EDIT_LIMITS.maxTeam && (
+            <button
+              type="button"
+              onClick={() => setForm({ ...form, team: [...form.team, { name: '', title: '', credentials: '' }] })}
+              className={btnQuietCls}
+            >
+              Add a person
+            </button>
+          )}
+        </div>
+      </fieldset>
+    </div>
+  );
+}
+
 function LogoCard({ firm, reload }) {
   const [file, setFile] = useState(null);
   const [rights, setRights] = useState(false);
@@ -439,10 +633,10 @@ function LogoCard({ firm, reload }) {
   }
 
   return (
-    <form onSubmit={upload} className={`${cardCls} space-y-4`}>
+    <form id="f-logo" onSubmit={upload} className={`${cardCls} space-y-4 scroll-mt-24`}>
       <h3 className="font-display text-xl text-brand-950">Logo</h3>
       <div className="flex items-center gap-5">
-        {firm.logo_url ? (
+        {hasOwnLogo(firm) ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={firm.logo_url} alt={`${firm.name} logo`} className="w-20 h-20 object-contain border border-brand-100 rounded-lg bg-white" />
         ) : (

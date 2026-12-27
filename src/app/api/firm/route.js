@@ -1,5 +1,5 @@
-import { requireUser, userClient, sendEmail, saveAboutText, refreshFirmPages, json } from '@/lib/claims/server';
-import { checkEdits, needsConfirmation } from '@/lib/claims/validate';
+import { requireUser, userClient, sendEmail, saveDetails, refreshFirmPages, json } from '@/lib/claims/server';
+import { checkEdits, needsConfirmation, SERVER_SAVED } from '@/lib/claims/validate';
 import { changeRequestOwnerEmail } from '@/lib/claims/emails';
 import { OWNER_EMAIL } from '@/lib/leadRouting/emails';
 import { clean } from '@/lib/leadRouting/guard';
@@ -7,7 +7,8 @@ import { clean } from '@/lib/leadRouting/guard';
 export const runtime = 'nodejs';
 
 const FIRM_COLS =
-  'id, slug, name, city, city_label, province, country, description, long_description, services, phone, email, website, logo_url, leads_opt_out, status, claimed_at, plan';
+  'id, slug, name, city, city_label, province, country, description, long_description, services, phone, email, website, logo_url, leads_opt_out, status, claimed_at, plan, ' +
+  'contact, title, tagline, min_engagement, service_area, linkedin, team_size, year_founded, free_consultation, languages, certifications, industries, team';
 const LEAD_COLS = 'id, name, email, phone, company, message, city, services_needed, is_test, created_at';
 
 async function ownedFirms(uc) {
@@ -41,7 +42,7 @@ export async function GET(request) {
   const firm = firms.find((f) => f.slug === wanted) || firms[0];
 
   const since = new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10);
-  const [deliveries, direct, changes, log, services, cities, viewDays] = await Promise.all([
+  const [deliveries, direct, changes, log, services, cities, industries, viewDays] = await Promise.all([
     uc
       .from('lead_deliveries')
       .select(`id, status, match_scope, created_at, lead:leads(${LEAD_COLS})`)
@@ -63,6 +64,7 @@ export async function GET(request) {
       .limit(30),
     service.from('services').select('slug, label').order('label'),
     service.from('cities').select('slug, label, province, country').order('label'),
+    service.from('industries').select('slug, label').order('label'),
     uc.from('firm_view_days').select('views').eq('firm_id', firm.id).gte('day', since),
   ]);
   // null until the view table exists, so the dashboard leaves the line out.
@@ -95,11 +97,12 @@ export async function GET(request) {
     log: log.data || [],
     services: services.data || [],
     cities: cities.data || [],
+    industries: industries.data || [],
   });
 }
 
-// Save the owner's edits. The summary, main text, services, phone, email,
-// website and lead pausing go live at once; name and city wait for review.
+// Save the owner's edits. Everything the page shows goes live at once, apart
+// from the firm's name and city, which wait for review.
 export async function PATCH(request) {
   const auth = await requireUser(request);
   if (auth.error) return auth.error;
@@ -114,21 +117,25 @@ export async function PATCH(request) {
     : { data: null };
   if (!firm || !link) return json({ ok: false, error: 'You do not manage this listing.' }, 403);
 
-  const [{ data: svc }, { data: cityRows }] = await Promise.all([
+  const [{ data: svc }, { data: cityRows }, { data: ind }] = await Promise.all([
     service.from('services').select('slug'),
     service.from('cities').select('slug, label, province'),
+    service.from('industries').select('slug'),
   ]);
   const { live, pending, errors } = checkEdits(body?.changes || {}, firm, {
     serviceSlugs: (svc || []).map((s) => s.slug),
     citySlugs: (cityRows || []).map((c) => c.slug),
+    industrySlugs: (ind || []).map((i) => i.slug),
   });
   if (errors.length) return json({ ok: false, error: errors.join(' ') }, 400);
   if (needsConfirmation(live, pending) && body?.confirm !== true) {
     return json({ ok: false, error: 'Please confirm that the details are accurate.' }, 400);
   }
 
-  const { long_description: about, ...columns } = live;
-  if (about !== undefined && !(await saveAboutText(service, { firm, user, email, text: about }))) {
+  const pick = (server) => Object.fromEntries(Object.entries(live).filter(([k]) => SERVER_SAVED.includes(k) === server));
+  const details = pick(true);
+  const columns = pick(false);
+  if (Object.keys(details).length && !(await saveDetails(service, { firm, user, email, values: details }))) {
     return json({ ok: false, error: 'Could not save your changes. Please try again.' }, 500);
   }
   if (Object.keys(columns).length) {
@@ -182,6 +189,8 @@ export async function PATCH(request) {
     });
   }
 
-  if (Object.keys(live).length) refreshFirmPages(firm, live.services);
+  if (Object.keys(live).length) {
+    refreshFirmPages(firm, live.services, live.industries ? [...live.industries, ...(firm.industries || [])] : []);
+  }
   return json({ ok: true, saved: Object.keys(live), pending: pending.map((r) => r.field) });
 }

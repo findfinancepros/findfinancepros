@@ -1,10 +1,11 @@
 import { requireUser, sendEmail, logEdit, refreshFirmPages, json } from '@/lib/claims/server';
 import { claimResultEmail, accessRemovedEmail, changeResultEmail } from '@/lib/claims/emails';
+import { OWNER_EMAIL } from '@/lib/leadRouting/emails';
 import { clean } from '@/lib/leadRouting/guard';
 
 export const runtime = 'nodejs';
 
-const FIRM_MINI = 'id, slug, name, city, city_label, province, website, email, services';
+const FIRM_MINI = 'id, slug, name, city, city_label, province, website, email, services, long_description, logo_url, contact, industries, languages';
 
 // Site owner's queue: claims, disputes, name and city changes, and the log.
 export async function GET(request) {
@@ -125,7 +126,7 @@ export async function POST(request) {
       action: 'claim_approved',
       changes: { owner: { from: null, to: claim.email }, kind: claim.kind, note },
     });
-    await sendEmail({ to: claim.email, ...claimResultEmail({ firm, status: 'approved', dashboardUrl }) });
+    await sendEmail({ to: claim.email, replyTo: OWNER_EMAIL, ...claimResultEmail({ firm, status: 'approved', firmUrl: `${cfg.baseUrl}/professional/${firm.slug}`, dashboardUrl }) });
     refreshFirmPages(firm);
     return json({ ok: true });
   }
