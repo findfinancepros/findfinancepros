@@ -67,12 +67,15 @@ export async function logEdit(service, entry) {
 }
 
 /**
- * Save the main text on a firm's page. Owners have no direct write access to
- * long_description, so the server writes it, after the caller has checked that
- * the signed-in user manages the firm. The text being replaced goes into
- * firm_edit_log first: if it can't be kept, nothing is changed.
+ * Save the listing details that owners cannot write with their own sign-in
+ * (SERVER_SAVED in validate.js), after the caller has checked that the
+ * signed-in user manages the firm. The values being replaced go into
+ * firm_edit_log first: if they can't be kept, nothing is changed.
  */
-export async function saveAboutText(service, { firm, user, email, text }) {
+export async function saveDetails(service, { firm, user, email, values }) {
+  const changes = Object.fromEntries(
+    Object.entries(values).map(([column, to]) => [column, { from: firm[column] ?? null, to }])
+  );
   const { data: entry, error: logError } = await service
     .from('firm_edit_log')
     .insert({
@@ -82,21 +85,21 @@ export async function saveAboutText(service, { firm, user, email, text }) {
       actor_email: email,
       actor_role: 'owner',
       action: 'edit',
-      changes: { long_description: { from: firm.long_description ?? null, to: text } },
+      changes,
     })
     .select('id')
     .single();
   if (logError || !entry) {
-    console.error('about text: old version not kept, nothing saved', logError);
+    console.error('listing details: old values not kept, nothing saved', logError);
     return false;
   }
   const { data: updated, error } = await service
     .from('firms')
-    .update({ long_description: text, updated_at: new Date().toISOString() })
+    .update({ ...values, updated_at: new Date().toISOString() })
     .eq('id', firm.id)
     .select('id');
   if (error || !updated?.length) {
-    console.error('about text save failed', error);
+    console.error('listing details save failed', error);
     await service.from('firm_edit_log').delete().eq('id', entry.id);
     return false;
   }
@@ -105,10 +108,10 @@ export async function saveAboutText(service, { firm, user, email, text }) {
 
 /**
  * Refresh the cached public pages that show this firm: its own page, its city
- * and the first page of each service it lists or used to list. Other lists
- * catch up within the hour.
+ * and the first page of each service and industry it lists or used to list.
+ * Other lists catch up within the hour.
  */
-export function refreshFirmPages(firm, moreServices = []) {
+export function refreshFirmPages(firm, moreServices = [], industries = []) {
   try {
     if (firm?.slug) revalidatePath(`/professional/${firm.slug}`);
     if (firm?.city) revalidatePath(`/city/${firm.city}`);
@@ -116,6 +119,7 @@ export function refreshFirmPages(firm, moreServices = []) {
       revalidatePath(`/service/${s}`);
       if (firm.city) revalidatePath(`/city/${firm.city}/${s}`);
     }
+    for (const i of new Set(industries)) revalidatePath(`/industry/${i}`);
   } catch (err) {
     console.warn('revalidate failed', err?.message);
   }

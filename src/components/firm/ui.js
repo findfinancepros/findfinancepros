@@ -1,6 +1,6 @@
 // Small shared pieces for the firm and admin pages.
 export const inputCls =
-  'w-full border border-brand-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 bg-white';
+  'w-full border border-brand-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 bg-white scroll-mt-28';
 export const labelCls = 'block text-sm font-medium text-brand-800 mb-1';
 export const btnCls =
   'inline-flex items-center justify-center bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-medium px-5 py-2.5 rounded-lg transition-colors text-sm';

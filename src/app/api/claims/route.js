@@ -6,7 +6,7 @@ import { clean } from '@/lib/leadRouting/guard';
 
 export const runtime = 'nodejs';
 
-const FIRM_COLS = 'id, slug, name, website, email, city, city_label, province, status';
+const FIRM_COLS = 'id, slug, name, website, email, city, city_label, province, status, long_description, logo_url, contact, industries, languages';
 
 // Claim a listing. The caller is signed in, so their email is proven.
 // Email on the firm's own website domain: approved at once. Anything else,
@@ -99,7 +99,7 @@ export async function POST(request) {
     sendEmail({
       to: email,
       replyTo: OWNER_EMAIL,
-      ...claimResultEmail({ firm, status: saved.status, dashboardUrl: `${cfg.baseUrl}/dashboard` }),
+      ...claimResultEmail({ firm, status: saved.status, firmUrl, dashboardUrl: `${cfg.baseUrl}/dashboard` }),
     }),
   ]);
   if (saved.status === 'approved') refreshFirmPages(firm);

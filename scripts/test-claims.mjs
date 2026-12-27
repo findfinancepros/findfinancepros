@@ -5,7 +5,9 @@
 import assert from 'node:assert/strict';
 import { checkDomainMatch, websiteDomain, emailDomain } from '../src/lib/claims/domain.js';
 import { decideClaim } from '../src/lib/claims/decide.js';
-import { checkEdits, needsConfirmation, normalizeWebsite } from '../src/lib/claims/validate.js';
+import { checkEdits, needsConfirmation, normalizeWebsite, SERVER_SAVED } from '../src/lib/claims/validate.js';
+import { listingChecklist } from '../src/lib/claims/checklist.js';
+import { claimResultEmail } from '../src/lib/claims/emails.js';
 import { claimsConfig, mayReceiveCode, isAdminEmail } from '../src/lib/claims/config.js';
 import { firmEmail } from '../src/lib/leadRouting/emails.js';
 
@@ -145,6 +147,95 @@ t('firm email: claim link only when given', () => {
   const claimed = firmEmail({ lead, firm: f, labels: ['Bookkeeping'], scope: 'city', stopUrl: 'https://s', dashboardUrl: 'https://www.findfinancepros.com/dashboard' });
   assert.match(claimed.text, /dashboard/);
   for (const m of [off, on, claimed]) assert.ok(!/\u2014/.test(m.text + m.html), 'no em dashes');
+});
+
+// A listing as it was collected from the web, before the firm claimed it.
+const collected = {
+  ...current,
+  slug: 'abc',
+  long_description: 'x'.repeat(400),
+  logo_url: 'https://static.example.com/logo.png',
+  contact: 'Team',
+  title: 'CPA',
+  tagline: 'Old line',
+  min_engagement: 'From $500 a month',
+  service_area: null,
+  linkedin: null,
+  team_size: '11-50',
+  year_founded: null,
+  free_consultation: false,
+  languages: ['English'],
+  certifications: ['CPA (Ontario, Canada)'],
+  industries: ['healthcare', 'non-profit'],
+  team: [{ name: 'Jo Doe', title: 'Partner', credentials: null }],
+};
+const ref2 = { ...ref, industrySlugs: ['healthcare', 'retail'] };
+const formOf = (f) => ({
+  contact: f.contact, contactTitle: f.title, tagline: f.tagline, pricing: f.min_engagement, serviceArea: f.service_area || '',
+  linkedin: f.linkedin || '', teamSize: f.team_size, yearFounded: '', freeConsultation: f.free_consultation,
+  languages: f.languages.join(', '), certifications: f.certifications.join(', '), industries: f.industries,
+  team: f.team.map((m) => ({ name: m.name, title: m.title || '', credentials: m.credentials || '' })),
+});
+
+t('details: saving the form untouched changes nothing, whatever was collected', () => {
+  assert.deepEqual(checkEdits(formOf(collected), collected, ref2), { live: {}, pending: [], errors: [] });
+});
+
+t('details: every one can be changed or emptied, and only by the server', () => {
+  const r = checkEdits(
+    { contact: 'Sam Lee', contactTitle: '', tagline: ' New  line ', pricing: '', serviceArea: 'Ontario', linkedin: 'linkedin.com/company/abc',
+      teamSize: '8', yearFounded: '2012', freeConsultation: true, languages: 'English, french, English', certifications: '',
+      industries: ['retail', 'non-profit'], team: [{ name: 'Sam Lee', title: '', credentials: 'CPA' }, { name: '', title: '', credentials: '' }] },
+    collected, ref2);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.live, {
+    contact: 'Sam Lee', title: null, tagline: 'New line', min_engagement: null, service_area: 'Ontario',
+    linkedin: 'https://linkedin.com/company/abc', team_size: '8', year_founded: 2012, free_consultation: true,
+    languages: ['English', 'french'], certifications: [], industries: ['retail', 'non-profit'],
+    team: [{ name: 'Sam Lee', title: null, credentials: 'CPA' }],
+  });
+  for (const k of Object.keys(r.live)) assert.ok(SERVER_SAVED.includes(k), k);
+  assert.equal(needsConfirmation(r.live, r.pending), true);
+});
+
+t('details: bad values are refused', () => {
+  const bad = [
+    { linkedin: 'https://evil.com/linkedin.com' }, { linkedin: 'https://notlinkedin.com/x' }, { teamSize: 'many' }, { yearFounded: '1492' },
+    { yearFounded: String(new Date().getUTCFullYear() + 1) }, { industries: ['made-up'] }, { team: [{ name: '', title: 'Partner' }] },
+    { tagline: 'x'.repeat(161) }, { languages: 'x'.repeat(61) }, { team: Array.from({ length: 41 }, () => ({ name: 'A' })) },
+  ];
+  for (const b of bad) {
+    const r = checkEdits(b, collected, ref2);
+    assert.equal(r.errors.length, 1, JSON.stringify(b).slice(0, 60));
+    assert.deepEqual(r.live, {});
+  }
+});
+
+t('to-do list: a web logo and a stand-in contact do not count as done', () => {
+  const open = (f) => listingChecklist(f).filter((i) => !i.done).map((i) => i.key);
+  assert.deepEqual(open(collected), ['logo', 'contact']);
+  assert.deepEqual(open({ ...collected, contact: 'Jo Doe', logo_url: 'https://x.supabase.co/storage/v1/object/public/firm-logos/1/2.png' }), []);
+  assert.deepEqual(open({}), ['about', 'requests', 'logo', 'contact', 'industries', 'languages']);
+});
+
+t('approval email: names what is missing, at most three, and nothing promotional', () => {
+  const urls = { firmUrl: 'https://www.findfinancepros.com/professional/abc', dashboardUrl: 'https://www.findfinancepros.com/dashboard' };
+  const m = claimResultEmail({ firm: { ...collected, name: 'A & B <Co>' }, status: 'approved', ...urls });
+  assert.match(m.text, /Two things are worth doing first/);
+  assert.match(m.text, /Upload your logo/);
+  assert.match(m.text, /we email it to info@abc\.com/);
+  assert.ok(m.text.includes(urls.firmUrl) && m.text.includes(urls.dashboardUrl));
+  assert.ok(m.html.includes('A &amp; B &lt;Co&gt;') && !m.html.includes('<Co>'));
+  const all = claimResultEmail({ firm: { name: 'Bare' }, status: 'approved', ...urls });
+  assert.equal(all.text.match(/^- /gm).length, 3);
+  const none = claimResultEmail({ firm: { ...collected, contact: 'Jo', logo_url: '/public/firm-logos/a.png' }, status: 'approved', ...urls });
+  assert.ok(!/worth doing/.test(none.text));
+  for (const x of [m, all, none]) {
+    assert.ok(!/\u2014/.test(x.text + x.html), 'no em dashes');
+    assert.ok(!/premium|upgrade|newsletter|offer/i.test(x.text), 'account only');
+    assert.match(x.text, /Suite 1400/);
+  }
+  assert.match(claimResultEmail({ firm, status: 'pending', ...urls }).subject, /We received your claim/);
 });
 
 console.log(`${n} tests passed`);
