@@ -164,6 +164,10 @@ export async function getFirmsPage({ service, industry, page = 1, pageSize = 24 
     .order('name', { ascending: true })
     .order('slug', { ascending: true })
     .range(from, from + pageSize - 1);
+  // The database refuses a page that starts past the last firm (PGRST103),
+  // which happens to old addresses when a listing gets shorter. The views turn
+  // a page above the last one into "not found".
+  if (error?.code === 'PGRST103' && page > 1) return { firms: [], total: 0 };
   if (error) throw error;
   return { firms: await enrichFirms(data || []), total: count || 0 };
 }
