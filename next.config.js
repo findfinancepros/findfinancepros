@@ -25,6 +25,11 @@ const MERGED_CITIES = {
   'richmond-va': 'richmond',
 };
 
+// Duplicate firm pages merged into the firm's main page, at the firm's request.
+const MERGED_FIRMS = {
+  'us-fractional-cfo-miami': 'us-fractional-cfo-alliance',
+};
+
 const nextConfig = {
   async redirects() {
     const mergedServices = Object.entries(MERGED_SERVICES).flatMap(([from, to]) => [
@@ -36,6 +41,11 @@ const nextConfig = {
       destination: `/city/${city}`,
       permanent: true,
     }));
+    const mergedFirms = Object.entries(MERGED_FIRMS).map(([from, to]) => ({
+      source: `/professional/${from}`,
+      destination: `/professional/${to}`,
+      permanent: true,
+    }));
     const mergedCities = Object.entries(MERGED_CITIES).flatMap(([from, to]) => [
       { source: `/city/${from}`, destination: `/city/${to}`, permanent: true },
       { source: `/city/${from}/:service`, destination: `/city/${to}/:service`, permanent: true },
@@ -45,7 +55,7 @@ const nextConfig = {
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/contact-us', destination: '/contact', permanent: true },
     ];
-    return [...usualPages, ...mergedServices, ...mergedCities, ...retiredFirms];
+    return [...usualPages, ...mergedServices, ...mergedCities, ...mergedFirms, ...retiredFirms];
   },
 };
 
