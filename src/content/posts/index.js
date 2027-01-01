@@ -1,3 +1,4 @@
+import paccounting_firm_prices_2027 from './accounting-firm-prices-2027.json';
 import pbenefits_finance_automation from './benefits-finance-automation.json';
 import pbookkeeping_cost from './bookkeeping-cost.json';
 import pcanadian_corporate_tax_return_cost from './canadian-corporate-tax-return-cost.json';
@@ -23,7 +24,7 @@ import pwhen_business_needs_fractional_cfo from './when-business-needs-fractiona
 
 // Blog posts kept in the repo, in the shape of a blog_posts row plus
 // `seo_title` and `updated`. A post here replaces the stored one.
-const POSTS = [pbenefits_finance_automation, pbookkeeping_cost, pcanadian_corporate_tax_return_cost, pfractional_cfo_cost_boston, pfractional_cfo_cost_chicago, pfractional_cfo_cost_los_angeles, pfractional_cfo_cost_miami, pfractional_cfo_cost_new_york, pfractional_cfo_cost_toronto, pfractional_cfo_vs_full_time_cfo, phow_much_does_a_fractional_cfo_cost_canada, phow_much_does_a_fractional_cfo_cost_us, phow_to_choose_a_tax_accountant, psmall_business_tax_return_cost, ptop_finance_firms_boston, ptop_finance_firms_chicago, ptop_finance_firms_los_angeles, ptop_fractional_cfo_firms_toronto_2026, ptop_tools_accountants_2026, pwhat_does_a_fractional_cfo_do, pwhat_is_fpa_financial_planning_analysis, pwhen_business_needs_fractional_cfo];
+const POSTS = [paccounting_firm_prices_2027, pbenefits_finance_automation, pbookkeeping_cost, pcanadian_corporate_tax_return_cost, pfractional_cfo_cost_boston, pfractional_cfo_cost_chicago, pfractional_cfo_cost_los_angeles, pfractional_cfo_cost_miami, pfractional_cfo_cost_new_york, pfractional_cfo_cost_toronto, pfractional_cfo_vs_full_time_cfo, phow_much_does_a_fractional_cfo_cost_canada, phow_much_does_a_fractional_cfo_cost_us, phow_to_choose_a_tax_accountant, psmall_business_tax_return_cost, ptop_finance_firms_boston, ptop_finance_firms_chicago, ptop_finance_firms_los_angeles, ptop_fractional_cfo_firms_toronto_2026, ptop_tools_accountants_2026, pwhat_does_a_fractional_cfo_do, pwhat_is_fpa_financial_planning_analysis, pwhen_business_needs_fractional_cfo];
 
 export function repoPosts() {
   return POSTS;
