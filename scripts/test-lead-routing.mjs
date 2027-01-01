@@ -2,9 +2,9 @@
 // Nothing here talks to Supabase or Resend.
 //   node scripts/test-lead-routing.mjs
 import assert from 'node:assert/strict';
-import { handleLead } from '../src/lib/leadRouting/route.js';
+import { handleLead, releaseLead } from '../src/lib/leadRouting/route.js';
 import { chooseFirms, normalizeServices } from '../src/lib/leadRouting/match.js';
-import { stopToken, verifyStopToken } from '../src/lib/leadRouting/guard.js';
+import { stopToken, verifyStopToken, verifyReleaseToken } from '../src/lib/leadRouting/guard.js';
 
 // ---------------------------------------------------------------------------
 // Tiny fake of the supabase-js query builder, enough for route.js.
@@ -30,7 +30,12 @@ function fakeDb(seed) {
       neq(c, v) { st.filters.push((r) => r[c] !== v); return api; },
       gte(c, v) { st.filters.push((r) => String(r[c]) >= v); return api; },
       in(c, vs) { st.filters.push((r) => vs.includes(r[c])); return api; },
-      ilike(c, v) { st.filters.push((r) => String(r[c] || '').toLowerCase() === v.toLowerCase()); return api; },
+      ilike(c, v) {
+        const rx = new RegExp(`^${v.replace(/\\([\\%_])|([.*+?^${}()|[\]\\])|%|_/g, (m, e, s2) => (e ? `\\${e}` : s2 ? `\\${s2}` : m === '%' ? '.*' : '.'))}$`, 'is');
+        st.filters.push((r) => rx.test(String(r[c] ?? '')));
+        return api;
+      },
+      limit() { return api; },
       not(c, op, v) { if (op === 'is' && v === null) st.filters.push((r) => r[c] !== null && r[c] !== undefined); return api; },
       insert(p) { st.op = 'insert'; st.payload = p; return api; },
       update(p) { st.op = 'update'; st.payload = p; return api; },
@@ -117,7 +122,7 @@ const SEED = {
 
 const ENV_PROD = { LEAD_ROUTING_ENABLED: 'true', LEAD_ROUTING_SECRET: 's3cret', VERCEL_ENV: 'production' };
 const ENV_TEST = { ...ENV_PROD, VERCEL_ENV: 'preview', VERCEL_URL: 'ffp-preview.vercel.app', LEAD_ROUTING_TEST_TO: 'owner@test.test' };
-const human = (o) => ({ name: 'Pat Doe', email: 'pat@client.test', city: 'toronto', servicesNeeded: ['bookkeeping'], message: 'Need monthly books.', elapsedMs: 20000, ...o });
+const human = (o) => ({ audience: 'client', name: 'Pat Doe', email: 'pat@client.test', city: 'toronto', servicesNeeded: ['bookkeeping'], message: 'Need monthly books.', elapsedMs: 20000, ...o });
 
 let passed = 0;
 async function test(name, fn) {
@@ -306,6 +311,75 @@ await test('rotation: firms that received more leads recently go later', async (
   const cityFirms = SEED.firms.filter((f) => ['f1', 'f7', 'f8'].includes(f.id));
   const { picks } = chooseFirms({ services: ['bookkeeping'], cityFirms, recentCounts: { f1: 5, f7: 2 }, max: 1 });
   assert.equal(picks[0].firm.id, 'f8');
+});
+
+const PROMO = 'Acme Ledger is a professional accounting firm serving businesses with bookkeeping and tax advisory services.';
+const held = async (o, ip) => {
+  const db = fakeDb(SEED);
+  const rs = fakeResend();
+  await handleLead({ input: human(o), ip, supabase: db, resend: rs, env: ENV_PROD });
+  return { db, rs, lead: db.tables.leads[0] };
+};
+
+await test('a promotion, a missing answer, a firm answer and a listed firm\'s email are all held; no firm hears', async () => {
+  const cases = [
+    [{ message: PROMO }, /offers finance services/],
+    [{ audience: undefined }, /did not say/],
+    [{ audience: 'firm' }, /did not say/],
+    [{ email: 'partner@alpha.test' }, /listed firm, Alpha Books/],
+  ];
+  for (const [i, [o, why]] of cases.entries()) {
+    const { db, rs, lead } = await held(o, `8.8.8.${i}`);
+    assert.equal(lead.routing_status, 'held');
+    assert.match(lead.routing_note, why);
+    assert.equal(db.tables.lead_deliveries.length, 0);
+    assert.equal(rs.sent.length, 1, 'only the owner hears');
+    assert.match(rs.sent[0].html, /Review and send to firms/);
+    noDash(rs.sent[0].html + rs.sent[0].text);
+  }
+});
+
+await test('an empty message from a client still goes to firms', async () => {
+  const { lead } = await held({ message: '' }, '8.8.9.1');
+  assert.equal(lead.routing_status, 'routed');
+});
+
+await test('same phone and city, or same text, under another email is not sent twice', async () => {
+  for (const second of [{ phone: '+1 (437) 555-0100', message: 'Other words here' }, { message: 'We are a bakery and need monthly books and payroll done.' }]) {
+    const db = fakeDb(SEED);
+    const first = human({ phone: '4375550100', message: 'We are a bakery and need monthly books and payroll done.' });
+    await handleLead({ input: first, ip: '8.8.10.1', supabase: db, resend: fakeResend(), env: ENV_PROD });
+    const n = db.tables.lead_deliveries.length;
+    await handleLead({ input: human({ email: 'other@client.test', ...second }), ip: '8.8.10.2', supabase: db, resend: fakeResend(), env: ENV_PROD });
+    assert.equal(db.tables.leads[1].routing_status, 'duplicate');
+    assert.equal(db.tables.lead_deliveries.length, n);
+  }
+});
+
+await test('release: one press sends a held request, a second press does nothing', async () => {
+  const { db, rs, lead } = await held({ message: PROMO, firmSlug: 'gamma' }, '8.8.11.1');
+  const link = new URL(rs.sent[0].text.match(/https:\S+\/leads\/release\S+/)[0]);
+  const q = Object.fromEntries(link.searchParams);
+  assert.ok(verifyReleaseToken(q.l, q.r, q.t, 's3cret'));
+  assert.ok(!verifyReleaseToken(q.l, 'alpha', q.t, 's3cret'));
+  assert.ok(!verifyReleaseToken('other', q.r, q.t, 's3cret'));
+  const rs2 = fakeResend();
+  const a = await releaseLead({ leadId: q.l, firmSlug: q.r, supabase: db, resend: rs2, env: ENV_PROD });
+  assert.equal(a.outcome, 'routed');
+  assert.equal(a.firms.length, 3);
+  assert.equal(db.tables.lead_deliveries[0].firm_id, 'f3', 'firm whose page they came from goes first');
+  assert.equal(lead.routing_status, 'routed');
+  assert.equal(rs2.sent.filter((m) => m.to[0] === 'pat@client.test').length, 1);
+  const b = await releaseLead({ leadId: q.l, firmSlug: q.r, supabase: db, resend: rs2, env: ENV_PROD });
+  assert.deepEqual(b, { ok: false, reason: 'done' });
+  assert.equal(db.tables.lead_deliveries.length, 3);
+});
+
+await test('release does nothing while routing is switched off', async () => {
+  const { db, lead } = await held({ message: PROMO }, '8.8.12.1');
+  const r = await releaseLead({ leadId: lead.id, supabase: db, resend: fakeResend(), env: { VERCEL_ENV: 'production' } });
+  assert.equal(r.reason, 'off');
+  assert.equal(lead.routing_status, 'held');
 });
 
 await test('stop tokens verify only for the right firm', async () => {

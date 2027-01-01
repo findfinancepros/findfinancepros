@@ -72,3 +72,15 @@ export function verifyStopToken(firmId, token, secret) {
   const given = Buffer.from(String(token));
   return expected.length === given.length && crypto.timingSafeEqual(expected, given);
 }
+
+// Signed link in the owner's email that lets a held request go to firms.
+export function releaseToken(leadId, firmSlug, secret) {
+  return crypto.createHmac('sha256', secret).update(`release-lead:${leadId}:${firmSlug || ''}`).digest('base64url').slice(0, 32);
+}
+
+export function verifyReleaseToken(leadId, firmSlug, token, secret) {
+  if (!leadId || !token || !secret) return false;
+  const expected = Buffer.from(releaseToken(leadId, firmSlug, secret));
+  const given = Buffer.from(String(token));
+  return expected.length === given.length && crypto.timingSafeEqual(expected, given);
+}

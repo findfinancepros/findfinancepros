@@ -9,6 +9,7 @@ export default function GetMatchedForm({ services, cities }) {
   const searchParams = useSearchParams();
   const firmSlug = searchParams.get('firm') || '';
 
+  const [audience, setAudience] = useState(''); // client | firm
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -40,7 +41,7 @@ export default function GetMatchedForm({ services, cities }) {
 
   async function onSubmit(e) {
     e.preventDefault();
-    if (!email) return;
+    if (!email || audience !== 'client') return;
     setStatus('submitting');
     setErrorMsg('');
     try {
@@ -48,6 +49,7 @@ export default function GetMatchedForm({ services, cities }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          audience,
           name,
           email,
           phone,
@@ -105,6 +107,51 @@ export default function GetMatchedForm({ services, cities }) {
         />
       </div>
 
+      <fieldset>
+        <legend className="block text-sm font-medium text-brand-800 mb-2">
+          Which one are you? <span className="text-red-500">*</span>
+        </legend>
+        <div className="grid sm:grid-cols-2 gap-2">
+          {[
+            ['client', 'I need an accountant, bookkeeper or CFO'],
+            ['firm', 'I run an accounting or finance firm'],
+          ].map(([value, label]) => (
+            <label
+              key={value}
+              className={`flex items-center gap-3 px-3 py-3 border rounded-lg cursor-pointer text-sm ${
+                audience === value ? 'border-warm-400 bg-warm-50' : 'border-brand-200 hover:border-warm-300'
+              }`}
+            >
+              <input
+                type="radio"
+                name="audience"
+                value={value}
+                required
+                checked={audience === value}
+                onChange={() => setAudience(value)}
+                className="text-warm-500 focus:ring-warm-400"
+              />
+              <span className="text-brand-800">{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {audience === 'firm' ? (
+        <div className="bg-brand-50 border border-brand-100 rounded-lg p-5 space-y-4">
+          <p className="text-brand-800 font-body leading-relaxed">
+            This form is for businesses looking for a firm. To be found by them, list your firm for free. Already
+            listed? Open your firm&rsquo;s page and choose &ldquo;Claim this listing&rdquo;.
+          </p>
+          <Link
+            href="/submit"
+            className="inline-block bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-2.5 rounded-lg transition-colors"
+          >
+            List your firm
+          </Link>
+        </div>
+      ) : (
+      <>
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-brand-800 mb-1">Name</label>
@@ -193,7 +240,7 @@ export default function GetMatchedForm({ services, cities }) {
 
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-brand-800 mb-1">
-          Tell us about your business
+          What do you need help with? (optional)
         </label>
         <textarea
           id="message"
@@ -227,6 +274,8 @@ export default function GetMatchedForm({ services, cities }) {
       <p className="text-xs text-brand-500 text-center">
         We&rsquo;ll respond within one business day. No spam.
       </p>
+      </>
+      )}
     </form>
   );
 }
