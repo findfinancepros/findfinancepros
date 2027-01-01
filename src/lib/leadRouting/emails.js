@@ -240,7 +240,7 @@ export function visitorEmail({ lead, labels, picks, scope }) {
 // ---------------------------------------------------------------------------
 // 3. To the site owner
 // ---------------------------------------------------------------------------
-export function ownerEmail({ lead, labels, outcome, note, deliveries = [], testTo = null }) {
+export function ownerEmail({ lead, labels, outcome, note, deliveries = [], testTo = null, releaseUrl = null }) {
   const tag = testTo ? '[TEST] ' : '';
   const where = lead.cityLabel || 'no city';
   const subjects = {
@@ -255,8 +255,8 @@ export function ownerEmail({ lead, labels, outcome, note, deliveries = [], testT
   const explain = {
     routed: 'Sent to the firms below. The visitor got a confirmation naming them.',
     no_match: 'No firm matched, so nothing went to firms. The visitor was told you will follow up within one business day.',
-    held: 'This looked like spam, so nothing went to firms or the visitor. If it is real, route it by hand.',
-    duplicate: 'The same email asked for the same city in the last 24 hours, so it was not sent to firms again.',
+    held: 'Nothing has gone to firms or the visitor. If this is a real client, press the button below to send it on. If not, you can ignore this email.',
+    duplicate: 'This repeats a request from the last 24 hours, so it was not sent to firms again.',
     disabled: 'Lead routing is off (LEAD_ROUTING_ENABLED is not "true"), so only you got this. The visitor got the standard confirmation.',
   }[outcome];
 
@@ -281,6 +281,7 @@ export function ownerEmail({ lead, labels, outcome, note, deliveries = [], testT
     `${header(subject.replace(tag, ''), testTo ? `Test mode: every email went to ${testTo}` : '')}
      <div style="padding:16px 24px 4px">${p(escapeHtml(explain))}${note ? p(`<span style="color:#475569">${escapeHtml(note)}</span>`) : ''}</div>
      ${deliveryTable}
+     ${releaseUrl ? `<div style="padding:4px 24px 12px"><a href="${escapeHtml(releaseUrl)}" style="display:inline-block;background:#0e221c;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:12px 20px;border-radius:8px">Review and send to firms</a></div>` : ''}
      <div style="padding:16px 24px 0"><strong style="font-size:14px">Request</strong></div>
      ${detailRows(rows)}`,
     'Sent automatically by FindFinancePros lead routing.'
@@ -289,6 +290,7 @@ export function ownerEmail({ lead, labels, outcome, note, deliveries = [], testT
   const text = [
     explain,
     note || '',
+    releaseUrl ? `Review and send to firms: ${releaseUrl}` : '',
     '',
     ...deliveries.map(
       (d) => `- ${d.name} <${d.email}> (${d.scope}${d.priority ? ', featured' : ''}): ${d.status}${d.error ? `: ${d.error}` : ''}`
